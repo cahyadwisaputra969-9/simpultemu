@@ -11565,32 +11565,14 @@
                             {{ $brideParents }}
                         </p>
 
-                        <!-- Circular Maroon Social Icon Buttons Row Matching Image 5 -->
+                        <!-- Circular Maroon Social Icon Button (Hanya tampil jika Instagram diisi) -->
+                        @if(!empty($brideInstagram))
                         <div class="pt-2 flex items-center justify-center gap-2 sm:gap-2.5">
-                            @php
-                                $brideIgUrl = $brideInstagram ? 'https://instagram.com/' . ltrim($brideInstagram, '@') : '#';
-                            @endphp
-                            <!-- Instagram -->
-                            <a href="{{ $brideIgUrl }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Instagram">
+                            <a href="https://instagram.com/{{ ltrim($brideInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Instagram">
                                 <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            <!-- TikTok -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="TikTok">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.86 4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-3.04-1.52z"/></svg>
-                            </a>
-                            <!-- Facebook -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Facebook">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <!-- X / Twitter -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="X">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <!-- YouTube -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="YouTube">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
                 </div>
 
@@ -11610,32 +11592,14 @@
                             {{ $groomParents }}
                         </p>
 
-                        <!-- Circular Maroon Social Icon Buttons Row Matching Image 5 -->
+                        <!-- Circular Maroon Social Icon Button (Hanya tampil jika Instagram diisi) -->
+                        @if(!empty($groomInstagram))
                         <div class="pt-2 flex items-center justify-center gap-2 sm:gap-2.5">
-                            @php
-                                $groomIgUrl = $groomInstagram ? 'https://instagram.com/' . ltrim($groomInstagram, '@') : '#';
-                            @endphp
-                            <!-- Instagram -->
-                            <a href="{{ $groomIgUrl }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Instagram">
+                            <a href="https://instagram.com/{{ ltrim($groomInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Instagram">
                                 <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            <!-- TikTok -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="TikTok">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.86 4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-3.04-1.52z"/></svg>
-                            </a>
-                            <!-- Facebook -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="Facebook">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <!-- X / Twitter -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="X">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <!-- YouTube -->
-                            <a href="#" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#620000] hover:bg-[#7a0505] text-white flex items-center justify-center shadow-xs transition transform hover:scale-110 active:scale-95" title="YouTube">
-                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
 
                     <!-- Groom Photo with Thick Maroon Rounded Border (Below Details as per Image 5) -->
@@ -11760,23 +11724,14 @@
                             </p>
                         </div>
 
-                        <!-- Circular Cream Social Media Buttons for Bride (Matching Gambar 5) -->
+                        <!-- Circular Cream Social Media Button for Bride (Hanya tampil jika Instagram diisi) -->
+                        @if($brideInstagram)
                         <div class="pt-2 flex items-center justify-center gap-2.5 reveal-item anim-sahala-zoom delay-1">
-                            @if($brideInstagram)
                             <a href="https://instagram.com/{{ ltrim($brideInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="Instagram">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            @endif
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="Facebook">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="X">
-                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="YouTube">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
 
                     <!-- Center Giant Stylized Ampersand linking Bride & Groom (Matching Gambar 5 & 6) -->
@@ -11804,23 +11759,14 @@
                             </p>
                         </div>
 
-                        <!-- Circular Cream Social Media Buttons below Groom (Matching Gambar 6) -->
+                        <!-- Circular Cream Social Media Button below Groom (Hanya tampil jika Instagram diisi) -->
+                        @if($groomInstagram)
                         <div class="pt-2 flex items-center justify-center gap-2.5 reveal-item anim-sahala-zoom delay-3">
-                            @if($groomInstagram)
                             <a href="https://instagram.com/{{ ltrim($groomInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="Instagram">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            @endif
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="Facebook">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="X">
-                                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <a href="javascript:void(0)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EAE4B8] text-[#3C0509] flex items-center justify-center shadow-md hover:scale-110 transition cursor-pointer" title="YouTube">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
                 </div>
 
@@ -12071,21 +12017,14 @@
                             </p>
                         </div>
 
-                        <!-- 4 Circular Social Icon Buttons (Matching Mockup: Instagram, Facebook, X, YouTube) -->
+                        <!-- Circular Social Icon Button (Hanya tampil jika Instagram diisi) -->
+                        @if(!empty($brideInstagram))
                         <div class="pt-2 flex items-center justify-center gap-2.5 reveal-item anim-fade-up delay-2">
-                            <a href="https://instagram.com/{{ ltrim($brideInstagram ?? 'instagram', '@') }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Instagram">
+                            <a href="https://instagram.com/{{ ltrim($brideInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Instagram">
                                 <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Facebook">
-                                <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="X (Twitter)">
-                                <svg class="w-3.5 h-3.5 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="YouTube">
-                                <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
 
                     <!-- Gold Ampersand Brooch Medallion (Exact Match to User Mockup Image!) -->
@@ -12114,21 +12053,14 @@
                             </p>
                         </div>
 
-                        <!-- 4 Circular Social Icon Buttons (Matching Mockup: Instagram, Facebook, X, YouTube) -->
+                        <!-- Circular Social Icon Button (Hanya tampil jika Instagram diisi) -->
+                        @if(!empty($groomInstagram))
                         <div class="pt-2 flex items-center justify-center gap-2.5 reveal-item anim-fade-up delay-3">
-                            <a href="https://instagram.com/{{ ltrim($groomInstagram ?? 'instagram', '@') }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Instagram">
+                            <a href="https://instagram.com/{{ ltrim($groomInstagram, '@') }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Instagram">
                                 <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                             </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="Facebook">
-                                <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="X (Twitter)">
-                                <svg class="w-3.5 h-3.5 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                            </a>
-                            <a href="#" class="w-8 h-8 rounded-full bg-[#4A0A0D] hover:bg-[#701518] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all cursor-pointer border border-[#D4AF37]/40" title="YouTube">
-                                <svg class="w-4 h-4 fill-current text-[#F3D89A]" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                            </a>
                         </div>
+                        @endif
                     </div>
                 </div>
 
@@ -13783,7 +13715,8 @@
                     </div>
                 </div>
 
-                <!-- 3. LIVE STREAMING (Solid Deep Maroon Card - Matching Image 8) -->
+                <!-- 3. LIVE STREAMING (Solid Deep Maroon Card - hanya tampil jika live_stream_url diisi) -->
+                @if(!empty($invitation->live_stream_url))
                 <div class="rounded-2xl bg-[#620000] text-white shadow-xl p-6 sm:p-8 text-center space-y-3.5 border border-[#4a0000] reveal-item anim-fade-up delay-3 mt-8">
                     <h4 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white">
                         Live Streaming
@@ -13792,12 +13725,13 @@
                         Bagi keluarga dan sahabat yang berhalangan hadir secara langsung, dapat menyaksikan momen bahagia kami melalui siaran langsung:
                     </p>
                     <div class="pt-1">
-                        <a href="{{ $invitation->live_stream_url ?? 'https://youtube.com' }}" target="_blank" rel="noopener noreferrer" class="px-7 py-2.5 rounded-full bg-white hover:bg-rose-50 text-[#620000] font-bold text-xs tracking-wider uppercase inline-flex items-center gap-2 shadow-lg transition transform active:scale-95">
+                        <a href="{{ $invitation->live_stream_url }}" target="_blank" rel="noopener noreferrer" class="px-7 py-2.5 rounded-full bg-white hover:bg-rose-50 text-[#620000] font-bold text-xs tracking-wider uppercase inline-flex items-center gap-2 shadow-lg transition transform active:scale-95">
                             <svg class="w-4 h-4 text-[#620000]" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                             <span>Tonton Streaming</span>
                         </a>
                     </div>
                 </div>
+                @endif
             </div>
 
             @elseif($currentThemeId == 5)
@@ -14094,6 +14028,7 @@
                             </div>
                         </div>
 
+                        @if(!empty($invitation->live_stream_url))
                         <!-- Dashed Horizontal Divider -->
                         <div class="border-b border-dashed border-white/30 my-4 max-w-sm mx-auto"></div>
 
@@ -14112,6 +14047,7 @@
                                 </a>
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -15290,6 +15226,7 @@
                     </div>
                 </div>
 
+                @if(!empty($invitation->live_stream_url))
                 <!-- LIVE STREAMING WITH TORN PAPER / PARCHMENT BANNER -->
                 <div class="pt-6 reveal-item anim-wanted-zoom">
                     <div class="relative w-full max-w-md mx-auto p-6 sm:p-8 bg-[#FAF7F0] border-2 border-[#3B2818] shadow-lg rounded-sm text-center space-y-3">
@@ -15303,12 +15240,13 @@
                             Bagi keluarga dan sahabat yang berhalangan hadir secara langsung, silakan ikuti siaran langsung prosesi pernikahan kami.
                         </p>
                         <div class="pt-2">
-                            <a href="{{ $invitation->live_stream_url ?? 'https://youtube.com' }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B1E2D] hover:bg-[#6D1623] text-white text-xs font-wanted-body font-bold rounded shadow-md transition active:scale-95 cursor-pointer">
+                            <a href="{{ $invitation->live_stream_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-[#8B1E2D] hover:bg-[#6D1623] text-white text-xs font-wanted-body font-bold rounded shadow-md transition active:scale-95 cursor-pointer">
                                 <span>Watch Live Streaming</span>
                             </a>
                         </div>
                     </div>
                 </div>
+                @endif
 
             </div>
 
