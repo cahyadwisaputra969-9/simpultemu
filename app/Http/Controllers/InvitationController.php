@@ -647,7 +647,7 @@ class InvitationController extends Controller
             }
             $validated['payment_status'] = $invitation->getPaymentStatusKey();
         } else {
-            $slotAllocation = DB::transaction(function () use ($user, $hasPremiumAccess) {
+            $slotAllocation = DB::transaction(function () use ($user) {
                 $lockedUser = User::lockForUpdate()->findOrFail($user->id);
 
                 if ($lockedUser->hasLifetimePremium()) {

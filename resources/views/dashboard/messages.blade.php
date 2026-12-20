@@ -3,44 +3,44 @@
 @section('title', 'Pesan & RSVP Masuk')
 
 @section('content')
-<div class="mb-4 sm:mb-8">
-    <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF] border border-[#BAEAF8] mb-1 sm:mb-2">
+<div class="mb-5 sm:mb-8">
+    <span class="inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold tracking-wider uppercase mb-1.5 sm:mb-2 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
         Interaksi Tamu
     </span>
-    <h1 class="font-heading text-xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+    <h1 class="playful-display text-xl sm:text-3xl font-bold" style="color: #1E407A;">
         Pesan &amp; RSVP Masuk
     </h1>
-    <p class="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Daftar konfirmasi kehadiran serta ucapan dan doa restu dari para tamu undangan Anda.</p>
+    <p class="text-slate-600 text-xs sm:text-sm font-semibold mt-0.5 sm:mt-1">Daftar konfirmasi kehadiran serta ucapan dan doa restu dari para tamu undangan Anda.</p>
 </div>
 
 <!-- Filter Tabs Cepat di Ponsel (Hanya tampil di mobile < lg) -->
-<div class="flex items-center gap-1.5 mb-3 lg:hidden overflow-x-auto pb-1 scrollbar-none">
-    <button type="button" onclick="filterMessagesMobile('all')" id="tab-msg-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FF2E3A] text-white shadow-2xs transition cursor-pointer shrink-0">
+<div class="flex items-center gap-2 mb-4 lg:hidden overflow-x-auto py-1 scrollbar-none">
+    <button type="button" onclick="filterMessagesMobile('all')" id="tab-msg-all" class="btn-3d-red px-4 py-1.5 rounded-full text-xs font-extrabold bg-[#FF2E3A] text-white cursor-pointer shrink-0">
         Semua
     </button>
-    <button type="button" onclick="filterMessagesMobile('rsvp')" id="tab-msg-rsvp" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5 shrink-0">
+    <button type="button" onclick="filterMessagesMobile('rsvp')" id="tab-msg-rsvp" class="btn-3d-white px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-[#1E407A] hover:bg-slate-50 cursor-pointer flex items-center gap-1.5 shrink-0">
         <span>RSVP</span>
-        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#DBF6FF] text-[#0284C7]">{{ $rsvps->total() }}</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-[#E0F2FE] text-[#0284C7]">{{ $rsvps->total() }}</span>
     </button>
-    <button type="button" onclick="filterMessagesMobile('comments')" id="tab-msg-comments" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer flex items-center gap-1.5 shrink-0">
+    <button type="button" onclick="filterMessagesMobile('comments')" id="tab-msg-comments" class="btn-3d-white px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-300 text-[#1E407A] hover:bg-slate-50 cursor-pointer flex items-center gap-1.5 shrink-0">
         <span>Ucapan</span>
-        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#DBF6FF] text-[#0284C7]">{{ $comments->total() }}</span>
+        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-[#EDE9FE] text-[#7C3AED]">{{ $comments->total() }}</span>
     </button>
 </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
     <!-- Kolom 1: Konfirmasi Kehadiran (RSVP) -->
-    <div id="section-rsvp" class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between">
+    <div id="section-rsvp" class="bg-white rounded-3xl overflow-hidden flex flex-col justify-between" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
         <div>
-            <div class="p-3.5 sm:p-6 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+            <div class="p-4 sm:p-6 bg-[#F8FBFF] flex items-center justify-between gap-2" style="border-bottom: 2px dashed #BAE6FD;">
                 <div>
-                    <h2 class="font-heading text-sm sm:text-lg font-bold flex items-center gap-1.5 sm:gap-2" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
+                    <h2 class="playful-display text-base sm:text-lg font-bold flex items-center gap-2" style="color: #1E407A;">
                         <span>Konfirmasi Kehadiran (RSVP)</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-[#DBF6FF] text-[#FF2E3A] border border-[#BAEAF8]">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-[#E0F2FE] text-[#FF2E3A] border border-[#BAE6FD]">
                             {{ $rsvps->total() }}
                         </span>
                     </h2>
-                    <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Respons kehadiran yang dikirimkan oleh tamu</p>
+                    <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">Respons kehadiran yang dikirimkan oleh tamu</p>
                 </div>
             </div>
 
@@ -101,17 +101,17 @@
     </div>
 
     <!-- Kolom 2: Ucapan & Doa Restu (Comments) -->
-    <div id="section-comments" class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col justify-between">
+    <div id="section-comments" class="bg-white rounded-3xl overflow-hidden flex flex-col justify-between" style="border: 1.5px solid #DDD6FE; box-shadow: 0 6px 0 #DDD6FE;">
         <div>
-            <div class="p-3.5 sm:p-6 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
+            <div class="p-4 sm:p-6 bg-[#FAF8FF] flex items-center justify-between gap-2" style="border-bottom: 2px dashed #DDD6FE;">
                 <div>
-                    <h2 class="font-heading text-sm sm:text-lg font-bold flex items-center gap-1.5 sm:gap-2" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
+                    <h2 class="playful-display text-base sm:text-lg font-bold flex items-center gap-2" style="color: #1E407A;">
                         <span>Ucapan &amp; Doa Restu</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-[#DBF6FF] text-[#FF2E3A] border border-[#BAEAF8]">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-extrabold bg-[#EDE9FE] text-[#7C3AED] border border-[#DDD6FE]">
                             {{ $comments->total() }}
                         </span>
                     </h2>
-                    <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Doa dan ungkapan kebahagiaan dari sahabat dan keluarga</p>
+                    <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">Doa dan ungkapan kebahagiaan dari sahabat dan keluarga</p>
                 </div>
             </div>
 

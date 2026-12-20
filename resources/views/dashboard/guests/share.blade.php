@@ -4,24 +4,24 @@
 <div class="mb-8">
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="font-heading text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Sebar Undangan</h1>
-            <p class="mt-1 text-sm text-gray-500">{{ $invitation->groom_nickname }} & {{ $invitation->bride_nickname }}</p>
+            <h1 class="playful-display text-2xl font-bold" style="color: #1E407A;">Sebar Undangan</h1>
+            <p class="mt-1 text-sm text-slate-600 font-semibold">{{ $invitation->groom_nickname }} & {{ $invitation->bride_nickname }}</p>
         </div>
-        <a href="{{ route('dashboard.guests.index', $invitation) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">
+        <a href="{{ route('dashboard.guests.index', $invitation) }}" class="btn-3d-white inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-extrabold rounded-full text-[#1E407A] bg-white hover:bg-slate-50">
             Kembali ke Daftar Tamu
         </a>
     </div>
 </div>
 
 @if($guests->isEmpty())
-    <div class="bg-white shadow rounded-lg p-12 text-center">
-        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div class="bg-white rounded-3xl p-12 text-center" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
+        <svg class="mx-auto h-12 w-12 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
-        <h3 class="mt-2 text-sm font-medium text-gray-900">Belum ada tamu</h3>
-        <p class="mt-1 text-sm text-gray-500">Tambahkan tamu terlebih dahulu di halaman Kelola Tamu.</p>
+        <h3 class="mt-2 playful-display text-base font-bold" style="color: #1E407A;">Belum ada tamu</h3>
+        <p class="mt-1 text-sm text-slate-500 font-semibold">Tambahkan tamu terlebih dahulu di halaman Kelola Tamu.</p>
         <div class="mt-6">
-            <a href="{{ route('dashboard.guests.index', $invitation) }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#FF2E3A] hover:bg-[#E01E2A]">
+            <a href="{{ route('dashboard.guests.index', $invitation) }}" class="btn-3d-red inline-flex items-center px-5 py-2.5 text-sm font-extrabold rounded-full text-white bg-[#FF2E3A]">
                 Kelola Tamu
             </a>
         </div>
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
         <div class="px-4 py-5 sm:p-6">
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">

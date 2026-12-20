@@ -84,8 +84,8 @@
     }
 </style>
 <div
-    class="dash-anim-hero relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-center"
-    style="background-color: #F5F9FD; border: 1px solid #D4E7F5; box-shadow: 0 8px 28px rgba(23, 43, 69, 0.06);"
+    class="dash-anim-hero relative overflow-hidden rounded-3xl mb-6 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-center"
+    style="background-color: #F5F9FD; border: 1.5px solid #BAE6FD; box-shadow: 0 7px 0 #BAE6FD, 0 12px 28px rgba(22, 46, 84, 0.08);"
 >
     <!-- Panoramic Background Image (Merged Behind Text on Both Mobile & Desktop) -->
     <img
@@ -98,13 +98,13 @@
     <div class="dash-welcome-overlay pointer-events-none"></div>
 
     <div class="relative z-10 p-5 sm:p-7 lg:p-9 sm:max-w-[54%] lg:max-w-[52%]">
-        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#D4E7F5] mb-2 sm:mb-2.5 shadow-2xs">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold tracking-wider uppercase mb-2 sm:mb-2.5 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
             Ringkasan Akun
         </span>
-        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight min-h-[1.3em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;" data-welcome-name="{{ auth()->user()->name }}" id="dash-welcome-heading">
-            <span id="dash-typing-prefix"></span><span id="dash-typing-name" style="color: #FF3349;"></span><span id="dash-typing-cursor" class="dash-typing-cursor"></span>
+        <h1 class="playful-display text-xl sm:text-2xl lg:text-3xl font-bold leading-tight min-h-[1.3em]" style="color: #1E407A;" data-welcome-name="{{ auth()->user()->name }}" id="dash-welcome-heading">
+            <span id="dash-typing-prefix"></span><span id="dash-typing-name" style="color: #FF2E3A;"></span><span id="dash-typing-cursor" class="dash-typing-cursor"></span>
         </h1>
-        <p class="text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md" style="color: #475569;">
+        <p class="text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md font-semibold" style="color: #475569;">
             Kelola dan pantau seluruh undangan pernikahan digital Anda di satu tempat.
         </p>
         @php
@@ -129,16 +129,16 @@
                 </span>
             @endif
         </div>
-        <div class="mt-3.5 sm:mt-4">
+        <div class="mt-4">
             @if($dashUser->canStartNewInvitation())
-                <a href="{{ route('dashboard.invitations.create') }}" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:shadow-[0_6px_20px_rgba(255,46,58,0.35)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200">
+                <a href="{{ route('dashboard.invitations.create') }}" class="btn-3d-red inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-2.5 sm:px-7 sm:py-3 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A]">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
                     Buat Undangan Baru
                 </a>
             @else
-                <button type="button" onclick="openNewInvitationModal()" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:shadow-[0_6px_20px_rgba(255,46,58,0.35)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                <button type="button" onclick="openNewInvitationModal()" class="btn-3d-red inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-2.5 sm:px-7 sm:py-3 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A] cursor-pointer">
                     <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>
@@ -150,16 +150,16 @@
 </div>
 
 <!-- 3 Kartu Ringkasan Stat (Compact 2-Cols on Mobile, 3-Cols on Desktop) -->
-<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-6 mb-6 sm:mb-10">
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-6 mb-7 sm:mb-10">
     <!-- Stat 1: Total Undangan -->
-    <div class="dash-anim-stat-1 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#FF2E3A]/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+    <div class="dash-anim-stat-1 playful-dash-card bg-white p-4 sm:p-6 rounded-3xl" style="--card-shadow: #BAE6FD; border: 1.5px solid #BAE6FD;">
         <div class="flex items-center justify-between gap-2">
             <div>
-                <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Total Undangan</p>
-                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2" data-target="{{ (int) $stats['total_invitations'] }}">{{ $stats['total_invitations'] }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Dibuat di SimpulTemu</p>
+                <p class="text-slate-500 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">Total Undangan</p>
+                <p class="dash-stat-number playful-display text-2xl sm:text-4xl font-bold mt-1 sm:mt-2" style="color: #1E407A;" data-target="{{ (int) $stats['total_invitations'] }}">{{ $stats['total_invitations'] }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5 sm:mt-1 truncate">Dibuat di SimpulTemu</p>
             </div>
-            <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#FF2E3A] flex items-center justify-center border border-[#BAEAF8] shadow-xs shrink-0">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0" style="background-color: #E0F2FE; color: #FF2E3A; border: 1.5px solid #BAE6FD;">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
@@ -168,14 +168,14 @@
     </div>
 
     <!-- Stat 2: Undangan Published -->
-    <div class="dash-anim-stat-2 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-400/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+    <div class="dash-anim-stat-2 playful-dash-card bg-white p-4 sm:p-6 rounded-3xl" style="--card-shadow: #A7F3D0; border: 1.5px solid #A7F3D0;">
         <div class="flex items-center justify-between gap-2">
             <div>
-                <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Published</p>
-                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-emerald-800 mt-1 sm:mt-2" data-target="{{ (int) $stats['published'] }}">{{ $stats['published'] }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Aktif & dapat diakses</p>
+                <p class="text-slate-500 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">Published</p>
+                <p class="dash-stat-number playful-display text-2xl sm:text-4xl font-bold text-emerald-700 mt-1 sm:mt-2" data-target="{{ (int) $stats['published'] }}">{{ $stats['published'] }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5 sm:mt-1 truncate">Aktif &amp; dapat diakses</p>
             </div>
-            <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/60 shadow-xs shrink-0">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0" style="background-color: #D1FAE5; color: #059669; border: 1.5px solid #A7F3D0;">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -184,14 +184,14 @@
     </div>
 
     <!-- Stat 3: Pesan & RSVP Masuk (Full-width on mobile row 2) -->
-    <a href="{{ route('dashboard.messages') }}" class="dash-anim-stat-3 col-span-2 sm:col-span-1 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#0284C7]/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 block group">
+    <a href="{{ route('dashboard.messages') }}" class="dash-anim-stat-3 playful-dash-card col-span-2 sm:col-span-1 bg-white p-4 sm:p-6 rounded-3xl block group" style="--card-shadow: #DDD6FE; border: 1.5px solid #DDD6FE;">
         <div class="flex items-center justify-between gap-2">
             <div>
-                <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider group-hover:text-[#0284C7] transition-colors">Pesan &amp; RSVP Masuk</p>
-                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2" data-target="{{ (int) (($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0)) }}">{{ ($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0) }}</p>
-                <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Konfirmasi kehadiran &amp; ucapan doa</p>
+                <p class="text-slate-500 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider group-hover:text-[#FF2E3A] transition-colors">Pesan &amp; RSVP Masuk</p>
+                <p class="dash-stat-number playful-display text-2xl sm:text-4xl font-bold mt-1 sm:mt-2" style="color: #1E407A;" data-target="{{ (int) (($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0)) }}">{{ ($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0) }}</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5 sm:mt-1 truncate">Konfirmasi kehadiran &amp; ucapan doa</p>
             </div>
-            <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center border border-[#BAEAF8] shadow-xs group-hover:scale-105 transition-transform shrink-0">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform shrink-0" style="background-color: #EDE9FE; color: #7C3AED; border: 1.5px solid #DDD6FE;">
                 <svg class="w-4 h-4 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                 </svg>
@@ -201,13 +201,13 @@
 </div>
 
 <!-- Kartu Daftar Undangan Terbaru -->
-<div class="dash-anim-recent bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-    <div class="p-3.5 sm:p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
+<div class="dash-anim-recent bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
+    <div class="p-4 sm:p-6 flex items-center justify-between bg-[#F8FBFF]" style="border-bottom: 2px dashed #BAE6FD;">
         <div>
-            <h2 class="font-heading text-sm sm:text-xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Undangan Terbaru</h2>
-            <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Daftar undangan yang baru-baru ini Anda kelola</p>
+            <h2 class="playful-display text-base sm:text-xl font-bold" style="color: #1E407A;">Undangan Terbaru</h2>
+            <p class="text-[10px] sm:text-xs text-slate-500 font-semibold mt-0.5">Daftar undangan yang baru-baru ini Anda kelola</p>
         </div>
-        <a href="{{ route('dashboard.invitations.index') }}" class="text-xs font-semibold text-[#FF2E3A] hover:text-[#E01E2A] hover:underline flex items-center gap-1 transition-colors">
+        <a href="{{ route('dashboard.invitations.index') }}" class="text-xs font-extrabold text-[#FF2E3A] hover:underline flex items-center gap-1 transition-colors">
             <span>Lihat Semua</span>
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -257,11 +257,11 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap">
-                <a href="{{ route('dashboard.invitations.edit', $invitation) }}" class="px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-semibold rounded-lg sm:rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-colors shadow-2xs">
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <a href="{{ route('dashboard.invitations.edit', $invitation) }}" class="btn-3d-white px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-full bg-white border border-slate-300 text-[#1E407A] hover:bg-slate-50">
                     Editor
                 </a>
-                <button type="button" class="btn-share-invitation px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-semibold rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-2xs flex items-center gap-1 sm:gap-1.5 cursor-pointer"
+                <button type="button" class="btn-share-invitation btn-3d-emerald px-3.5 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center gap-1 sm:gap-1.5 cursor-pointer"
                     data-id="{{ $invitation->id }}"
                     data-slug="{{ $invitation->slug }}"
                     data-url="{{ url('/undangan/'.$invitation->slug) }}"
@@ -281,14 +281,14 @@
                     <span>Bagikan</span>
                 </button>
                 @if($invitation->isPublished())
-                <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="px-4 py-2 text-xs font-semibold rounded-xl bg-[#FF2E3A] text-white hover:bg-[#E01E2A] transition-colors shadow-2xs flex items-center gap-1">
+                <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="btn-3d-red px-4 py-2 text-xs font-extrabold rounded-full bg-[#FF2E3A] text-white flex items-center gap-1">
                     <span>Lihat</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                     </svg>
                 </a>
                 @endif
-                <button type="button" class="btn-delete-invitation px-3 py-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 text-xs font-medium flex items-center gap-1 cursor-pointer" data-id="{{ $invitation->id }}" data-title="{{ $invitation->title ?? 'Undangan' }}">
+                <button type="button" class="btn-delete-invitation px-3.5 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors" data-id="{{ $invitation->id }}" data-title="{{ $invitation->title ?? 'Undangan' }}">
                     <svg class="w-3.5 h-3.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                     Hapus
                 </button>

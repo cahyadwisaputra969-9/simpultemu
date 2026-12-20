@@ -8,24 +8,27 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Katalog Tema Undangan</h1>
-            <p class="text-sm text-slate-500 mt-1">Kelola status aktif/nonaktif, tier harga, dan konfigurasi template lagu preset seluruh 20 tema pernikahan.</p>
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider mb-1.5 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
+                Manajemen Katalog
+            </span>
+            <h1 class="playful-display text-2xl sm:text-3xl font-bold" style="color: #1E407A;">Katalog Tema Undangan</h1>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Kelola status aktif/nonaktif, tier harga, dan konfigurasi template lagu preset seluruh 20 tema pernikahan.</p>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5 flex-wrap">
             <button type="button" onclick="openBatchMusicModal()" 
-                    class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                <svg class="w-4 h-4 text-stone-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                    class="btn-3d-yellow px-4 py-2 rounded-full font-extrabold text-xs flex items-center gap-1.5 cursor-pointer" style="background-color: #FDE047; color: #1E407A;">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
                 <span>Kelola Semua Lagu Tema</span>
             </button>
-            <span class="text-xs font-semibold text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">
-                Total: <span class="text-[#FF2E3A] font-bold">{{ count($themes) }}</span> Tema
+            <span class="text-xs font-extrabold text-[#1E407A] bg-white px-4 py-2 rounded-full" style="border: 1.5px solid #BAE6FD; box-shadow: 0 4px 0 #BAE6FD;">
+                Total: <span class="text-[#FF2E3A] font-extrabold">{{ count($themes) }}</span> Tema
             </span>
         </div>
     </div>
 
 
     <!-- Search & Filter Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">
+    <div class="bg-white rounded-3xl p-4 sm:p-5" style="border: 1.5px solid #BAE6FD; box-shadow: 0 5px 0 #BAE6FD;">
         <form method="GET" action="{{ route('admin.themes.index') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <!-- Search Query -->
             <div class="sm:col-span-6 relative">
@@ -56,11 +59,11 @@
 
             <!-- Submit Button & Reset -->
             <div class="sm:col-span-2 flex items-center gap-2">
-                <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-[#FF2E3A] hover:bg-[#E02631] text-white text-xs font-bold transition shadow-xs">
+                <button type="submit" class="btn-3d-red flex-1 px-4 py-2 rounded-full bg-[#FF2E3A] text-white text-xs font-extrabold cursor-pointer">
                     Filter
                 </button>
                 @if(request()->hasAny(['q', 'tier', 'status']))
-                <a href="{{ route('admin.themes.index') }}" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-semibold hover:bg-slate-50 transition">
+                <a href="{{ route('admin.themes.index') }}" class="btn-3d-white px-3.5 py-2 rounded-full border border-slate-300 text-[#1E407A] text-xs font-bold bg-white hover:bg-slate-50">
                     Reset
                 </a>
                 @endif
@@ -69,40 +72,51 @@
     </div>
 
     <!-- Themes Grid Cards (5 Kolom Desktop & 3 Kolom Smartphone Sesuai Permintaan) -->
-    <div class="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3.5 lg:gap-4 xl:gap-5">
-        @forelse($themes as $theme)
-        <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group">
+    @php
+        $adminThemePastels = [
+            ['bg' => '#FCE7F3', 'shadow' => '#FBCFE8'],
+            ['bg' => '#E0F2FE', 'shadow' => '#BAE6FD'],
+            ['bg' => '#EDE9FE', 'shadow' => '#DDD6FE'],
+            ['bg' => '#D1FAE5', 'shadow' => '#A7F3D0'],
+            ['bg' => '#FEF3C7', 'shadow' => '#FDE68A'],
+        ];
+    @endphp
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
+        @forelse($themes as $atIdx => $theme)
+        @php
+            $atPastel = $adminThemePastels[$atIdx % count($adminThemePastels)];
+        @endphp
+        <div class="playful-dash-card bg-white rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group p-1.5" style="--card-shadow: {{ $atPastel['shadow'] }}; border: 1.5px solid {{ $atPastel['shadow'] }};">
             <!-- Top Part -->
             <div>
-                <!-- Mockup Preview Banner Header -->
-                <div class="relative h-28 sm:h-36 md:h-40 lg:h-44 bg-slate-100 overflow-hidden flex items-center justify-center border-b border-slate-100">
-                    <div class="w-20 h-32 sm:w-24 sm:h-40 transform scale-75 sm:scale-80 lg:scale-90 -translate-y-1 sm:-translate-y-2 pointer-events-none">
-                        @include('partials.theme-phone-mockup', ['theme' => $theme])
-                    </div>
-                    
+                <!-- Mockup Preview Banner Header (Full Unclipped 9:16 Phone Mockup) -->
+                <div class="p-2 rounded-xl sm:rounded-2xl flex flex-col items-center justify-center relative overflow-hidden" style="background-color: {{ $atPastel['bg'] }};">
                     <!-- Top Badges -->
-                    <div class="absolute top-1.5 sm:top-2.5 left-1.5 sm:left-2.5 flex items-center gap-1 sm:gap-1.5">
-                        <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold uppercase tracking-wider {{ $theme->tier === 'premium' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-800 text-white' }}">
-                            {{ $theme->tier }}
-                        </span>
-                        <span class="px-1 sm:px-1.5 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold bg-white/90 backdrop-blur-xs text-slate-700 shadow-2xs">
-                            ID: {{ $theme->id }}
-                        </span>
-                    </div>
+                    <div class="w-full flex items-center justify-between gap-1 mb-1 z-10">
+                        <div class="flex items-center gap-1">
+                            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold uppercase tracking-wider {{ $theme->tier === 'premium' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-800 text-white' }}">
+                                {{ $theme->tier }}
+                            </span>
+                            <span class="px-1 sm:px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold bg-white/90 text-slate-700 shadow-2xs">
+                                ID: {{ $theme->id }}
+                            </span>
+                        </div>
 
-                    <!-- Status Toggle Badge (Top Right) -->
-                    <div class="absolute top-1.5 sm:top-2.5 right-1.5 sm:right-2.5">
                         @if($theme->is_active)
-                        <span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold bg-emerald-100 text-emerald-800 shadow-xs">
+                        <span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold bg-emerald-100 text-emerald-800 shadow-xs shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span>Aktif</span>
                         </span>
                         @else
-                        <span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-bold bg-slate-200 text-slate-700 shadow-xs">
+                        <span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-bold bg-slate-200 text-slate-700 shadow-xs shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                             <span>Nonaktif</span>
                         </span>
                         @endif
+                    </div>
+
+                    <div class="pointer-events-none" style="transform: scale(0.56); transform-origin: center; margin-top: -4.6rem; margin-bottom: -4.6rem;">
+                        @include('partials.theme-phone-mockup', ['theme' => $theme, 'size' => 'catalog'])
                     </div>
                 </div>
 

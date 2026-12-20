@@ -5,13 +5,14 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DuitkuController;
-use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\RsvpController;
 use App\Http\Controllers\ThemeController;
+use App\Models\Invitation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -38,7 +39,7 @@ Route::get('/about', [HomeController::class, 'about']); // Alias /about
 
 // Dynamic SEO Sitemap XML
 Route::get('/sitemap.xml', function () {
-    $invitations = \App\Models\Invitation::where('status', 'published')
+    $invitations = Invitation::where('status', 'published')
         ->latest('updated_at')
         ->get();
 
@@ -185,5 +186,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/music/{music}/toggle-active', [AdminController::class, 'toggleMusicActive'])->name('music.toggleActive');
     Route::post('/music/{music}/tier', [AdminController::class, 'updateMusicTier'])->name('music.updateTier');
     Route::post('/music/{music}/move', [AdminController::class, 'moveMusic'])->name('music.move');
+    Route::delete('/music', [AdminController::class, 'destroyAllMusic'])->name('music.destroyAll');
     Route::delete('/music/{music}', [AdminController::class, 'destroyMusic'])->name('music.destroy');
 });

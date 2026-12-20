@@ -36,7 +36,9 @@ class HomeController extends Controller
                 ];
             });
 
-        return view('home', compact('themes'));
+        $heroPhones = Theme::heroPhones();
+
+        return view('home', compact('themes', 'heroPhones'));
     }
 
     public function pricing()

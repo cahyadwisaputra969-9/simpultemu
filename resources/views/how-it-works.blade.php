@@ -4,345 +4,321 @@
 @section('description', 'Panduan cara membuat undangan pernikahan digital online dalam hitungan menit: pilih tema, isi data mempelai & acara, unggah foto & musik, lalu bagikan link personal ke tamu via WhatsApp.')
 @section('keywords', 'cara membuat undangan pernikahan digital, tutorial buat undangan online gratis, langkah membuat undangan nikah digital, sebar undangan whatsapp, simpultemu')
 
+@push('styles')
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    .playful-how-scope {
+        font-family: 'Nunito', var(--font-sans), sans-serif;
+    }
+    .playful-display {
+        font-family: 'Fredoka', 'Outfit', sans-serif !important;
+        letter-spacing: -0.015em !important;
+    }
+    .playful-step-card {
+        transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .playful-step-card:hover {
+        transform: translate3d(0, -6px, 0) scale(1.04) rotate(2deg);
+        z-index: 20;
+    }
+    .playful-card-wrap:nth-child(even) .playful-step-card:hover {
+        transform: translate3d(0, -6px, 0) scale(1.04) rotate(-2deg);
+    }
+    .playful-btn-pop {
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .playful-btn-pop:hover {
+        transform: translateY(-2px) scale(1.02);
+    }
+    .playful-btn-pop:active {
+        transform: scale(0.97);
+    }
+</style>
+@endpush
+
 @section('content')
-<div class="relative pt-20 sm:pt-24 pb-12 sm:pb-16 min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
+<div class="playful-how-scope relative pt-24 sm:pt-28 pb-14 sm:pb-20 min-h-screen overflow-hidden" style="background-color: #DFF3FF;">
+    <!-- Pastel Decorative Circles & 3 Dots -->
+    <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <div class="absolute rounded-full" style="width: 460px; height: 460px; top: -120px; right: -100px; background-color: #BFE8FF;"></div>
+        <div class="absolute rounded-full" style="width: 240px; height: 240px; top: 45%; left: -90px; background-color: #BFE8FF;"></div>
+        <!-- Ornamen 2D Minimal (Melengkapi Ornamen 3D) -->
+        <svg class="playful-spin absolute" style="top: 108px; left: 5%; width: 18px; height: 18px;" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FACC15" d="M12 1.5 14.9 8.6 22.5 9.3 16.8 14.3 18.5 21.8 12 17.8 5.5 21.8 7.2 14.3 1.5 9.3 9.1 8.6Z"/>
+        </svg>
+        <svg class="playful-float-ornament absolute" style="bottom: 8%; right: 6%; width: 16px; height: 16px; animation-delay: -2.4s;" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#FB7185" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+    </div>
 
     <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
-        <!-- Header -->
-        <div class="text-center max-w-2xl sm:max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2 sm:space-y-2.5">
-            <div class="reveal-init reveal-down delay-100 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
-                <svg class="w-3 h-3 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                </svg>
-                <span>ALUR PRAKTIS 6 LANGKAH</span>
+        <!-- Header (Seimbang Kiri-Kanan) -->
+        <div class="max-w-5xl mx-auto mb-10 sm:mb-12 flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
+            <div class="text-center lg:text-left max-w-2xl space-y-2.5 sm:space-y-3">
+                <div class="reveal-init reveal-down delay-100 inline-block">
+                    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold shadow-2xs" style="background-color: #FDE047; color: #1E407A; transform: rotate(-2deg);">
+                        Alur praktis, cuma 6 langkah!
+                    </span>
+                </div>
+                <h1 class="playful-display reveal-init reveal-up delay-200 text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-tight leading-tight" style="color: #1E407A;">
+                    Cara Kerja Membuat
+                    <span class="relative inline-block" style="color: #FF2E3A;">
+                        Undangan Impian
+                        <svg class="block absolute left-0 right-0 w-full pointer-events-none" style="bottom: -6px; height: 10px;" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 7.5 C 34 2, 76 1.5, 119 4.5 C 76 7.5, 34 7, 1 7.5 Z" fill="#FACC15"/></svg>
+                    </span>
+                </h1>
+                <p class="reveal-init reveal-up delay-300 text-slate-600 text-xs sm:text-sm md:text-base font-semibold max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Tanpa ribet instal aplikasi, tanpa koding. Undangan pernikahan digitalmu siap dibagikan dalam 6 langkah terstruktur.
+                </p>
             </div>
-            <h1 class="reveal-init reveal-up delay-200 font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
-                Cara Kerja Membuat <span class="text-[#FF2E3A]">Undangan Impian</span>
-            </h1>
-            <p class="reveal-init reveal-up delay-300 font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
-                Tanpa ribet instal aplikasi, tanpa koding. Wujudkan undangan pernikahan digital praktis yang siap dibagikan dalam 6 langkah terstruktur.
-            </p>
+
+            <div class="shrink-0 relative inline-flex items-center justify-center">
+                <svg class="playful-spin absolute pointer-events-none z-20" style="top: -4px; left: -6px; width: 20px; height: 20px;" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FACC15" d="M12 1.5 14.9 8.6 22.5 9.3 16.8 14.3 18.5 21.8 12 17.8 5.5 21.8 7.2 14.3 1.5 9.3 9.1 8.6Z"/>
+                </svg>
+                <svg class="playful-float-ornament absolute pointer-events-none z-20" style="top: 6px; right: -6px; width: 18px; height: 18px;" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FB7185" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <svg class="playful-float-ornament absolute pointer-events-none z-20" style="bottom: 6px; left: -4px; width: 15px; height: 15px; animation-delay: -1.8s;" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#F472B6" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <svg class="playful-spin absolute pointer-events-none z-20" style="bottom: -2px; right: -4px; width: 16px; height: 16px; animation-duration: 6s; animation-direction: reverse;" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FACC15" d="M12 1.5 14.9 8.6 22.5 9.3 16.8 14.3 18.5 21.8 12 17.8 5.5 21.8 7.2 14.3 1.5 9.3 9.1 8.6Z"/>
+                </svg>
+                <div class="reveal-init mascot-pop-stage shrink-0 relative inline-flex items-center justify-center p-2" data-mascot-msg="Cuma 6 langkah langsung jadi! 💡">
+                    <div class="mascot-pop-circle w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 rounded-full pointer-events-none" style="background-color: #B5E2FF; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85), 0 10px 22px rgba(30, 64, 122, 0.10);"></div>
+                    <img
+                        src="{{ asset('images/mascots/mascot-cara-kerja.png') }}?v=2"
+                        alt="Maskot SimpulTemu Cara Kerja"
+                        class="mascot-pop-char absolute z-10 w-32 sm:w-36 lg:w-44 h-auto object-contain pointer-events-none select-none drop-shadow-[0_10px_18px_rgba(30,64,122,0.14)]"
+                    >
+                </div>
+            </div>
         </div>
 
-        <!-- Horizontal Step Indicator (Desktop & Tablet) -->
+        @php
+            $stepsData = [
+                [
+                    'num' => '1',
+                    'badge' => 'Langkah 1 • Bebas pilih',
+                    'title' => 'Pilih Desain & Tema Undangan',
+                    'desc' => 'Pilih dari koleksi 20 tema pernikahan yang dirancang profesional. Tersedia 10 tema Basic gratis serta 10 tema Premium dengan musik latar.',
+                    'tags' => ['20 Tema Visual', 'Basic & Premium'],
+                    'bg' => '#E0F2FE',
+                    'border' => '#BAE6FD',
+                    'delay' => 'delay-100',
+                ],
+                [
+                    'num' => '2',
+                    'badge' => 'Langkah 2 • Studio foto khusus',
+                    'title' => 'Header & Studio Foto Tema',
+                    'desc' => 'Tentukan judul, buat tautan unik, dan unggah foto sesuai tema: Cover Buka Undangan, Countdown, Galeri Foto, hingga Love Story.',
+                    'tags' => ['Custom Slug URL', 'Foto Tema'],
+                    'bg' => '#D1FAE5',
+                    'border' => '#A7F3D0',
+                    'delay' => 'delay-200',
+                ],
+                [
+                    'num' => '3',
+                    'badge' => 'Langkah 3 • Isi data',
+                    'title' => 'Data Mempelai',
+                    'desc' => 'Isi nama kalian berdua, nama panggilan, data orang tua, tautan media sosial, serta foto profil pengantin dan cerita singkat.',
+                    'tags' => ['Nama & Foto', 'Cerita Cinta'],
+                    'bg' => '#DCFCE7',
+                    'border' => '#BBF7D0',
+                    'delay' => 'delay-300',
+                ],
+                [
+                    'num' => '4',
+                    'badge' => 'Langkah 4 • Atur jadwal',
+                    'title' => 'Acara Akad & Resepsi',
+                    'desc' => 'Atur tanggal, waktu, dan alamat lengkap pelaksanaan akad & resepsi, lengkap dengan navigasi Google Maps dan countdown otomatis.',
+                    'tags' => ['Countdown', 'Navigasi Maps'],
+                    'bg' => '#EDE9FE',
+                    'border' => '#DDD6FE',
+                    'delay' => 'delay-400',
+                ],
+                [
+                    'num' => '5',
+                    'badge' => 'Langkah 5 • Pilih fitur',
+                    'title' => 'Fitur & Kado Digital',
+                    'desc' => 'Aktifkan galeri foto, pemutar musik latar romantis, kutipan ayat/doa, serta amplop digital (transfer bank & QRIS) dan alamat kado.',
+                    'tags' => ['Amplop & QRIS', 'Musik Romantis'],
+                    'bg' => '#FCE7F3',
+                    'border' => '#FBCFE8',
+                    'delay' => 'delay-500',
+                ],
+                [
+                    'num' => '6',
+                    'badge' => 'Langkah 6 • Siap dibagikan',
+                    'title' => 'Sebar & Kelola Tamu',
+                    'desc' => 'Kelola daftar tamu dan hasilkan tautan personal (?to=Nama). Bagikan lewat WhatsApp sekali klik dan pantau RSVP tamu.',
+                    'tags' => ['Sebar WA 1-Klik', 'RSVP & Buku Tamu'],
+                    'bg' => '#E0F2FE',
+                    'border' => '#BAE6FD',
+                    'delay' => 'delay-600',
+                ],
+            ];
+        @endphp
+
+        <!-- 6-Step Visual Timeline Stepper (Playful Style) -->
         <style>
-            .how-step-line { top: 1.5rem; }
-            .how-step-line-mobile { top: 1.25rem; }
-            @media (min-width: 1024px) {
-                .how-step-line { top: 1.75rem; }
+            .how-stepper-halves {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .how-stepper-triple {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .how-step-icon {
+                width: 46px;
+                height: 46px;
+            }
+            @media (min-width: 768px) {
+                .how-stepper-halves {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 0.75rem;
+                }
+                .how-stepper-triple {
+                    gap: 0.75rem;
+                }
+                .how-step-icon {
+                    width: 56px;
+                    height: 56px;
+                }
+            }
+            @keyframes howLineProgress {
+                0% { transform: scaleX(0); opacity: 0.3; }
+                100% { transform: scaleX(1); opacity: 1; }
             }
             @keyframes howStepPop {
-                0% {
-                    opacity: 0;
-                    transform: translateY(12px) scale(0.82);
-                }
-                100% {
-                    opacity: 1;
-                    transform: translateY(0) scale(1);
-                }
+                0% { opacity: 0; transform: translateX(-14px) scale(0.82); }
+                70% { opacity: 1; transform: translateX(2px) scale(1.06); }
+                100% { opacity: 1; transform: translateX(0) scale(1); }
             }
-            @keyframes howLineDraw {
-                0% {
-                    transform: translateY(-50%) scaleX(0);
-                }
-                100% {
-                    transform: translateY(-50%) scaleX(1);
-                }
-            }
-            .how-step-node {
-                opacity: 0;
-                animation: howStepPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-            }
-            .how-step-segment {
+            .how-line-animate {
                 transform-origin: left center;
-                transform: translateY(-50%) scaleX(0);
-                animation: howLineDraw 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                transform: scaleX(0);
+                animation: howLineProgress 1.10s linear 0.15s forwards;
+            }
+            .how-line-mob-1 {
+                transform-origin: left center;
+                transform: scaleX(0);
+                animation: howLineProgress 0.45s linear 0.15s forwards;
+            }
+            .how-line-mob-2 {
+                transform-origin: left center;
+                transform: scaleX(0);
+                animation: howLineProgress 0.45s linear 0.78s forwards;
+            }
+            .how-step-animate {
+                opacity: 0;
+                animation: howStepPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
             }
         </style>
         @php
-        $indicators = [
-            ['step' => '1', 'title' => 'Pilih Tema', 'type' => 'palette'],
-            ['step' => '2', 'title' => 'Header & Foto Tema', 'type' => 'image'],
-            ['step' => '3', 'title' => 'Data Mempelai', 'type' => 'users'],
-            ['step' => '4', 'title' => 'Acara', 'type' => 'calendar'],
-            ['step' => '5', 'title' => 'Fitur & Kado', 'type' => 'gift'],
-            ['step' => '6', 'title' => 'Sebar & Tamu', 'type' => 'send'],
-        ];
+            $timelineSteps = [
+                ['num' => '1', 'label' => 'Pilih Tema', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>'],
+                ['num' => '2', 'label' => 'Header &amp; Foto Tema', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>'],
+                ['num' => '3', 'label' => 'Data Mempelai', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>'],
+                ['num' => '4', 'label' => 'Acara', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/></svg>'],
+                ['num' => '5', 'label' => 'Fitur &amp; Kado', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>'],
+                ['num' => '6', 'label' => 'Sebar &amp; Tamu', 'svg' => '<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m22 2-7 20-4-9-9-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13"/></svg>'],
+            ];
+            $timelineHalves = [array_slice($timelineSteps, 0, 3), array_slice($timelineSteps, 3, 3)];
         @endphp
+        <div class="relative mb-10 sm:mb-12">
+            <!-- Connector Line (Desktop Progressive Left-to-Right across all 6) -->
+            <div class="how-line-animate hidden md:block absolute z-0 pointer-events-none" style="left: 8%; right: 8%; top: 28px; border-top: 2.5px dashed #FDA4AF;"></div>
 
-        <!-- Mobile Step Indicator (2 Baris: 3 Atas, 3 Bawah) -->
-        <div class="mb-8 md:hidden space-y-5">
-            @foreach(array_chunk($indicators, 3, true) as $rowIdx => $rowItems)
-            <div class="relative grid grid-cols-3 items-start">
-                <div class="how-step-line-mobile absolute -translate-y-1/2 h-0.5 bg-slate-200 -z-0" style="left: calc(100% / 6); right: calc(100% / 6);"></div>
-                @for($seg = 0; $seg < 2; $seg++)
-                <div class="how-step-line-mobile how-step-segment absolute h-0.5 bg-[#FF2E3A] -z-0" style="left: calc((100% / 6) + ({{ $seg }} * 100% / 3)); width: calc(100% / 3); animation-delay: {{ number_format(0.12 + ((($rowIdx * 3) + $seg) * 0.20), 2, '.', '') }}s;"></div>
-                @endfor
-
-                @foreach($rowItems as $idx => $ind)
-                <div class="how-step-node relative z-10 flex flex-col items-center px-1" style="animation-delay: {{ number_format($idx * 0.20, 2, '.', '') }}s;">
-                    <div class="w-10 h-10 rounded-xl bg-[#FF2E3A] text-white border-2 border-white shadow-md flex items-center justify-center">
-                        @if($ind['type'] === 'palette')
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/></svg>
-                        @elseif($ind['type'] === 'image')
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
-                        @elseif($ind['type'] === 'users')
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0z"/></svg>
-                        @elseif($ind['type'] === 'calendar')
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
-                        @elseif($ind['type'] === 'gift')
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m7-9v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8m7-4H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/></svg>
-                        @else
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
-                        @endif
+            <div class="how-stepper-halves relative z-10">
+                @foreach($timelineHalves as $halfIdx => $halfSteps)
+                    <div class="relative">
+                        <!-- Connector Line (Mobile per row of 3) -->
+                        <div class="{{ $halfIdx === 0 ? 'how-line-mob-1' : 'how-line-mob-2' }} md:hidden absolute z-0 pointer-events-none" style="left: 16.6%; right: 16.6%; top: 23px; border-top: 2px dashed #FDA4AF;"></div>
+                        <div class="how-stepper-triple relative z-10">
+                            @foreach($halfSteps as $sIdx => $ts)
+                                @php $globalIdx = ($halfIdx * 3) + $sIdx; @endphp
+                                <div class="how-step-animate flex flex-col items-center text-center group" style="animation-delay: {{ number_format(0.10 + ($globalIdx * 0.22), 2, '.', '') }}s;">
+                                    <div class="how-step-icon rounded-2xl bg-[#FF2E3A] text-white flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1" style="border: 3px solid #FFFFFF; box-shadow: 0 5px 0 #C41420, 0 8px 18px rgba(255, 46, 58, 0.22);">
+                                        {!! $ts['svg'] !!}
+                                    </div>
+                                    <span class="mt-2 text-[11px] sm:text-xs md:text-sm font-extrabold leading-tight" style="color: #1E407A;">{!! $ts['label'] !!}</span>
+                                    <span class="mt-0.5 text-[9.5px] md:text-[10px] font-extrabold text-[#FF2E3A]">Langkah {{ $ts['num'] }}</span>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
-                    <span class="mt-1.5 font-serif font-semibold text-[10px] text-slate-900 text-center leading-tight">
-                        {{ $ind['title'] }}
-                    </span>
-                    <span class="text-[9px] text-[#FF2E3A] font-mono font-medium">Langkah {{ $ind['step'] }}</span>
-                </div>
                 @endforeach
             </div>
+        </div>
+
+        <!-- 6 Pastel Step Cards Grid (2 Kolom di Smartphone, 3 Kolom di Desktop) -->
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6 items-stretch pt-3">
+            @foreach($stepsData as $step)
+                <div class="playful-card-wrap reveal-init reveal-up {{ $step['delay'] }} flex">
+                    <div class="playful-step-card relative w-full rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col justify-between mt-2" style="background-color: #FFFFFF; border: 1.5px solid {{ $step['border'] }}; box-shadow: 0 7px 0 {{ $step['border'] }};">
+                        <!-- Floating Red Number Badge -->
+                        <span class="absolute -top-3 left-3.5 sm:-top-3.5 sm:left-6 w-6 h-6 sm:w-8 sm:h-8 rounded-full text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shadow-sm" style="background-color: #FF2E3A;">
+                            {{ $step['num'] }}
+                        </span>
+
+                        <div class="pt-1.5 sm:pt-2 space-y-1.5 sm:space-y-2.5">
+                            <span class="inline-block px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-extrabold shadow-2xs" style="background-color: {{ $step['bg'] }}; color: #FF2E3A;">
+                                {{ $step['badge'] }}
+                            </span>
+                            <h3 class="playful-display text-xs sm:text-lg lg:text-xl font-bold leading-snug" style="color: #1E407A;">
+                                {{ $step['title'] }}
+                            </h3>
+                            <p class="text-slate-600 text-[10.5px] sm:text-sm font-semibold leading-relaxed">
+                                {{ $step['desc'] }}
+                            </p>
+                        </div>
+
+                        <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 flex flex-wrap gap-1 sm:gap-2" style="border-top: 2px dashed {{ $step['border'] }};">
+                            @foreach($step['tags'] as $tag)
+                                <span class="px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold shadow-2xs" style="background-color: {{ $step['bg'] }}; color: #1E407A;">
+                                    {{ $tag }}
+                                </span>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             @endforeach
         </div>
 
-        <div class="mb-14 hidden md:block">
-            <div class="relative grid items-start" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
-                <div class="how-step-line absolute -translate-y-1/2 h-0.5 bg-slate-200 -z-0" style="left: calc(100% / 12); right: calc(100% / 12);"></div>
-                @for($seg = 0; $seg < 5; $seg++)
-                <div class="how-step-line how-step-segment absolute h-0.5 bg-[#FF2E3A] -z-0" style="left: calc((100% / 12) + ({{ $seg }} * 100% / 6)); width: calc(100% / 6); animation-delay: {{ number_format(0.12 + ($seg * 0.20), 2, '.', '') }}s;"></div>
-                @endfor
+        <!-- Bottom Red Action Card (Persis Referensi) -->
+        <div class="reveal-init reveal-scale delay-200 mt-12 sm:mt-14 relative rounded-3xl px-6 py-10 sm:px-12 sm:py-12 text-center overflow-hidden shadow-[0_18px_40px_rgba(217,32,47,0.28)]" style="background-color: #FF2E3A;">
+            <div class="absolute -top-12 -left-12 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+            <div class="absolute -bottom-14 -right-10 w-48 h-48 rounded-full bg-white/10 pointer-events-none"></div>
 
-                @foreach($indicators as $idx => $ind)
-                <div class="how-step-node relative z-10 flex flex-col items-center group" style="animation-delay: {{ number_format($idx * 0.20, 2, '.', '') }}s;">
-                    <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-[#FF2E3A] text-white border-4 border-white shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                        @if($ind['type'] === 'palette')
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/></svg>
-                        @elseif($ind['type'] === 'image')
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
-                        @elseif($ind['type'] === 'users')
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0z"/></svg>
-                        @elseif($ind['type'] === 'calendar')
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
-                        @elseif($ind['type'] === 'gift')
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m7-9v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8m7-4H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/></svg>
-                        @else
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
-                        @endif
-                    </div>
-                    <span class="mt-2.5 font-serif font-semibold text-xs text-slate-900 text-center whitespace-nowrap">
-                        {{ $ind['title'] }}
-                    </span>
-                    <span class="text-[10px] text-[#FF2E3A] font-mono font-medium">Langkah {{ $ind['step'] }}</span>
+            <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                <h2 class="playful-display text-2xl sm:text-4xl font-bold text-white leading-tight">
+                    Siap Membuat Undangan Pernikahanmu?
+                </h2>
+                <p class="text-xs sm:text-base text-white/90 font-semibold">
+                    Hanya butuh beberapa menit untuk menyusun undangan yang indah dan berkesan.
+                </p>
+                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a
+                        href="{{ route('register') }}"
+                        class="btn-3d-yellow w-full sm:w-auto px-8 py-3.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer"
+                        style="background-color: #FDE047; color: #1E407A;"
+                    >
+                        Daftar &amp; Buat Sekarang
+                    </a>
+                    <a
+                        href="{{ route('themes.index') }}"
+                        class="btn-3d-white w-full sm:w-auto px-8 py-3.5 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#FF2E3A] cursor-pointer"
+                    >
+                        Lihat 20 Tema Pilihan
+                    </a>
                 </div>
-                @endforeach
-            </div>
-        </div>
-
-        <!-- Step Cards Grid: 2 Kolom di Smartphone (grid-cols-2), 3 Kolom di Desktop (lg:grid-cols-3) -->
-        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 lg:gap-6 items-stretch">
-            <!-- Step 1 -->
-            <div class="reveal-init reveal-up delay-100 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    01
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.563-2.512 5.563-5.563C22 6.5 17.5 2 12 2z"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 1
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Bebas Pilih
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Pilih Desain &amp; Tema Undangan
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Pilih dari koleksi 20 tema pernikahan yang dirancang profesional. Tersedia 10 tema Basic gratis serta 10 tema Premium dengan kemewahan ekstra dan musik latar.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">20 Tema Visual</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">10 Basic &amp; 10 Premium</span>
-                </div>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="reveal-init reveal-up delay-200 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    02
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 2
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Studio Foto Khusus
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Header &amp; Studio Foto Tema
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Tentukan headline judul, custom slug tautan unik, dan unggah foto sesuai tema: Cover Buka Undangan, Countdown, Galeri Foto, hingga Love Story.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Custom Slug URL</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Cover &amp; Galeri</span>
-                </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="reveal-init reveal-up delay-300 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    03
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0z"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 3
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Data Pasangan
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Lengkapi Data Mempelai
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Masukkan data mempelai pria &amp; wanita: nama lengkap, panggilan, data keluarga besar, tautan akun Instagram, serta foto avatar profil pengantin.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Mempelai Pria &amp; Wanita</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Data Orang Tua</span>
-                </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="reveal-init reveal-up delay-400 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    04
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 4
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Waktu &amp; Lokasi
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Jadwal &amp; Navigasi Lokasi
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Atur tanggal dan waktu pelaksanaan akad nikah &amp; resepsi secara rinci, dilengkapi alamat gedung, navigasi Google Maps, dan countdown otomatis.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Akad &amp; Resepsi</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Google Maps</span>
-                </div>
-            </div>
-
-            <!-- Step 5 -->
-            <div class="reveal-init reveal-up delay-500 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    05
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" stroke-linecap="round" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m7-9v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8m7-4H7.5a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8zm0 0h4.5a2.5 2.5 0 1 0 0-5C13 3 12 8 12 8z"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 5
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Amplop &amp; Musik
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Fitur Amplop Digital &amp; Musik
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Aktifkan kemudahan amplop digital (transfer bank &amp; QRIS), alamat kado fisik, kutipan ayat suci cinta, dan pemutar musik latar romantis.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Amplop &amp; QRIS</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Musik Romantis</span>
-                </div>
-            </div>
-
-            <!-- Step 6 -->
-            <div class="reveal-init reveal-up delay-600 relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border border-slate-200/90 hover:border-slate-300 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
-                <div class="absolute -right-2 -bottom-3 sm:-right-4 sm:-bottom-6 font-serif text-5xl sm:text-7xl lg:text-8xl font-bold text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors">
-                    06
-                </div>
-                <div>
-                    <div class="flex items-center justify-between gap-1.5 mb-2.5 sm:mb-4">
-                        <div class="w-9 h-9 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center shadow-2xs border border-[#BAEAF8] shrink-0">
-                            <svg class="w-4.5 h-4.5 sm:w-6 sm:h-6 lg:w-7 lg:h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/></svg>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] font-semibold border border-[#BAEAF8] whitespace-nowrap">
-                            Langkah 6
-                        </span>
-                    </div>
-                    <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
-                        • Sekali Klik
-                    </div>
-                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
-                        Sebar Undangan WhatsApp &amp; Tamu
-                    </h3>
-                    <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
-                        Kelola tamu dan hasilkan tautan unik personal (?to=Nama). Bagikan langsung via WhatsApp 1-klik dengan pesan otomatis dan RSVP digital.
-                    </p>
-                </div>
-                <div class="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex flex-wrap gap-1 sm:gap-1.5 relative z-10">
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">Sebar WA 1-Klik</span>
-                    <span class="bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded text-[8.5px] sm:text-[10px] text-slate-600 font-mono">RSVP &amp; Buku Tamu</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Action Card -->
-        <div class="mt-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FF2E3A] to-[#C71722] text-white border border-[#E01E2A] text-center space-y-5 shadow-xl">
-            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
-                Siap Membuat Undangan Pernikahan Anda?
-            </h3>
-            <p class="text-sm sm:text-base text-white/90 font-light max-w-lg mx-auto">
-                Hanya butuh beberapa menit untuk menyusun undangan yang indah dan berkesan.
-            </p>
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a
-                    href="{{ route('themes.index') }}"
-                    class="px-8 py-3.5 rounded-full text-sm font-semibold border border-white text-white hover:bg-white hover:text-[#FF2E3A] transition-all duration-300"
-                >
-                    Lihat 20 Tema Pilihan
-                </a>
-                <a
-                    href="{{ route('register') }}"
-                    class="px-8 py-3.5 rounded-full text-sm font-bold text-[#FF2E3A] bg-white hover:bg-slate-50 transition-all duration-300 shadow"
-                >
-                    Daftar & Buat Sekarang
-                </a>
             </div>
         </div>
     </div>

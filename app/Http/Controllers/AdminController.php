@@ -6,6 +6,7 @@ use App\Models\Comment;
 use App\Models\Invitation;
 use App\Models\Music;
 use App\Models\Theme;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -30,6 +31,60 @@ class AdminController extends Controller
         $recentInvitations = Invitation::with(['user', 'theme'])->latest()->take(5)->get();
         $recentComments = Comment::with('invitation')->latest()->take(5)->get();
 
+        // Pendapatan 6 Bulan Terakhir (Real Data dari Transaksi Sukses)
+        $sixMonthsStart = now()->subMonths(5)->startOfMonth();
+        $paidTransactions = Transaction::whereIn('status', ['success', 'paid', 'settlement'])
+            ->where(function ($q) use ($sixMonthsStart) {
+                $q->where('paid_at', '>=', $sixMonthsStart)
+                    ->orWhere(function ($q2) use ($sixMonthsStart) {
+                        $q2->whereNull('paid_at')->where('created_at', '>=', $sixMonthsStart);
+                    });
+            })
+            ->get(['amount', 'paid_at', 'created_at']);
+
+        $monthlyTotals = [];
+        foreach ($paidTransactions as $tx) {
+            $monthKey = ($tx->paid_at ?? $tx->created_at)->format('Y-m');
+            $monthlyTotals[$monthKey] = ($monthlyTotals[$monthKey] ?? 0) + (int) $tx->amount;
+        }
+
+        $indoMonths = [
+            1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun',
+            7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+        ];
+
+        $rawMonths = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $dt = now()->subMonths($i);
+            $key = $dt->format('Y-m');
+            $rawMonths[] = [
+                'label' => $indoMonths[(int) $dt->format('n')],
+                'amount' => $monthlyTotals[$key] ?? 0,
+                'is_current' => $i === 0,
+            ];
+        }
+
+        $maxRevenue = max(1, (int) collect($rawMonths)->max('amount'));
+        $revenueChart = array_map(function (array $m) use ($maxRevenue): array {
+            $pct = $m['amount'] > 0
+                ? max(14, (int) round(($m['amount'] / $maxRevenue) * 100))
+                : 8;
+
+            return [
+                'label' => $m['label'],
+                'amount' => $m['amount'],
+                'formatted' => 'Rp '.number_format($m['amount'], 0, ',', '.'),
+                'height_pct' => $pct,
+                'is_current' => $m['is_current'],
+            ];
+        }, $rawMonths);
+
+        // Top 5 Tema Terpopuler
+        $popularThemes = Theme::withCount('invitations')
+            ->orderByDesc('invitations_count')
+            ->take(5)
+            ->get(['id', 'name']);
+
         return view('admin.index', compact(
             'totalUsers',
             'totalInvitations',
@@ -38,7 +93,9 @@ class AdminController extends Controller
             'totalMusic',
             'recentUsers',
             'recentInvitations',
-            'recentComments'
+            'recentComments',
+            'revenueChart',
+            'popularThemes'
         ));
     }
 
@@ -469,7 +526,7 @@ class AdminController extends Controller
             $query->whereIn('tier', $accessibleTiers);
         }
 
-        $musicList = $query->orderBy('order', 'asc')->paginate(50)->withQueryString();
+        $musicList = $query->orderBy('order', 'asc')->paginate(10)->withQueryString();
         $totalActive = Music::where('is_active', true)->count();
         $totalTracks = Music::count();
 
@@ -724,5 +781,26 @@ class AdminController extends Controller
         Music::reindexOrders();
 
         return back()->with('success', "Lagu '{$title}' (sebelumnya nomor #{$deletedOrder}) berhasil dihapus. Nomor urut lagu lainnya otomatis dinaikkan.");
+    }
+
+    /**
+     * Remove all music tracks from the library.
+     */
+    public function destroyAllMusic(): RedirectResponse
+    {
+        $tracks = Music::all();
+        $count = $tracks->count();
+
+        foreach ($tracks as $music) {
+            if (! str_starts_with($music->file_path, 'http://') && ! str_starts_with($music->file_path, 'https://')) {
+                $cleanPath = ltrim($music->file_path, '/');
+                if (Storage::disk('public')->exists($cleanPath)) {
+                    Storage::disk('public')->delete($cleanPath);
+                }
+            }
+            $music->delete();
+        }
+
+        return back()->with('success', "Semua {$count} lagu berhasil dihapus dari pustaka musik.");
     }
 }

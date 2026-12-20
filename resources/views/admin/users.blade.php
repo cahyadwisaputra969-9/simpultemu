@@ -8,17 +8,20 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Manajemen Pengguna</h1>
-            <p class="text-sm text-slate-500 mt-1">Pantau dan kelola seluruh akun pengguna terdaftar di platform SimpulTemu.</p>
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider mb-1.5 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
+                Manajemen Akun
+            </span>
+            <h1 class="playful-display text-2xl sm:text-3xl font-bold" style="color: #1E407A;">Manajemen Pengguna</h1>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Pantau dan kelola seluruh akun pengguna terdaftar di platform SimpulTemu.</p>
         </div>
-        <div class="text-xs font-semibold text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">
-            Total: <span class="text-[#FF2E3A] font-bold">{{ $users->total() }}</span> Pengguna
+        <div class="text-xs font-extrabold text-[#1E407A] bg-white px-4 py-2 rounded-full" style="border: 1.5px solid #BAE6FD; box-shadow: 0 4px 0 #BAE6FD;">
+            Total: <span class="text-[#FF2E3A] font-extrabold">{{ $users->total() }}</span> Pengguna
         </div>
     </div>
 
 
     <!-- Search & Filter Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">
+    <div class="bg-white rounded-3xl p-4 sm:p-5" style="border: 1.5px solid #BAE6FD; box-shadow: 0 5px 0 #BAE6FD;">
         <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <!-- Search Query -->
             <div class="sm:col-span-6 relative">
@@ -49,11 +52,11 @@
 
             <!-- Submit Button & Reset -->
             <div class="sm:col-span-2 flex items-center gap-2">
-                <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-[#FF2E3A] hover:bg-[#E02631] text-white text-xs font-bold transition shadow-xs">
+                <button type="submit" class="btn-3d-red flex-1 px-4 py-2 rounded-full bg-[#FF2E3A] text-white text-xs font-extrabold cursor-pointer">
                     Filter
                 </button>
                 @if(request()->hasAny(['q', 'role', 'tier']))
-                <a href="{{ route('admin.users.index') }}" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-semibold hover:bg-slate-50 transition">
+                <a href="{{ route('admin.users.index') }}" class="btn-3d-white px-3.5 py-2 rounded-full border border-slate-300 text-[#1E407A] text-xs font-bold bg-white hover:bg-slate-50">
                     Reset
                 </a>
                 @endif
@@ -62,7 +65,7 @@
     </div>
 
     <!-- Users Table Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+    <div class="bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
         <!-- Mobile Card List (< md) -->
         <div class="md:hidden divide-y divide-slate-100">
             @forelse($users as $user)

@@ -39,10 +39,10 @@
         background-position: left center, right 80%;
         background-repeat: no-repeat;
         min-height: 195px;
-        border-radius: 1rem;
-        border: 1px solid #D4E7F5;
+        border-radius: 1.5rem;
+        border: 1.5px solid #BAE6FD;
         padding: 2.25rem 2.25rem;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 6px 0 #BAE6FD, 0 10px 24px rgba(22, 46, 84, 0.06);
     }
     .wizard-banner-title {
         font-size: 2.15rem !important;
@@ -55,10 +55,156 @@
 #current-step-title,
 #wizardSheetStepTitle,
 .wizard-step-heading,
-.wizard-section-heading {
-    font-family: 'Outfit', var(--font-heading) !important;
-    color: #162E54 !important;
-    letter-spacing: -0.025em !important;
+.wizard-section-heading,
+.wizard-banner-title {
+    font-family: 'Fredoka', 'Outfit', sans-serif !important;
+    color: #1E407A !important;
+    letter-spacing: -0.015em !important;
+}
+
+/* Playful Pastel & 3D Tactile Styling for Wizard Steps 1-6 (CSS-Only, Zero Logic Changes) */
+#wizard-progress-card,
+.wizard-step-pane > .bg-white {
+    border-radius: 1.5rem !important;
+    border: 1.5px solid #BAE6FD !important;
+    box-shadow: 0 6px 0 #BAE6FD, 0 14px 28px rgba(30, 64, 122, 0.06) !important;
+}
+
+/* Ganti semua latar krem #FAF8F5 & border #E7E0D6 secara menyeluruh ke Putih Bersih + Pastel 3D */
+[class~="bg-[#FAF8F5]"],
+[class~="bg-[#FDFBF7]"],
+.wizard-step-pane .bg-neutral-50\/70,
+.wizard-step-pane .bg-neutral-50\/60,
+.wizard-step-pane .bg-neutral-50\/50,
+.wizard-step-pane .bg-stone-50\/70 {
+    background-color: #FFFFFF !important;
+    border-color: #DCEEFF !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.wizard-step-pane [class~="bg-[#FAF8F5]"].rounded-2xl,
+.wizard-step-pane [class~="bg-[#FDFBF7]"].rounded-2xl,
+.wizard-step-pane .bg-neutral-50\/70.rounded-2xl {
+    border-width: 1.5px !important;
+    border-radius: 1.25rem !important;
+    box-shadow: 0 4px 0 #E0F2FE, 0 8px 18px rgba(30, 64, 122, 0.04) !important;
+}
+[class~="border-[#E7E0D6]"] {
+    border-color: #DCEEFF !important;
+}
+
+/* Crisp Form Labels */
+.wizard-step-pane label {
+    color: #1E407A !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.015em;
+}
+
+/* Modern Tactile Inputs, Selects & Textareas */
+.wizard-step-pane input[type="text"],
+.wizard-step-pane input[type="email"],
+.wizard-step-pane input[type="url"],
+.wizard-step-pane input[type="date"],
+.wizard-step-pane input[type="time"],
+.wizard-step-pane input[type="number"],
+.wizard-step-pane select,
+.wizard-step-pane textarea {
+    background-color: #F8FBFF !important;
+    border: 1.5px solid #CBE4FA !important;
+    border-radius: 0.9rem !important;
+    color: #0F172A !important;
+    box-shadow: inset 0 2px 4px rgba(30, 64, 122, 0.03) !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+.wizard-step-pane input[type="text"]:hover,
+.wizard-step-pane input[type="email"]:hover,
+.wizard-step-pane input[type="url"]:hover,
+.wizard-step-pane input[type="date"]:hover,
+.wizard-step-pane input[type="time"]:hover,
+.wizard-step-pane input[type="number"]:hover,
+.wizard-step-pane select:hover,
+.wizard-step-pane textarea:hover {
+    border-color: #7DD3FC !important;
+    background-color: #FFFFFF !important;
+}
+.wizard-step-pane input[type="text"]:focus,
+.wizard-step-pane input[type="email"]:focus,
+.wizard-step-pane input[type="url"]:focus,
+.wizard-step-pane input[type="date"]:focus,
+.wizard-step-pane input[type="time"]:focus,
+.wizard-step-pane input[type="number"]:focus,
+.wizard-step-pane select:focus,
+.wizard-step-pane textarea:focus {
+    outline: none !important;
+    background-color: #FFFFFF !important;
+    border-color: #38BDF8 !important;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16), 0 2px 6px rgba(30, 64, 122, 0.06) !important;
+}
+
+/* Galeri Dropzones & Dashed Upload Cards */
+.wizard-step-pane [class*="border-dashed"] {
+    background-color: #F6FBFF !important;
+    border-color: #7DD3FC !important;
+    border-width: 2px !important;
+    border-radius: 1.25rem !important;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+.wizard-step-pane [class*="border-dashed"]:hover {
+    background-color: #EAF6FF !important;
+    border-color: #38BDF8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(56, 189, 248, 0.14) !important;
+}
+
+/* File Input Pill Buttons */
+.wizard-step-pane input[type="file"]::file-selector-button {
+    background-color: #E0F2FE !important;
+    color: #1E407A !important;
+    border: 1.5px solid #BAE6FD !important;
+    border-radius: 9999px !important;
+    padding: 0.42rem 1rem !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    cursor: pointer;
+    margin-right: 0.75rem;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.wizard-step-pane input[type="file"]::file-selector-button:hover {
+    background-color: #BAE6FD !important;
+    transform: translateY(-1px);
+}
+
+/* Primary & Secondary 3D Tactile Buttons */
+.wizard-step-pane button[onclick="nextStep()"],
+.wizard-step-pane button[onclick="submitFormWithAction('publish')"] {
+    border-radius: 9999px !important;
+    box-shadow: 0 5px 0 #C41420, 0 8px 16px rgba(255, 46, 58, 0.22) !important;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease !important;
+}
+.wizard-step-pane button[onclick="nextStep()"]:hover,
+.wizard-step-pane button[onclick="submitFormWithAction('publish')"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #C41420, 0 12px 20px rgba(255, 46, 58, 0.28) !important;
+}
+.wizard-step-pane button[onclick="nextStep()"]:active,
+.wizard-step-pane button[onclick="submitFormWithAction('publish')"]:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #C41420 !important;
+}
+.wizard-step-pane button[onclick="prevStep()"],
+.wizard-step-pane button[onclick="submitFormWithAction('save')"] {
+    border-radius: 9999px !important;
+    box-shadow: 0 4px 0 #94A3B8 !important;
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease !important;
+}
+.wizard-step-pane button[onclick="prevStep()"]:hover,
+.wizard-step-pane button[onclick="submitFormWithAction('save')"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #94A3B8 !important;
+}
+.wizard-step-pane button[onclick="prevStep()"]:active,
+.wizard-step-pane button[onclick="submitFormWithAction('save')"]:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 #94A3B8 !important;
 }
 
 /* Floating Draggable Bottom Sheet for Wizard Steps 1-6 (Smartphone Only < 768px) */
@@ -246,7 +392,7 @@
             <span class="text-slate-300">•</span>
             <span class="text-xs font-medium text-slate-500">Edit Draf & Publikasi</span>
         </div>
-        <h1 class="wizard-banner-title font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+        <h1 class="wizard-banner-title font-heading text-2xl sm:text-3xl font-bold" style="color: #1E407A; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
             {{ isset($invitation) && $invitation->exists ? 'Edit Undangan: ' . $invitation->groom_nickname . ' & ' . $invitation->bride_nickname : 'Buat Undangan Baru' }}
         </h1>
         <p class="wizard-banner-subtitle text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -255,8 +401,8 @@
     </div>
 
     <!-- Quick Top Action Buttons -->
-    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:justify-end">
-        <button type="button" id="btn-preview-invitation" onclick="openPreviewInvitation()" class="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Lihat pratinjau langsung di tab baru">
+    <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto lg:justify-end">
+        <button type="button" id="btn-preview-invitation" onclick="openPreviewInvitation()" class="btn-3d-white flex-1 sm:flex-none px-4 py-2 sm:py-2.5 rounded-full border border-slate-300 bg-white text-[#1E407A] hover:bg-slate-50 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Lihat pratinjau langsung di tab baru">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -267,14 +413,14 @@
             </span>
         </button>
 
-        <button type="button" id="header-btn-prev" onclick="prevStep()" class="hidden flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs items-center justify-center gap-1.5 cursor-pointer text-center">
+        <button type="button" id="header-btn-prev" onclick="prevStep()" class="btn-3d-white hidden flex-1 sm:flex-none px-4 py-2 sm:py-2.5 rounded-full border border-slate-300 bg-white text-[#1E407A] hover:bg-slate-50 text-xs font-extrabold items-center justify-center gap-1.5 cursor-pointer text-center">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
             </svg>
             <span class="whitespace-nowrap">Sebelumnya</span>
         </button>
 
-        <button type="button" onclick="submitFormWithAction('save')" class="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer text-center">
+        <button type="button" onclick="submitFormWithAction('save')" class="btn-3d-white flex-1 sm:flex-none px-4 py-2 sm:py-2.5 rounded-full border border-slate-300 bg-white text-[#1E407A] hover:bg-slate-50 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer text-center">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
             </svg>
@@ -288,7 +434,7 @@
             </span>
         </button>
 
-        <button type="button" id="header-btn-next" onclick="nextStep()" class="flex-1 sm:flex-none px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+        <button type="button" id="header-btn-next" onclick="nextStep()" class="btn-3d-red flex-1 sm:flex-none px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-white bg-[#FF2E3A] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer text-center">
             <span class="whitespace-nowrap">Selanjutnya</span>
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -297,7 +443,7 @@
 
         <div id="header-btn-publish-wrap" class="hidden flex-1 sm:flex-none">
             @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
-            <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="w-full px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#1E3A5F] hover:bg-[#162D4A] shadow-[0_4px_14px_rgba(30,58,95,0.25)] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Buka tautan website publik undangan ini">
+            <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="btn-3d-white w-full px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[#1E407A] bg-white border border-slate-300 text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Buka tautan website publik undangan ini">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
@@ -307,7 +453,7 @@
                 </span>
             </a>
             @else
-            <button type="button" onclick="submitFormWithAction('publish')" class="w-full px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+            <button type="button" onclick="submitFormWithAction('publish')" class="btn-3d-red w-full px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-white bg-[#FF2E3A] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer text-center">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -330,20 +476,20 @@
     <div class="w-full max-w-[1680px] mx-auto space-y-6">
             
             <!-- ================= BILAH NAVIGASI LANGKAH WIZARD (STEPPER BAR) ================= -->
-            <div class="bg-white rounded-2xl border border-[#E7E0D6] p-4 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+            <div class="bg-white rounded-3xl p-4 sm:p-6" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
                 <!-- Stepper Header Info -->
-                <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E7E0D6]/70">
+                <div class="flex items-center justify-between pb-3.5 mb-4" style="border-bottom: 2px dashed #BAE6FD;">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#FF2E3A] bg-amber-100/80 px-2.5 py-0.5 rounded-full">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
                             Multi-Step Wizard
                         </span>
-                        <h2 id="current-step-title" class="wizard-step-heading font-heading text-base sm:text-lg font-bold mt-1">
+                        <h2 id="current-step-title" class="wizard-step-heading font-heading text-base sm:text-xl font-bold mt-2">
                             Langkah 1: Pilih Tema Undangan
                         </h2>
                     </div>
                     <div class="text-right">
-                        <span class="text-xs font-semibold text-stone-500">Progres Pengisian</span>
-                        <p id="current-step-counter" class="font-mono text-sm font-bold text-[#FF2E3A]">
+                        <span class="text-xs font-bold text-slate-500">Progres Pengisian</span>
+                        <p id="current-step-counter" class="playful-display text-base font-bold text-[#FF2E3A]">
                             1 / 6
                         </p>
                     </div>
@@ -1952,54 +2098,56 @@
                                     </div>
                                 </div>
 
-                                <!-- Form Tambah Tamu Tunggal (Cepat) -->
-                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs space-y-3" id="step6-single-guest-card">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-800">Tambah Tamu Baru</h5>
-                                        <button type="button" onclick="toggleStep6BulkAddSection()" id="step6-btn-bulk-toggle" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#FF2E3A] border border-rose-200/90 text-[11px] font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer shrink-0">
-                                            <svg id="step6-bulk-toggle-icon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
-                                            </svg>
-                                            <span id="step6-bulk-toggle-text">Tambah Banyak Sekaligus</span>
+                                <!-- Sub-Tab Mode Input Tamu: Tambah Massal (Default) vs Tambah 1 Tamu -->
+                                <div class="p-4 rounded-2xl bg-white border border-sky-100 shadow-2xs space-y-3" id="step6-guest-input-wrapper">
+                                    <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-sky-50 border border-sky-100">
+                                        <button type="button" id="step6-mode-btn-bulk" onclick="switchStep6GuestInputMode('bulk')" class="py-1.5 px-2.5 rounded-lg text-[11px] font-extrabold bg-[#FF2E3A] text-white shadow-2xs transition cursor-pointer">
+                                            Tambah Massal (Paste)
+                                        </button>
+                                        <button type="button" id="step6-mode-btn-single" onclick="switchStep6GuestInputMode('single')" class="py-1.5 px-2.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                                            Tambah 1 Tamu
                                         </button>
                                     </div>
-                                    <div class="space-y-2">
-                                        <input type="text" id="step6-single-guest-name" name="new_guest_name_input" data-test="new_guest_name_input" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addGuestToStep6List(); }" placeholder="Ketik nama tamu (misal: Reny Maelani)..." class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition shadow-2xs">
-                                        <div class="flex gap-2">
-                                            <input type="text" id="step6-single-guest-phone" name="new_guest_phone_input" data-test="new_guest_phone_input" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addGuestToStep6List(); }" placeholder="No. WA (Opsional)" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#FF2E3A] transition shadow-2xs">
-                                            <button type="button" id="step6-btn-add-guest" onclick="addGuestToStep6List()" class="px-4 py-2 bg-[#FF2E3A] hover:bg-[#E01E2A] text-white rounded-xl text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer shrink-0">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+
+                                    <!-- Form Tambah Banyak Sekaligus (Langsung Terbuka) -->
+                                    <div id="step6-bulk-add-section" class="space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="block text-xs font-bold text-slate-800">
+                                                Tempel (Paste) Daftar Nama Tamu
+                                            </label>
+                                            <span class="text-[10px] text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full font-bold shrink-0">1 baris = 1 tamu</span>
+                                        </div>
+                                        <textarea id="step6-bulk-guests-textarea" rows="4" placeholder="Reny Maelani&#10;Budi Santoso &amp; Pasangan&#10;Keluarga Bpk. Hendra, 08123456789" class="w-full p-3 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-400 font-sans leading-relaxed"></textarea>
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] text-slate-400">Opsional No. WA: <code class="bg-slate-100 px-1 py-0.5 rounded text-slate-600">Nama, 0812xxx</code></span>
+                                            <button type="button" onclick="submitBulkGuestsToStep6()" class="px-4 py-2 rounded-xl bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center gap-1.5 shrink-0">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                                 </svg>
-                                                <span>Tambah</span>
+                                                <span>Simpan Semua Tamu</span>
                                             </button>
                                         </div>
                                     </div>
-                                    <div class="flex items-center justify-between text-[11px] text-slate-400">
-                                        <span>Tekan <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">Enter</kbd> untuk simpan</span>
-                                        <span class="text-emerald-600 font-medium inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Siap WhatsApp</span></span>
-                                    </div>
-                                </div>
 
-                                <!-- Form Tambah Banyak Sekaligus (Collapsible Bulk Add) -->
-                                <div id="step6-bulk-add-section" class="hidden p-4 rounded-2xl bg-amber-50/90 border border-amber-200/90 space-y-3 shadow-2xs">
-                                    <div class="flex items-center justify-between">
-                                        <label class="block text-xs font-bold text-amber-900">
-                                            Tempel (Paste) Daftar Nama Tamu
-                                        </label>
-                                        <span class="text-[10px] text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full font-medium">1 baris = 1 tamu</span>
-                                    </div>
-                                    <textarea id="step6-bulk-guests-textarea" rows="4" placeholder="Reny Maelani&#10;Budi Santoso &amp; Pasangan&#10;Keluarga Bpk. Hendra" class="w-full p-3 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 font-sans leading-relaxed"></textarea>
-                                    <div class="flex items-center justify-end gap-2">
-                                        <button type="button" onclick="toggleStep6BulkAddSection()" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-300 transition cursor-pointer">
-                                            Batal
-                                        </button>
-                                        <button type="button" onclick="submitBulkGuestsToStep6()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition cursor-pointer flex items-center gap-1.5">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                            </svg>
-                                            <span>Simpan Tamu</span>
-                                        </button>
+                                    <!-- Form Tambah Tamu Tunggal (Cepat) -->
+                                    <div id="step6-single-guest-card" class="hidden space-y-2.5">
+                                        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-800">Tambah 1 Tamu</h5>
+                                        <div class="space-y-2">
+                                            <input type="text" id="step6-single-guest-name" name="new_guest_name_input" data-test="new_guest_name_input" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addGuestToStep6List(); }" placeholder="Ketik nama tamu (misal: Reny Maelani)..." class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition shadow-2xs">
+                                            <div class="flex gap-2">
+                                                <input type="text" id="step6-single-guest-phone" name="new_guest_phone_input" data-test="new_guest_phone_input" onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addGuestToStep6List(); }" placeholder="No. WA (Opsional)" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#FF2E3A] transition shadow-2xs">
+                                                <button type="button" id="step6-btn-add-guest" onclick="addGuestToStep6List()" class="px-4 py-2 bg-[#FF2E3A] hover:bg-[#E01E2A] text-white rounded-xl text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 transition cursor-pointer shrink-0">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                                    </svg>
+                                                    <span>Tambah</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between text-[11px] text-slate-400">
+                                            <span>Tekan <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[10px] text-slate-600">Enter</kbd> untuk simpan</span>
+                                            <span class="text-emerald-600 font-medium inline-flex items-center gap-1"><svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Siap WhatsApp</span></span>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -2038,6 +2186,25 @@
                                     </div>
                                 </div>
 
+                                <!-- Action Bar Sebar Massal Cepat (Salin Semua Link + Kirim WA Berikutnya + Progress Terkirim) -->
+                                <div id="step6-bulk-share-bar" class="hidden flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-sky-50/90 border border-sky-200">
+                                    <div class="flex items-center gap-2 text-[11px] font-bold text-slate-700">
+                                        <span id="step6-sent-progress-badge" class="px-2.5 py-1 rounded-full bg-white border border-sky-200 text-sky-900">
+                                            Terkirim: 0/0
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <button type="button" onclick="copyAllStep6GuestLinks(this)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[11px] font-bold flex items-center gap-1.5 transition shadow-2xs cursor-pointer" title="Salin seluruh daftar link tamu sekaligus dalam 1 klik">
+                                            <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3"/></svg>
+                                            <span>Salin Semua Link</span>
+                                        </button>
+                                        <button type="button" onclick="sendNextStep6GuestWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1.5 transition shadow-2xs cursor-pointer" title="Otomatis buka WhatsApp untuk tamu berikutnya yang belum dikirim">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                                            <span>Kirim WA Berikutnya</span>
+                                        </button>
+                                    </div>
+                                </div>
+
                                 <!-- Live Guest List Container (Scrollable) -->
                                 <div id="step6-guests-list-container" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
                                     <div id="guest-table-body"></div>
@@ -2066,8 +2233,9 @@
                         <span class="text-[11px] text-slate-500 hidden sm:inline">
                             SimpulTemu Digital Wedding Share Generator
                         </span>
-                        <button type="button" onclick="submitFormWithAction('publish')" class="px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition cursor-pointer ml-auto">
-                            Selesai
+                        <button type="button" onclick="submitFormWithAction('publish')" class="px-6 py-2.5 rounded-full bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs sm:text-sm font-extrabold transition cursor-pointer ml-auto inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            <span>Selesai</span>
                         </button>
                     </div>
 
@@ -4304,27 +4472,69 @@ function saveQuickGuestToStep6() {
 
 // ================= TAB 2: GUEST LIST & BULK ADD =================
 
-function toggleStep6BulkAddSection() {
-    const section = document.getElementById('step6-bulk-add-section');
-    const btn = document.getElementById('step6-btn-bulk-toggle');
-    const icon = document.getElementById('step6-bulk-toggle-icon');
-    const text = document.getElementById('step6-bulk-toggle-text');
+function switchStep6GuestInputMode(mode) {
+    const bulkSec = document.getElementById('step6-bulk-add-section');
+    const singleSec = document.getElementById('step6-single-guest-card');
+    const bulkBtn = document.getElementById('step6-mode-btn-bulk');
+    const singleBtn = document.getElementById('step6-mode-btn-single');
 
-    if (!section) return;
+    const activeCls = 'py-1.5 px-2.5 rounded-lg text-[11px] font-extrabold bg-[#FF2E3A] text-white shadow-2xs transition cursor-pointer';
+    const inactiveCls = 'py-1.5 px-2.5 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
 
-    if (section.classList.contains('hidden')) {
-        section.classList.remove('hidden');
-        if (btn) btn.className = 'px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer shrink-0';
-        if (icon) icon.classList.add('rotate-45');
-        if (text) text.innerText = 'Tutup Form';
+    if (mode === 'single') {
+        if (bulkSec) bulkSec.classList.add('hidden');
+        if (singleSec) singleSec.classList.remove('hidden');
+        if (bulkBtn) bulkBtn.className = inactiveCls;
+        if (singleBtn) singleBtn.className = activeCls;
+        const ni = document.getElementById('step6-single-guest-name');
+        if (ni) ni.focus();
+    } else {
+        if (bulkSec) bulkSec.classList.remove('hidden');
+        if (singleSec) singleSec.classList.add('hidden');
+        if (bulkBtn) bulkBtn.className = activeCls;
+        if (singleBtn) singleBtn.className = inactiveCls;
         const ta = document.getElementById('step6-bulk-guests-textarea');
         if (ta) ta.focus();
-    } else {
-        section.classList.add('hidden');
-        if (btn) btn.className = 'px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#FF2E3A] border border-rose-200/90 text-[11px] font-bold flex items-center gap-1 transition shadow-2xs cursor-pointer shrink-0';
-        if (icon) icon.classList.remove('rotate-45');
-        if (text) text.innerText = 'Tambah Banyak Sekaligus';
     }
+}
+
+function toggleStep6BulkAddSection() {
+    const bulkSec = document.getElementById('step6-bulk-add-section');
+    if (bulkSec && bulkSec.classList.contains('hidden')) {
+        switchStep6GuestInputMode('bulk');
+    } else {
+        switchStep6GuestInputMode('single');
+    }
+}
+
+function getSentGuestsStorageKey() {
+    const invId = window.CURRENT_INVITATION_ID || 'draft';
+    return `simpultemu_sent_guests_${invId}`;
+}
+
+function getSentGuestsMap() {
+    try {
+        return JSON.parse(localStorage.getItem(getSentGuestsStorageKey()) || '{}') || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function isStep6GuestSent(guest) {
+    if (!guest) return false;
+    const map = getSentGuestsMap();
+    const key = guest.token || guest.name;
+    return !!map[key];
+}
+
+function markStep6GuestSent(guest) {
+    if (!guest) return;
+    const map = getSentGuestsMap();
+    const key = guest.token || guest.name;
+    map[key] = true;
+    try {
+        localStorage.setItem(getSentGuestsStorageKey(), JSON.stringify(map));
+    } catch (e) {}
 }
 
 function addGuestToStep6List() {
@@ -4409,7 +4619,6 @@ function submitBulkGuestsToStep6() {
     });
 
     textarea.value = '';
-    toggleStep6BulkAddSection();
     updateGuestsJsonInput();
     updateStep6GuestCountBadge();
     updateStep6GuestQuotaDisplay();
@@ -4489,7 +4698,49 @@ function shareStep6GuestWhatsApp(index) {
     const guestWaMsg = composeWhatsAppMessage(guestName, guestLink);
     const phone = guest.phone ? guest.phone.replace(/[^0-9]/g, '') : '';
     const waHref = phone ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(guestWaMsg)}` : `https://api.whatsapp.com/send?text=${encodeURIComponent(guestWaMsg)}`;
+    markStep6GuestSent(guest);
+    renderStep6GuestsList();
     window.open(waHref, '_blank');
+}
+
+function copyAllStep6GuestLinks(btn) {
+    if (!step6IsPublished) {
+        notifyStep6MustPublish();
+        return;
+    }
+    if (!guestsList || guestsList.length === 0) {
+        if (typeof showToast === 'function') showToast('Tambahkan minimal 1 tamu terlebih dahulu.');
+        return;
+    }
+    const lines = guestsList.map((g, i) => {
+        const name = g.name || 'Tamu Undangan';
+        return `${i + 1}. ${name}\n${getStep6InvitationUrl(name)}`;
+    });
+    copyToClipboard(lines.join('\n\n'), () => {
+        if (typeof showToast === 'function') showToast(`${guestsList.length} link tamu berhasil disalin sekaligus!`);
+        if (btn) {
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-emerald-600">Semua Tersalin!</span>`;
+            setTimeout(() => { btn.innerHTML = orig; }, 2000);
+        }
+    });
+}
+
+function sendNextStep6GuestWhatsApp() {
+    if (!step6IsPublished) {
+        notifyStep6MustPublish();
+        return;
+    }
+    if (!guestsList || guestsList.length === 0) {
+        if (typeof showToast === 'function') showToast('Belum ada tamu di daftar.');
+        return;
+    }
+    let nextIdx = guestsList.findIndex(g => !isStep6GuestSent(g));
+    if (nextIdx === -1) {
+        if (typeof showToast === 'function') showToast('Semua tamu di daftar sudah ditandai terkirim!');
+        return;
+    }
+    shareStep6GuestWhatsApp(nextIdx);
 }
 
 function updateStep6GuestCountBadge() {
@@ -4620,6 +4871,20 @@ function renderStep6GuestsList(filteredList = null) {
     const container = document.getElementById('step6-guests-list-container');
     if (!container) return;
 
+    const bulkBar = document.getElementById('step6-bulk-share-bar');
+    const progressBadge = document.getElementById('step6-sent-progress-badge');
+    if (bulkBar) {
+        if (guestsList.length > 0) {
+            bulkBar.classList.remove('hidden');
+            bulkBar.classList.add('flex');
+            const sentCount = guestsList.filter(g => isStep6GuestSent(g)).length;
+            if (progressBadge) progressBadge.textContent = `Terkirim: ${sentCount}/${guestsList.length}`;
+        } else {
+            bulkBar.classList.add('hidden');
+            bulkBar.classList.remove('flex');
+        }
+    }
+
     const listToRender = filteredList !== null ? filteredList : guestsList;
 
     if (listToRender.length === 0) {
@@ -4660,11 +4925,16 @@ function renderStep6GuestsList(filteredList = null) {
                     <span>Salin</span>
                </button>`;
 
+        const isSent = isStep6GuestSent(guest);
+        const sentBadgeHtml = isSent
+            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-extrabold shrink-0">&#10003; Terkirim</span>`
+            : '';
+
         const waBtnHtml = step6IsPublished
-            ? `<a href="${waHref}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold flex items-center gap-1 transition shadow-2xs cursor-pointer" title="Kirim via WhatsApp">
+            ? `<button type="button" onclick="shareStep6GuestWhatsApp(${actualIdx})" class="px-2.5 py-1.5 rounded-lg ${isSent ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'} text-[11px] font-semibold flex items-center gap-1 transition cursor-pointer" title="${isSent ? 'Kirim ulang via WhatsApp' : 'Kirim via WhatsApp'}">
                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    <span>WA</span>
-               </a>`
+                    <span>${isSent ? 'Kirim Ulang' : 'WA'}</span>
+               </button>`
             : `<button type="button" onclick="notifyStep6MustPublish()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 text-slate-400 text-[11px] font-semibold flex items-center gap-1 cursor-not-allowed opacity-75" title="Publikasikan undangan terlebih dahulu untuk mengirim WhatsApp">
                     <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                     <span>WA</span>
@@ -4699,6 +4969,7 @@ function renderStep6GuestsList(filteredList = null) {
                             <input type="text" id="guest-name-input-${actualIdx}" value="${escapeHtml(guestName)}" onchange="updateStep6GuestName(${actualIdx}, this.value)" class="w-full px-2.5 py-1 bg-slate-50/70 hover:bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:outline-none focus:bg-white focus:border-[#FF2E3A] focus:ring-1 focus:ring-[#FF2E3A]/30 transition" title="Klik atau ketik untuk mengedit nama tamu (Gratis)">
                         </div>
                         ${guest.phone ? `<span class="text-[10px] font-mono text-slate-400 shrink-0 hidden sm:inline">(${escapeHtml(guest.phone)})</span>` : ''}
+                        ${sentBadgeHtml}
                     </div>
 
                     <!-- Action buttons -->

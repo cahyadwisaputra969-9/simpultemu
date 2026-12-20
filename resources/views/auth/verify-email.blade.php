@@ -12,7 +12,7 @@
         </div>
 
         <div class="space-y-2">
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold" style="color: #1E407A; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Verifikasi Email Anda
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">

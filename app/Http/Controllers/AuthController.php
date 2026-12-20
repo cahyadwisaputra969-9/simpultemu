@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Theme;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -16,7 +17,9 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('auth.login');
+        return view('auth.login', [
+            'heroPhones' => Theme::heroPhones(),
+        ]);
     }
 
     public function login(Request $request)
@@ -70,7 +73,9 @@ class AuthController extends Controller
 
     public function showRegister()
     {
-        return view('auth.register');
+        return view('auth.register', [
+            'heroPhones' => Theme::heroPhones(),
+        ]);
     }
 
     public function register(Request $request)

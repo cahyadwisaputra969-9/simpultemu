@@ -5,12 +5,12 @@
 @section('content')
 <div class="space-y-6">
     <!-- Status Kuota & Akun -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="bg-white rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
         <div class="space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
                 Status Akun &amp; Kuota
             </span>
-            <h1 class="font-heading text-xl sm:text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="playful-display text-xl sm:text-2xl font-bold" style="color: #1E407A;">
                 Paket &amp; Riwayat Pembayaran
             </h1>
             <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
@@ -39,11 +39,11 @@
 
         <div class="shrink-0">
             @if($user->canStartNewInvitation())
-                <a href="{{ route('dashboard.invitations.create') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-xs transition">
+                <a href="{{ route('dashboard.invitations.create') }}" class="btn-3d-red inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A]">
                     + Buat Undangan Baru
                 </a>
             @else
-                <button type="button" onclick="openNewInvitationModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-xs transition cursor-pointer">
+                <button type="button" onclick="openNewInvitationModal()" class="btn-3d-red inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A] cursor-pointer">
                     + Beli Slot Undangan Baru (Rp10.000)
                 </button>
             @endif
@@ -51,38 +51,38 @@
     </div>
 
     <!-- Ringkasan Harga Paket -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
-            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#0284C7] block leading-tight">Undangan Pertama &amp; Slot Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Basic</h3>
-            <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Gratis <span class="text-[10px] sm:text-xs font-sans font-semibold text-slate-500 block sm:inline">/ ke-2 Rp10.000</span></p>
-            <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">5 nama tamu, 5 pilihan lagu, 10 tema Basic. Tidak ada gratis ulang jika undangan pertama dihapus.</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="playful-dash-card bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-1 sm:space-y-1.5" style="--card-shadow: #BAE6FD; border: 1.5px solid #BAE6FD;">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-[#0284C7] block leading-tight">Undangan Pertama &amp; Slot Basic</span>
+            <h3 class="playful-display text-sm sm:text-base font-bold" style="color: #1E407A;">Basic</h3>
+            <p class="playful-display text-base sm:text-xl font-bold text-[#FF2E3A]">Gratis <span class="text-[10px] sm:text-xs font-sans font-bold text-slate-500 block sm:inline">/ ke-2 Rp10.000</span></p>
+            <p class="text-[10.5px] sm:text-[11px] text-slate-600 font-semibold leading-snug sm:leading-relaxed">5 nama tamu, 5 pilihan lagu, 10 tema Basic. Tidak ada gratis ulang jika undangan pertama dihapus.</p>
         </div>
-        <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
-            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block leading-tight">Per Undangan Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Add-On Basic 1</h3>
-            <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Rp17.000</p>
-            <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">Tambahan 7 nama tamu (total 12) dan tambahan 5 lagu (total 10). Berlaku untuk 1 undangan.</p>
+        <div class="playful-dash-card bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-1 sm:space-y-1.5" style="--card-shadow: #A7F3D0; border: 1.5px solid #A7F3D0;">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block leading-tight">Per Undangan Basic</span>
+            <h3 class="playful-display text-sm sm:text-base font-bold" style="color: #1E407A;">Add-On Basic 1</h3>
+            <p class="playful-display text-base sm:text-xl font-bold text-[#FF2E3A]">Rp17.000</p>
+            <p class="text-[10.5px] sm:text-[11px] text-slate-600 font-semibold leading-snug sm:leading-relaxed">Tambahan 7 nama tamu (total 12) dan tambahan 5 lagu (total 10). Berlaku untuk 1 undangan.</p>
         </div>
-        <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
-            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block leading-tight">Per Undangan Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Add-On Basic 2</h3>
-            <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Rp25.000</p>
-            <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">Tambahan 12 nama tamu (total 17) dan akses lengkap 20 pilihan lagu. Berlaku untuk 1 undangan.</p>
+        <div class="playful-dash-card bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-1 sm:space-y-1.5" style="--card-shadow: #DDD6FE; border: 1.5px solid #DDD6FE;">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-violet-700 block leading-tight">Per Undangan Basic</span>
+            <h3 class="playful-display text-sm sm:text-base font-bold" style="color: #1E407A;">Add-On Basic 2</h3>
+            <p class="playful-display text-base sm:text-xl font-bold text-[#FF2E3A]">Rp25.000</p>
+            <p class="text-[10.5px] sm:text-[11px] text-slate-600 font-semibold leading-snug sm:leading-relaxed">Tambahan 12 nama tamu (total 17) dan akses lengkap 20 pilihan lagu. Berlaku untuk 1 undangan.</p>
         </div>
-        <div class="bg-gradient-to-br from-[#FF2E3A] to-[#D61824] text-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-md space-y-1 sm:space-y-1.5">
-            <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/80 block leading-tight">Full Akses Per Undangan</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold text-white" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Premium</h3>
-            <p class="font-serif text-base sm:text-xl font-extrabold text-white">Rp59.000</p>
-            <p class="text-[10.5px] sm:text-[11px] text-white/90 leading-snug sm:leading-relaxed">Tamu &amp; lagu tak terbatas + upload MP3, pilih 1 dari 10 tema Premium eksklusif, dan seluruh fitur Premium.</p>
+        <div class="playful-dash-card text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-1 sm:space-y-1.5" style="background-color: #FF2E3A; --card-shadow: #C41420; border: 1.5px solid #C41420;">
+            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white/85 block leading-tight">Full Akses Per Undangan</span>
+            <h3 class="playful-display text-sm sm:text-base font-bold text-white">Premium</h3>
+            <p class="playful-display text-base sm:text-xl font-bold text-[#FDE047]">Rp59.000</p>
+            <p class="text-[10.5px] sm:text-[11px] text-white/95 font-semibold leading-snug sm:leading-relaxed">Tamu &amp; lagu tak terbatas + upload MP3, pilih 1 dari 10 tema Premium eksklusif, dan seluruh fitur Premium.</p>
         </div>
     </div>
 
     <!-- Status Paket & Pembayaran Tiap Undangan -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/60">
-            <h2 class="font-heading text-base sm:text-lg font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Status Paket per Undangan</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Paket Add-On dan Premium berlaku terpisah untuk masing-masing undangan.</p>
+    <div class="bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
+        <div class="p-4 sm:p-5 bg-[#F8FBFF]" style="border-bottom: 2px dashed #BAE6FD;">
+            <h2 class="playful-display text-base sm:text-lg font-bold" style="color: #1E407A;">Status Paket per Undangan</h2>
+            <p class="text-xs text-slate-500 font-semibold mt-0.5">Paket Add-On dan Premium berlaku terpisah untuk masing-masing undangan.</p>
         </div>
         <div class="divide-y divide-slate-100">
             @forelse($invitations as $inv)

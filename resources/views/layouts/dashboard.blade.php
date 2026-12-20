@@ -7,7 +7,7 @@
     <title>@yield('title', 'Dashboard') - SimpulTemu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&family=Outfit:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}">
     
     <!-- Script Preload: Langsung terapkan status collapsed agar tidak berkedip (No FOUC) -->
@@ -37,6 +37,25 @@
         @media (max-width: 767px) {
             #dashboard-sidebar {
                 width: 14.5rem !important; /* 232px compact mobile drawer */
+                transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease !important;
+                will-change: transform;
+            }
+            #dashboard-sidebar:not(.is-mobile-open) {
+                box-shadow: none !important;
+            }
+            #dashboard-sidebar .sidebar-nav-item {
+                transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.34s ease, background-color 0.2s ease, color 0.2s ease;
+            }
+            #dashboard-sidebar:not(.is-mobile-open) .sidebar-nav-item {
+                opacity: 0;
+                transform: translateX(-14px);
+            }
+            #dashboard-sidebar.is-mobile-open .sidebar-nav-item {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            #mobile-sidebar-backdrop {
+                transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1) !important;
             }
         }
 
@@ -84,15 +103,17 @@
                 padding-right: 0.5rem !important;
             }
 
-            html.sidebar-is-collapsed #dashboard-sidebar .sidebar-nav-item svg,
-            #dashboard-sidebar.is-collapsed .sidebar-nav-item svg {
+            html.sidebar-is-collapsed #dashboard-sidebar .sidebar-nav-item .sidebar-icon-pill,
+            #dashboard-sidebar.is-collapsed .sidebar-nav-item .sidebar-icon-pill {
                 margin-right: 0 !important;
             }
         }
 
         /* Jarak ikon & teks menu saat sidebar terbuka (berlaku di desktop & mobile) */
-        #dashboard-sidebar .sidebar-nav-item svg {
-            margin-right: 0.75rem;
+        #dashboard-sidebar .sidebar-nav-item .sidebar-icon-pill {
+            margin-right: 0.6rem;
+            width: 1.75rem;
+            height: 1.75rem;
         }
 
         /* Experimental: Smooth Card Slide Active Indicator di Sidebar */
@@ -103,8 +124,8 @@
             width: 0;
             height: 0;
             background-color: #FF2E3A;
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(255, 46, 58, 0.25);
+            border-radius: 14px;
+            box-shadow: 0 4px 0 #C41420, 0 6px 12px rgba(255, 46, 58, 0.22);
             pointer-events: none;
             z-index: 0;
             opacity: 0;
@@ -128,29 +149,254 @@
         }
         #dashboard-sidebar .sidebar-nav-item {
             z-index: 1;
+            padding-top: 0.46rem !important;
+            padding-bottom: 0.46rem !important;
+            padding-left: 0.7rem !important;
+            padding-right: 0.7rem !important;
+            font-size: 13px !important;
+            line-height: 1.3 !important;
         }
 
-        /* Prevent any horizontal scrollbar on sidebar or its nav in all states */
+        /* Hide scrollbar visually on sidebar while preserving scroll if viewport is ultra-short */
         #dashboard-sidebar,
         #dashboard-sidebar nav,
         #dashboard-sidebar .overflow-y-auto {
             overflow-x: hidden !important;
-            -ms-overflow-style: -ms-autohiding-scrollbar;
-            scrollbar-width: thin;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
 
         #dashboard-sidebar nav::-webkit-scrollbar {
-            width: 4px;
+            display: none;
+            width: 0;
+            height: 0;
         }
-        #dashboard-sidebar nav::-webkit-scrollbar-track {
-            background: transparent;
+
+        /* Creative Staggered Pop-In Animation untuk Maskot (kecil -> besar tanpa mengubah ukuran akhir) */
+        @keyframes mascotCirclePopIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.22) rotate(-14deg);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(1.08) rotate(3deg);
+            }
+            84% {
+                transform: scale(0.96) rotate(-1deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
         }
-        #dashboard-sidebar nav::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.3);
+        @keyframes mascotCharSpringIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.18) translateY(24px) rotate(-10deg);
+            }
+            58% {
+                opacity: 1;
+                transform: scale(1.1) translateY(-7px) rotate(4deg);
+            }
+            80% {
+                transform: scale(0.96) translateY(2px) rotate(-2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0) rotate(0deg);
+            }
+        }
+        .mascot-pop-stage.reveal-active .mascot-pop-circle {
+            animation: mascotCirclePopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .mascot-pop-stage.reveal-active .mascot-pop-char {
+            opacity: 0;
+            animation: mascotCharSpringIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+        }
+        .mascot-pop-stage {
+            cursor: pointer;
+            transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            transform-origin: center center;
+        }
+        .mascot-pop-stage .mascot-pop-char {
+            pointer-events: auto !important;
+        }
+        .mascot-pop-stage:hover,
+        .mascot-pop-stage.reveal-active:hover {
+            transform: translate3d(0, -8px, 0) scale(1.08) rotate(-5deg) !important;
+        }
+
+        /* Cute Kawaii Fluffy Cloud Bubble saat maskot disentuh / di-hover */
+        .mascot-speech-bubble {
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translate3d(-50%, 10px, 0) scale(0.72);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 40;
+            width: max-content;
+            max-width: 205px;
+            padding: 24px 32px 26px;
+            color: #1E407A;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
+            filter: drop-shadow(0 4px 0 #FBCFE8) drop-shadow(0 8px 16px rgba(30, 64, 122, 0.14));
+            transition: opacity 0.24s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, opacity;
+        }
+        .mascot-cloud-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .mascot-cloud-text {
+            position: relative;
+            z-index: 1;
+        }
+        .mascot-speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 24%;
+            width: 11px;
+            height: 11px;
             border-radius: 9999px;
+            background-color: #FFFDFD;
+            border: 2px solid #FB7185;
         }
-        #dashboard-sidebar nav::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.5);
+        .mascot-speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 19%;
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 9999px;
+            background-color: #FFFDFD;
+            border: 1.5px solid #FB7185;
+        }
+        .mascot-pop-stage:hover .mascot-speech-bubble,
+        .mascot-pop-stage.is-bubble-open .mascot-speech-bubble {
+            opacity: 1;
+            transform: translate3d(-50%, 0, 0) scale(1);
+        }
+        @media (min-width: 640px) {
+            .mascot-speech-bubble {
+                bottom: auto;
+                left: auto;
+                top: -46px;
+                right: 74%;
+                white-space: normal;
+                max-width: 205px;
+                transform: translate3d(10px, 6px, 0) scale(0.76);
+            }
+            .mascot-speech-bubble::before {
+                bottom: -6px;
+                left: auto;
+                right: 14px;
+            }
+            .mascot-speech-bubble::after {
+                bottom: -14px;
+                left: auto;
+                right: 6px;
+            }
+            .mascot-pop-stage:hover .mascot-speech-bubble,
+            .mascot-pop-stage.is-bubble-open .mascot-speech-bubble {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* Heartbeat 3-Ring Outer Border Pulse (semakin keluar semakin blur, teks & ikon tetap diam) */
+        @keyframes heartbeatBorderRing1 {
+            0% {
+                opacity: 0.7;
+                transform: scale(1);
+                filter: blur(0px);
+            }
+            65% {
+                opacity: 0;
+                transform: scale(1.09, 1.24);
+                filter: blur(1px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.09, 1.24);
+                filter: blur(1px);
+            }
+        }
+        @keyframes heartbeatBorderRing2 {
+            0% {
+                opacity: 0.55;
+                transform: scale(1);
+                filter: blur(0.6px);
+            }
+            70% {
+                opacity: 0;
+                transform: scale(1.13, 1.34);
+                filter: blur(2.2px);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.13, 1.34);
+                filter: blur(2.2px);
+            }
+        }
+        @keyframes heartbeatBorderRing3 {
+            0% {
+                box-shadow: 0 0 2px 1px rgba(255, 46, 58, 0.35);
+            }
+            75%, 100% {
+                box-shadow: 0 0 10px 8px rgba(255, 46, 58, 0);
+            }
+        }
+        .btn-heartbeat-pulse {
+            position: relative;
+        }
+        .btn-heartbeat-pulse::before,
+        .btn-heartbeat-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -1.5px;
+            border-radius: inherit;
+            border: 1.5px solid rgba(255, 46, 58, 0.6);
+            pointer-events: none;
+            will-change: transform, opacity, filter;
+        }
+        .btn-heartbeat-pulse::before {
+            animation: heartbeatBorderRing1 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0s infinite;
+        }
+        .btn-heartbeat-pulse::after {
+            animation: heartbeatBorderRing2 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s infinite;
+        }
+        .btn-demo-outline.btn-heartbeat-pulse {
+            animation: heartbeatBorderRing3 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+        }
+        .btn-heartbeat-pulse:hover::before,
+        .btn-heartbeat-pulse:hover::after,
+        .btn-demo-outline.btn-heartbeat-pulse:hover {
+            animation-play-state: paused;
+        }
+        .btn-heartbeat-pulse:hover::before,
+        .btn-heartbeat-pulse:hover::after {
+            opacity: 0;
+        }
+        .btn-demo-outline {
+            border: 1.5px solid #FF2E3A !important;
+            background-color: #FFF5F6 !important;
+            color: #FF2E3A !important;
+        }
+        .btn-demo-outline:hover {
+            background-color: #FF2E3A !important;
+            color: #FFFFFF !important;
         }
 
         #dashboard-sidebar nav::-webkit-scrollbar-horizontal,
@@ -173,18 +419,86 @@
             background-attachment: local, local, local;
         }
 
-        /* User & Admin Dashboard Square Grid Background (Biru Muda Lebih Terasa + Jaring Putih) */
+        /* User & Admin Dashboard Square Grid Background (Biru Pastel #DFF3FF + Jaring Putih) */
         .user-square-grid-canvas {
-            background-color: #E4F5FF;
+            background-color: #DFF3FF;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.80) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.80) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.72) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.72) 1px, transparent 1px);
             background-size: 40px 40px;
             background-attachment: local;
         }
+
+        /* Playful Typography & 3D Tactile Press Buttons */
+        .playful-dash-scope {
+            font-family: 'Nunito', var(--font-sans), sans-serif;
+        }
+        .playful-display {
+            font-family: 'Fredoka', 'Outfit', sans-serif !important;
+            letter-spacing: -0.015em !important;
+        }
+        .btn-3d-red,
+        .btn-3d-white,
+        .btn-3d-yellow,
+        .btn-3d-emerald {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.2s ease;
+            user-select: none;
+        }
+        .btn-3d-red {
+            box-shadow: 0 5px 0 #C41420, 0 8px 16px rgba(255, 46, 58, 0.22);
+        }
+        .btn-3d-red:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #C41420, 0 12px 20px rgba(255, 46, 58, 0.28);
+        }
+        .btn-3d-red:active {
+            transform: translateY(4px) !important;
+            box-shadow: 0 1px 0 #C41420, 0 2px 6px rgba(255, 46, 58, 0.18) !important;
+        }
+        .btn-3d-white {
+            box-shadow: 0 4px 0 #94A3B8, 0 6px 12px rgba(15, 23, 42, 0.08);
+        }
+        .btn-3d-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #94A3B8, 0 10px 16px rgba(15, 23, 42, 0.12);
+        }
+        .btn-3d-white:active {
+            transform: translateY(3px) !important;
+            box-shadow: 0 1px 0 #94A3B8, 0 2px 5px rgba(15, 23, 42, 0.06) !important;
+        }
+        .btn-3d-yellow {
+            box-shadow: 0 5px 0 #EAB308, 0 8px 16px rgba(234, 179, 8, 0.24);
+        }
+        .btn-3d-yellow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #EAB308, 0 12px 20px rgba(234, 179, 8, 0.30);
+        }
+        .btn-3d-yellow:active {
+            transform: translateY(4px) !important;
+            box-shadow: 0 1px 0 #EAB308, 0 2px 6px rgba(234, 179, 8, 0.18) !important;
+        }
+        .btn-3d-emerald {
+            box-shadow: 0 4px 0 #047857, 0 6px 14px rgba(16, 185, 129, 0.22);
+        }
+        .btn-3d-emerald:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #047857, 0 10px 18px rgba(16, 185, 129, 0.28);
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(3px) !important;
+            box-shadow: 0 1px 0 #047857, 0 2px 5px rgba(16, 185, 129, 0.16) !important;
+        }
+        .playful-dash-card {
+            box-shadow: 0 6px 0 var(--card-shadow, #BAE6FD);
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .playful-dash-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 0 var(--card-shadow, #BAE6FD);
+        }
     </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen selection:bg-[#DBF6FF] selection:text-[#FF2E3A]">
+<body class="playful-dash-scope bg-[#DFF3FF] text-[#1E407A] antialiased min-h-screen selection:bg-[#DBF6FF] selection:text-[#FF2E3A]">
     
     <!-- Mobile Floating Top Bar (< md) -->
     <style>
@@ -237,13 +551,13 @@
 
     <div class="min-h-screen flex flex-col md:flex-row">
         <!-- Sidebar Kiri (Desktop Sticky & Mobile Drawer) -->
-        <aside id="dashboard-sidebar" class="fixed md:sticky top-0 inset-y-0 left-0 z-50 md:z-30 w-56 h-screen bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 shadow-2xl md:shadow-none -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out">
+        <aside id="dashboard-sidebar" class="fixed md:sticky top-0 inset-y-0 left-0 z-50 md:z-30 w-60 h-screen bg-white flex flex-col justify-between shrink-0 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out" style="box-shadow: 5px 0 0 #BAE6FD, 10px 0 24px rgba(30, 64, 122, 0.06);">
             <div class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 <!-- Sidebar Header: Logo & Tombol Tutup/Buka Sidebar di dalam Sidebar (Seperti Google) -->
-                <div class="sidebar-header-box px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 min-h-[58px]">
+                <div class="sidebar-header-box px-3.5 py-2 bg-[#F8FBFF] flex items-center justify-between gap-2 min-h-[54px]" style="border-bottom: 2px dashed #BAE6FD;">
                     <!-- 1. Full Brand Logo (Saat Expanded di Desktop & Mobile) -->
-                    <a href="{{ route('home') }}" class="sidebar-logo-full flex items-center gap-2 focus:outline-none transition-transform hover:scale-[1.02] overflow-hidden" aria-label="SimpulTemu Beranda">
-                        <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 sm:h-8 w-auto object-contain shrink-0">
+                    <a href="{{ route('home') }}" class="sidebar-logo-full flex items-center gap-2 focus:outline-none transition-transform hover:scale-[1.03] overflow-hidden" aria-label="SimpulTemu Beranda">
+                        <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-8 sm:h-9 w-auto object-contain shrink-0">
                     </a>
 
                     <!-- 2. Tombol Tutup Sidebar di Dalam Sidebar (Desktop, Saat Expanded) - Seperti Contoh Google [|<] -->
@@ -289,101 +603,134 @@
                 </div>
 
                 <!-- Navigation Menu -->
-                <nav id="dashboard-sidebar-nav" class="relative p-2.5 sm:p-3 space-y-1.5 overflow-y-auto overflow-x-hidden flex-1">
+                <nav id="dashboard-sidebar-nav" class="relative p-2.5 space-y-1 overflow-y-auto overflow-x-hidden flex-1">
                     <div id="sidebar-active-indicator" aria-hidden="true"></div>
                     <!-- 1. Menu: Dashboard -->
-                    <a href="{{ route('dashboard') }}" data-sidebar-tooltip="Dashboard" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                        </svg>
+                    @php $isDashActive = request()->routeIs('dashboard') && !request()->routeIs('dashboard.*'); @endphp
+                    <a href="{{ route('dashboard') }}" data-sidebar-tooltip="Dashboard" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isDashActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isDashActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #E0F2FE; color: #0284C7;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Dashboard</span>
                     </a>
 
                     <!-- 2. Menu: Undangan Saya -->
-                    <a href="{{ route('dashboard.invitations.index') }}" data-sidebar-tooltip="Undangan Saya" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
+                    @php $isInvActive = request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor'); @endphp
+                    <a href="{{ route('dashboard.invitations.index') }}" data-sidebar-tooltip="Undangan Saya" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isInvActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isInvActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #FCE7F3; color: #DB2777;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Undangan Saya</span>
                     </a>
 
                     <!-- 3. Menu: Pesan & RSVP Masuk -->
-                    <a href="{{ route('dashboard.messages') }}" data-sidebar-tooltip="Pesan &amp; RSVP Masuk" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.messages') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.messages') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-                        </svg>
+                    @php $isMsgActive = request()->routeIs('dashboard.messages'); @endphp
+                    <a href="{{ route('dashboard.messages') }}" data-sidebar-tooltip="Pesan &amp; RSVP Masuk" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isMsgActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isMsgActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #EDE9FE; color: #7C3AED;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Pesan &amp; RSVP Masuk</span>
                     </a>
 
                     <!-- 4. Menu: Tema Undangan (20 Tema) -->
-                    <a href="{{ route('dashboard.themes') }}" data-sidebar-tooltip="Tema Undangan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.themes') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.themes') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                        </svg>
+                    @php $isThemeActive = request()->routeIs('dashboard.themes'); @endphp
+                    <a href="{{ route('dashboard.themes') }}" data-sidebar-tooltip="Tema Undangan" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isThemeActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isThemeActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #D1FAE5; color: #059669;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Tema Undangan</span>
                     </a>
 
                     <!-- 5. Menu: Paket & Pembayaran -->
-                    <a href="{{ route('dashboard.billing') }}" data-sidebar-tooltip="Paket &amp; Pembayaran" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.billing') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.billing') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                        </svg>
+                    @php $isBillActive = request()->routeIs('dashboard.billing'); @endphp
+                    <a href="{{ route('dashboard.billing') }}" data-sidebar-tooltip="Paket &amp; Pembayaran" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isBillActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isBillActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #FEF3C7; color: #D97706;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Paket &amp; Pembayaran</span>
                     </a>
 
                     <!-- 4. Bagian Khusus Admin & Aksi Cepat Admin -->
                     @if(auth()->user()->isAdmin())
-                    <div class="my-2.5 border-t border-slate-200/80"></div>
-                    <div class="sidebar-text px-3.5 pt-1 pb-0.5">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Panel Admin</p>
+                    <div class="my-1.5" style="border-top: 2px dashed #BAE6FD;"></div>
+                    <div class="sidebar-text px-2 pt-0.5 pb-0.5">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[9.5px] font-extrabold uppercase tracking-wider" style="background-color: #FEF0B8; color: #1E407A;">Panel Admin</span>
                     </div>
 
                     <!-- Admin Overview -->
-                    <a href="{{ route('admin.index') }}" data-sidebar-tooltip="Admin Overview" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.index') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.index') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
+                    @php $isAdmIdx = request()->routeIs('admin.index'); @endphp
+                    <a href="{{ route('admin.index') }}" data-sidebar-tooltip="Admin Overview" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmIdx ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmIdx ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #E0F2FE; color: #0284C7;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Admin Overview</span>
                     </a>
 
                     <!-- Manage Users -->
-                    <a href="{{ route('admin.users.index') }}" data-sidebar-tooltip="Kelola Pengguna (Manage Users)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.users.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.users.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                        </svg>
+                    @php $isAdmUsr = request()->routeIs('admin.users.*'); @endphp
+                    <a href="{{ route('admin.users.index') }}" data-sidebar-tooltip="Kelola Pengguna (Manage Users)" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmUsr ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmUsr ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #EDE9FE; color: #7C3AED;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Manage Users</span>
                     </a>
 
                     <!-- Manage Themes -->
-                    <a href="{{ route('admin.themes.index') }}" data-sidebar-tooltip="Kelola Tema (Manage Themes)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.themes.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.themes.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                        </svg>
+                    @php $isAdmThm = request()->routeIs('admin.themes.*'); @endphp
+                    <a href="{{ route('admin.themes.index') }}" data-sidebar-tooltip="Kelola Tema (Manage Themes)" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmThm ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmThm ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #D1FAE5; color: #059669;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Manage Themes</span>
                     </a>
 
                     <!-- Moderate Comments -->
-                    <a href="{{ route('admin.comments.index') }}" data-sidebar-tooltip="Moderasi Komentar (Moderate Comments)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.comments.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.comments.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-                        </svg>
+                    @php $isAdmCmt = request()->routeIs('admin.comments.*'); @endphp
+                    <a href="{{ route('admin.comments.index') }}" data-sidebar-tooltip="Moderasi Komentar (Moderate Comments)" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmCmt ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmCmt ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #FEF3C7; color: #D97706;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Moderate Comments</span>
                     </a>
 
                     <!-- Manage Invitations -->
-                    <a href="{{ route('admin.invitations.index') }}" data-sidebar-tooltip="Kelola Undangan (Manage Invitations)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.invitations.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.invitations.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
+                    @php $isAdmInv = request()->routeIs('admin.invitations.*'); @endphp
+                    <a href="{{ route('admin.invitations.index') }}" data-sidebar-tooltip="Kelola Undangan (Manage Invitations)" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmInv ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmInv ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #FCE7F3; color: #DB2777;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Manage Invitations</span>
                     </a>
 
                     <!-- Manage Music -->
-                    <a href="{{ route('admin.music.index') }}" data-sidebar-tooltip="Pustaka Musik (Manage Music)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.music.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                        <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.music.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
-                        </svg>
+                    @php $isAdmMus = request()->routeIs('admin.music.*'); @endphp
+                    <a href="{{ route('admin.music.index') }}" data-sidebar-tooltip="Pustaka Musik (Manage Music)" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isAdmMus ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                        <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isAdmMus ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #E0F2FE; color: #0284C7;' }}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                            </svg>
+                        </span>
                         <span class="sidebar-text truncate">Manage Music</span>
                     </a>
                     @endif
@@ -391,17 +738,20 @@
             </div>
 
             <!-- Menu Bantuan (Di Bagian Bawah, Tepat Di Atas Profil) -->
-            <div class="px-2.5 sm:px-3 py-2 border-t border-slate-100">
-                <a href="{{ route('dashboard.help') }}" data-sidebar-tooltip="Bantuan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.help') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-                    <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.help') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
+            <div class="px-2 sm:px-2.5 py-1.5" style="border-top: 2px dashed #BAE6FD;">
+                @php $isHelpActive = request()->routeIs('dashboard.help'); @endphp
+                <a href="{{ route('dashboard.help') }}" data-sidebar-tooltip="Bantuan" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] rounded-2xl transition-all duration-200 {{ $isHelpActive ? 'is-active-nav bg-[#FF2E3A] text-white font-extrabold shadow-xs' : 'text-[#1E407A] font-bold hover:bg-[#E0F2FE]/70' }}">
+                    <span class="sidebar-icon-pill w-7 h-7 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105" style="{{ $isHelpActive ? 'background-color: rgba(255,255,255,0.22); color: #FFFFFF;' : 'background-color: #D1FAE5; color: #059669;' }}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </span>
                     <span class="sidebar-text truncate">Bantuan</span>
                 </a>
             </div>
 
             <!-- Bagian Bawah: Profil Pengguna & Logout -->
-            <div class="p-2.5 sm:p-3 border-t border-slate-200 bg-slate-50/50">
+            <div class="p-2 sm:p-2.5 border-t border-slate-200 bg-slate-50/50">
                 <!-- 1. Full Profile (Saat Expanded) -->
                 <div class="sidebar-profile-full flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
@@ -573,19 +923,51 @@
         </script>
 
         <!-- Main Content Area -->
-        <main id="dashboard-main" class="flex-1 overflow-y-auto min-w-0 user-square-grid-canvas">
+        <main id="dashboard-main" class="flex-1 min-w-0 user-square-grid-canvas" style="overflow-x: clip;">
             <!-- Desktop Top Bar -->
-            <div class="hidden md:flex items-center justify-between px-6 lg:px-10 py-3.5 bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20">
+            <div class="hidden md:flex items-center justify-between px-6 lg:px-10 py-3.5 bg-white/90 backdrop-blur-md sticky top-0 z-20" style="box-shadow: 0 5px 0 #BAE6FD, 0 8px 20px rgba(30, 64, 122, 0.05);">
                 <div class="flex items-center gap-3">
-                    <span class="text-xs font-semibold text-slate-500">
+                    <span class="playful-display text-sm font-bold" style="color: #1E407A;">
                         @yield('title', 'Dashboard')
                     </span>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <a href="{{ route('home') }}" target="_blank" class="px-3.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:text-[#FF2E3A] hover:border-[#FF2E3A]/40 bg-white shadow-2xs hover:shadow-xs flex items-center gap-1.5 transition">
+                    @if(request()->routeIs('admin.*'))
+                    <div id="admin-navbar-date" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-xs font-extrabold text-[#1E407A] shadow-2xs">
+                        <svg class="w-3.5 h-3.5 text-[#0284C7] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="3" />
+                            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        <span id="admin-navbar-date-text">{{ now()->locale('id')->translatedFormat('l, d M Y') }}</span>
+                    </div>
+                    <script>
+                        (function() {
+                            var el = document.getElementById('admin-navbar-date-text');
+                            if (!el) return;
+                            function updateAdminDate() {
+                                var now = new Date();
+                                var dateStr = new Intl.DateTimeFormat('id-ID', {
+                                    weekday: 'long',
+                                    day: '2-digit',
+                                    month: 'short',
+                                    year: 'numeric'
+                                }).format(now);
+                                var timeStr = new Intl.DateTimeFormat('id-ID', {
+                                    hour: '2-digit',
+                                    minute: '2-digit',
+                                    hour12: false
+                                }).format(now);
+                                el.textContent = dateStr + ' • ' + timeStr;
+                            }
+                            updateAdminDate();
+                            setInterval(updateAdminDate, 30000);
+                        })();
+                    </script>
+                    @endif
+                    <a href="{{ route('home') }}" target="_blank" class="btn-3d-white px-4 py-1.5 rounded-full border border-slate-300 text-xs font-extrabold text-[#1E407A] bg-white hover:bg-slate-50 flex items-center gap-1.5">
                         <span>Lihat Website</span>
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                     </a>
@@ -740,13 +1122,14 @@
             const backdrop = document.getElementById('mobile-sidebar-backdrop');
             if (!sidebar || !backdrop) return;
 
-            sidebar.classList.remove('-translate-x-full');
-            sidebar.classList.add('translate-x-0');
-
             backdrop.classList.remove('hidden');
             requestAnimationFrame(() => {
-                backdrop.classList.remove('opacity-0');
-                backdrop.classList.add('opacity-100');
+                requestAnimationFrame(() => {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0', 'is-mobile-open');
+                    backdrop.classList.remove('opacity-0');
+                    backdrop.classList.add('opacity-100');
+                });
             });
             document.body.classList.add('overflow-hidden');
         };
@@ -756,14 +1139,14 @@
             const backdrop = document.getElementById('mobile-sidebar-backdrop');
             if (!sidebar || !backdrop) return;
 
-            sidebar.classList.remove('translate-x-0');
+            sidebar.classList.remove('translate-x-0', 'is-mobile-open');
             sidebar.classList.add('-translate-x-full');
 
             backdrop.classList.remove('opacity-100');
             backdrop.classList.add('opacity-0');
             setTimeout(() => {
                 backdrop.classList.add('hidden');
-            }, 300);
+            }, 400);
             document.body.classList.remove('overflow-hidden');
         };
 
@@ -810,5 +1193,34 @@
     @include('partials.upgrade-modal')
     @include('partials.new-invitation-modal')
     @stack('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.mascot-pop-stage').forEach(function(stage) {
+                var msg = stage.getAttribute('data-mascot-msg');
+                if (msg && !stage.querySelector('.mascot-speech-bubble')) {
+                    var bubble = document.createElement('div');
+                    bubble.className = 'mascot-speech-bubble';
+                    bubble.setAttribute('aria-hidden', 'true');
+                    bubble.innerHTML = '<svg class="mascot-cloud-svg" viewBox="0 0 260 104" preserveAspectRatio="none"><path d="M40 82 C14 82, 4 64, 14 46 C8 26, 28 10, 52 18 C66 4, 96 4, 114 16 C134 2, 168 4, 184 18 C208 10, 236 22, 234 44 C256 50, 256 78, 226 82 C208 94, 178 92, 160 84 C140 94, 112 94, 94 84 C74 94, 52 92, 40 82 Z" fill="#FFFDFD" stroke="#FB7185" stroke-width="2.8" stroke-linejoin="round"/></svg><span class="mascot-cloud-text"></span>';
+                    bubble.querySelector('.mascot-cloud-text').textContent = msg;
+                    stage.appendChild(bubble);
+                }
+                var hideTimer = null;
+                stage.addEventListener('mouseenter', function() {
+                    stage.style.setProperty('transform', 'translate3d(0, -8px, 0) scale(1.08) rotate(-5deg)', 'important');
+                });
+                stage.addEventListener('mouseleave', function() {
+                    stage.style.removeProperty('transform');
+                });
+                stage.addEventListener('click', function() {
+                    stage.classList.add('is-bubble-open');
+                    if (hideTimer) { clearTimeout(hideTimer); }
+                    hideTimer = setTimeout(function() {
+                        stage.classList.remove('is-bubble-open');
+                    }, 2800);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

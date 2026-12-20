@@ -1,7 +1,17 @@
 {{-- Floating Draggable Bottom Sheet for Login & Register (Smartphone Only < 768px) --}}
 @guest
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 @media (max-width: 767px) {
+    .floating-auth-sheet {
+        font-family: 'Nunito', var(--font-sans), sans-serif;
+    }
+    .floating-auth-title {
+        font-family: 'Fredoka', 'Outfit', sans-serif !important;
+        letter-spacing: -0.015em !important;
+    }
     .floating-auth-overlay {
         position: fixed;
         inset: 0;
@@ -99,12 +109,12 @@
                 <a href="{{ route('home') }}" class="inline-block mb-1.5 focus:outline-none" aria-label="SimpulTemu Beranda">
                     <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 w-auto mx-auto object-contain">
                 </a>
-                <h2 class="text-lg font-heading font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Masuk ke SimpulTemu</h2>
-                <p class="mt-0.5 text-xs text-slate-500 font-sans">Buat undangan pernikahan impianmu</p>
+                <h2 class="floating-auth-title text-xl font-bold leading-tight" style="color: #1E407A;">Masuk ke SimpulTemu</h2>
+                <p class="mt-0.5 text-xs text-slate-500 font-semibold">Buat undangan pernikahan impianmu</p>
             </div>
 
-            <div class="mb-3">
-                <a href="{{ route('auth.google') }}" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 border border-slate-200 rounded-xl text-slate-700 bg-white hover:bg-slate-50 shadow-2xs transition-all duration-200 font-medium text-sm group">
+            <div class="mb-3.5">
+                <a href="{{ route('auth.google') }}" class="btn-3d-white w-full flex items-center justify-center gap-2.5 px-4 py-2.5 border border-slate-300 rounded-full text-[#1E407A] bg-white hover:bg-slate-50 font-bold text-sm group">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                         <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -120,12 +130,12 @@
                     <div class="w-full border-t border-slate-200"></div>
                 </div>
                 <div class="relative flex justify-center text-[10px] uppercase tracking-wider">
-                    <span class="px-2.5 bg-white text-slate-400 font-medium">atau masuk dengan email</span>
+                    <span class="px-2.5 bg-white text-slate-400 font-bold">atau masuk dengan email</span>
                 </div>
             </div>
 
             @if($errors->any() && request()->routeIs('login'))
-                <div class="mb-3 bg-red-50 border border-red-200 text-red-600 px-3 py-2 rounded-xl text-xs">
+                <div class="mb-3 bg-red-50 border border-red-200 text-red-600 px-3 py-2 rounded-2xl text-xs font-semibold">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -133,24 +143,24 @@
             <form method="POST" action="{{ route('login') }}" class="space-y-3">
                 @csrf
                 <div>
-                    <label for="sheet_login_email" class="block text-xs font-medium text-slate-700 mb-1">Email</label>
+                    <label for="sheet_login_email" class="block text-xs font-bold text-[#1E407A] mb-1">Email</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
                         </span>
-                        <input id="sheet_login_email" name="email" type="email" required value="{{ old('email') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="nama@email.com">
+                        <input id="sheet_login_email" name="email" type="email" required value="{{ old('email') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="nama@email.com">
                     </div>
                 </div>
 
                 <div>
                     <div class="flex items-center justify-between mb-1">
-                        <label for="sheet_login_password" class="block text-xs font-medium text-slate-700">Password</label>
+                        <label for="sheet_login_password" class="block text-xs font-bold text-[#1E407A]">Password</label>
                     </div>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
                         </span>
-                        <input id="sheet_login_password" name="password" type="password" required class="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="••••••••">
+                        <input id="sheet_login_password" name="password" type="password" required class="w-full pl-10 pr-10 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="••••••••">
                         <button type="button" onclick="toggleSheetPassword('sheet_login_password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer" title="Lihat password">
                             <svg class="w-4 h-4 eye-icon-show" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                             <svg class="w-4 h-4 eye-icon-hide hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>
@@ -158,16 +168,16 @@
                     </div>
                 </div>
 
-                <div class="pt-1">
-                    <button type="submit" class="w-full py-3 px-5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] text-sm transition-all duration-200 flex items-center justify-center cursor-pointer">
+                <div class="pt-1.5">
+                    <button type="submit" class="btn-3d-red w-full py-3 px-5 rounded-full font-extrabold text-white bg-[#FF2E3A] text-sm flex items-center justify-center cursor-pointer">
                         Masuk
                     </button>
                 </div>
             </form>
 
-            <p class="mt-3 text-center text-xs text-slate-500">
+            <p class="mt-4 text-center text-xs text-slate-500 font-semibold">
                 Belum punya akun?
-                <a href="{{ route('register') }}" onclick="switchFloatingAuthTab('register', event)" class="font-semibold text-[#FF2E3A] hover:text-[#E01E2A] hover:underline transition-colors ml-1">Daftar sekarang</a>
+                <a href="{{ route('register') }}" onclick="switchFloatingAuthTab('register', event)" class="font-extrabold text-[#FF2E3A] hover:underline ml-1">Daftar sekarang</a>
             </p>
 
             <p class="mt-3 pt-2.5 border-t border-slate-200/70 text-center text-[10px] text-slate-400 leading-tight">
@@ -181,12 +191,12 @@
                 <a href="{{ route('home') }}" class="inline-block mb-1.5 focus:outline-none" aria-label="SimpulTemu Beranda">
                     <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 w-auto mx-auto object-contain">
                 </a>
-                <h2 class="text-lg font-heading font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Daftar SimpulTemu</h2>
-                <p class="mt-0.5 text-xs text-slate-500 font-sans">Mulai buat undangan pernikahan digitalmu</p>
+                <h2 class="floating-auth-title text-xl font-bold leading-tight" style="color: #1E407A;">Daftar SimpulTemu</h2>
+                <p class="mt-0.5 text-xs text-slate-500 font-semibold">Mulai buat undangan pernikahan digitalmu</p>
             </div>
 
-            <div class="mb-3">
-                <a href="{{ route('auth.google') }}" class="w-full flex items-center justify-center gap-2.5 px-4 py-3 border border-slate-200 rounded-xl text-slate-700 bg-white hover:bg-slate-50 shadow-2xs transition-all duration-200 font-medium text-sm group">
+            <div class="mb-3.5">
+                <a href="{{ route('auth.google') }}" class="btn-3d-white w-full flex items-center justify-center gap-2.5 px-4 py-2.5 border border-slate-300 rounded-full text-[#1E407A] bg-white hover:bg-slate-50 font-bold text-sm group">
                     <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                         <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
                         <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -202,12 +212,12 @@
                     <div class="w-full border-t border-slate-200"></div>
                 </div>
                 <div class="relative flex justify-center text-[10px] uppercase tracking-wider">
-                    <span class="px-2.5 bg-white text-slate-400 font-medium">atau daftar dengan email</span>
+                    <span class="px-2.5 bg-white text-slate-400 font-bold">atau daftar dengan email</span>
                 </div>
             </div>
 
             @if($errors->any() && request()->routeIs('register'))
-                <div class="mb-2.5 bg-red-50 border border-red-200 text-red-600 px-3 py-2 rounded-xl text-xs">
+                <div class="mb-2.5 bg-red-50 border border-red-200 text-red-600 px-3 py-2 rounded-2xl text-xs font-semibold">
                     <ul class="list-disc list-inside space-y-0.5">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -219,30 +229,30 @@
             <form method="POST" action="{{ route('register') }}" class="space-y-2.5">
                 @csrf
                 <div>
-                    <label for="sheet_reg_name" class="block text-xs font-medium text-slate-700 mb-1">Nama Lengkap</label>
+                    <label for="sheet_reg_name" class="block text-xs font-bold text-[#1E407A] mb-1">Nama Lengkap</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
                         </span>
-                        <input id="sheet_reg_name" name="name" type="text" required value="{{ old('name') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Nama Lengkap">
+                        <input id="sheet_reg_name" name="name" type="text" required value="{{ old('name') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Nama Lengkap">
                     </div>
                 </div>
 
                 <div>
-                    <label for="sheet_reg_email" class="block text-xs font-medium text-slate-700 mb-1">Email</label>
+                    <label for="sheet_reg_email" class="block text-xs font-bold text-[#1E407A] mb-1">Email</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
                         </span>
-                        <input id="sheet_reg_email" name="email" type="email" required value="{{ old('email') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="nama@email.com">
+                        <input id="sheet_reg_email" name="email" type="email" required value="{{ old('email') }}" class="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="nama@email.com">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-2.5">
                     <div>
-                        <label for="sheet_reg_password" class="block text-xs font-medium text-slate-700 mb-1">Password</label>
+                        <label for="sheet_reg_password" class="block text-xs font-bold text-[#1E407A] mb-1">Password</label>
                         <div class="relative">
-                            <input id="sheet_reg_password" name="password" type="password" required class="w-full pl-3.5 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Min. 8 karakter">
+                            <input id="sheet_reg_password" name="password" type="password" required class="w-full pl-3.5 pr-10 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Min. 8 karakter">
                             <button type="button" onclick="toggleSheetPassword('sheet_reg_password', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer" title="Lihat password">
                                 <svg class="w-4 h-4 eye-icon-show" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                                 <svg class="w-4 h-4 eye-icon-hide hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>
@@ -251,9 +261,9 @@
                     </div>
 
                     <div>
-                        <label for="sheet_reg_password_confirmation" class="block text-xs font-medium text-slate-700 mb-1">Ulangi Password</label>
+                        <label for="sheet_reg_password_confirmation" class="block text-xs font-bold text-[#1E407A] mb-1">Ulangi Password</label>
                         <div class="relative">
-                            <input id="sheet_reg_password_confirmation" name="password_confirmation" type="password" required class="w-full pl-3.5 pr-10 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Konfirmasi">
+                            <input id="sheet_reg_password_confirmation" name="password_confirmation" type="password" required class="w-full pl-3.5 pr-10 py-2.5 bg-[#F8FBFF] border border-slate-200 rounded-2xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#FF2E3A] focus:ring-2 focus:ring-[#FF2E3A]/20 transition-all duration-200" placeholder="Konfirmasi">
                             <button type="button" onclick="toggleSheetPassword('sheet_reg_password_confirmation', this)" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer" title="Lihat konfirmasi password">
                                 <svg class="w-4 h-4 eye-icon-show" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                                 <svg class="w-4 h-4 eye-icon-hide hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>
@@ -262,16 +272,16 @@
                     </div>
                 </div>
 
-                <div class="pt-1">
-                    <button type="submit" class="w-full py-3 px-5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] text-sm transition-all duration-200 flex items-center justify-center cursor-pointer">
+                <div class="pt-1.5">
+                    <button type="submit" class="btn-3d-red w-full py-3 px-5 rounded-full font-extrabold text-white bg-[#FF2E3A] text-sm flex items-center justify-center cursor-pointer">
                         Daftar
                     </button>
                 </div>
             </form>
 
-            <p class="mt-3 text-center text-xs text-slate-500">
+            <p class="mt-3.5 text-center text-xs text-slate-500 font-semibold">
                 Sudah punya akun?
-                <a href="{{ route('login') }}" onclick="switchFloatingAuthTab('login', event)" class="font-semibold text-[#FF2E3A] hover:text-[#E01E2A] hover:underline transition-colors ml-1">Masuk sekarang</a>
+                <a href="{{ route('login') }}" onclick="switchFloatingAuthTab('login', event)" class="font-extrabold text-[#FF2E3A] hover:underline ml-1">Masuk sekarang</a>
             </p>
 
             <p class="mt-2.5 pt-2 border-t border-slate-200/70 text-center text-[10px] text-slate-400 leading-tight">

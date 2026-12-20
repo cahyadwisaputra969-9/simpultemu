@@ -8,11 +8,11 @@
 @endphp
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-8">
     <div>
-        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF] border border-[#BAEAF8] mb-1 sm:mb-2">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold tracking-wider uppercase mb-1.5 sm:mb-2 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
             Manajemen Undangan
         </span>
-        <h1 class="font-heading text-xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Undangan Saya</h1>
-        <p class="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Kelola, edit, bagikan, dan pantau status publikasi setiap undangan Anda.</p>
+        <h1 class="playful-display text-xl sm:text-3xl font-bold" style="color: #1E407A;">Undangan Saya</h1>
+        <p class="text-slate-600 text-xs sm:text-sm font-semibold mt-0.5 sm:mt-1">Kelola, edit, bagikan, dan pantau status publikasi setiap undangan Anda.</p>
         <div class="mt-2 flex flex-wrap items-center gap-2">
             @if($invUser->hasLifetimePremium())
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
@@ -34,14 +34,14 @@
         </div>
     </div>
     @if($invUser->canStartNewInvitation())
-        <a href="{{ route('dashboard.invitations.create') }}" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] transition-all">
+        <a href="{{ route('dashboard.invitations.create') }}" class="btn-3d-red inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A]">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
             <span>Buat Undangan Baru</span>
         </a>
     @else
-        <button type="button" onclick="openNewInvitationModal()" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-6 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] active:bg-[#C71722] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] transition-all cursor-pointer">
+        <button type="button" onclick="openNewInvitationModal()" class="btn-3d-red inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A] cursor-pointer">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -51,15 +51,15 @@
 </div>
 
 @if($invitations->isEmpty())
-    <div class="text-center py-10 sm:py-16 px-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
-        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#DBF6FF] text-[#FF2E3A] flex items-center justify-center mx-auto mb-3 sm:mb-4 border border-[#BAEAF8]">
+    <div class="text-center py-10 sm:py-16 px-4 bg-white rounded-3xl" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#E0F2FE] text-[#FF2E3A] flex items-center justify-center mx-auto mb-3 sm:mb-4 border border-[#BAE6FD]">
             <svg class="w-6 h-6 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
         </div>
-        <h3 class="font-heading text-lg sm:text-xl font-bold text-slate-900">Belum ada undangan</h3>
-        <p class="text-slate-500 text-xs sm:text-sm max-w-sm mx-auto mt-1 mb-4 sm:mb-6">Mulai dengan membuat undangan digital pertama Anda dengan editor interaktif.</p>
-        <a href="{{ route('dashboard.invitations.create') }}" class="inline-flex items-center gap-1.5 sm:gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-md transition-all">
+        <h3 class="playful-display text-lg sm:text-xl font-bold" style="color: #1E407A;">Belum ada undangan</h3>
+        <p class="text-slate-500 text-xs sm:text-sm font-semibold max-w-sm mx-auto mt-1 mb-4 sm:mb-6">Mulai dengan membuat undangan digital pertama Anda dengan editor interaktif.</p>
+        <a href="{{ route('dashboard.invitations.create') }}" class="btn-3d-red inline-flex items-center gap-1.5 sm:gap-2 px-6 py-2.5 rounded-full font-extrabold text-xs sm:text-sm text-white bg-[#FF2E3A]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -67,10 +67,16 @@
         </a>
     </div>
 @else
+    @php
+        $invCardPastels = ['#BAE6FD', '#A7F3D0', '#DDD6FE', '#FBCFE8', '#FDE68A'];
+    @endphp
     <!-- Grid 2-Kolom di Ponsel / Layar Kecil, 3-Kolom di Desktop -->
-    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-6">
-        @foreach($invitations as $invitation)
-        <div id="invitation-card-{{ $invitation->id }}" class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#FF2E3A]/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden group">
+    <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+        @foreach($invitations as $invIdx => $invitation)
+        @php
+            $invCardShadow = $invCardPastels[$invIdx % count($invCardPastels)];
+        @endphp
+        <div id="invitation-card-{{ $invitation->id }}" class="playful-dash-card bg-white rounded-2xl sm:rounded-3xl flex flex-col justify-between overflow-hidden group" style="--card-shadow: {{ $invCardShadow }}; border: 1.5px solid {{ $invCardShadow }};">
             <div class="p-2.5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-1 mb-2 sm:mb-3 flex-wrap">
@@ -144,13 +150,13 @@
             </div>
 
             <!-- Tombol Aksi Kompak: 2-Kolom di HP, Flex di Layar Lebar -->
-            <div class="p-2 sm:px-6 sm:py-4 bg-slate-50/70 border-t border-slate-200">
-                <div class="grid grid-cols-2 gap-1 sm:gap-2">
-                    <a href="{{ route('dashboard.invitations.edit', $invitation) }}" class="py-1 px-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg sm:rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition-colors shadow-2xs text-center flex items-center justify-center gap-1">
+            <div class="p-2.5 sm:px-6 sm:py-4 bg-[#F8FBFF]" style="border-top: 2px dashed rgba(100, 116, 139, 0.22);">
+                <div class="grid grid-cols-2 gap-1.5 sm:gap-2.5">
+                    <a href="{{ route('dashboard.invitations.edit', $invitation) }}" class="btn-3d-white py-1.5 px-1 sm:px-3.5 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-full bg-white border border-slate-300 text-[#1E407A] hover:bg-slate-50 text-center flex items-center justify-center gap-1">
                         <span>Editor</span>
                     </a>
                     
-                    <button type="button" class="btn-share-invitation py-1 px-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg sm:rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-all shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
+                    <button type="button" class="btn-share-invitation btn-3d-emerald py-1.5 px-1 sm:px-3.5 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center gap-1 cursor-pointer"
                         data-id="{{ $invitation->id }}"
                         data-slug="{{ $invitation->slug }}"
                         data-url="{{ url('/undangan/'.$invitation->slug) }}"
@@ -171,7 +177,7 @@
                     </button>
 
                     @if($invitation->isPublished())
-                    <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="py-1 px-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-semibold rounded-lg sm:rounded-xl bg-[#FF2E3A] text-white hover:bg-[#E01E2A] transition-colors shadow-2xs flex items-center justify-center gap-0.5">
+                    <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="btn-3d-red py-1.5 px-1 sm:px-3.5 sm:py-2 text-[10px] sm:text-xs font-extrabold rounded-full bg-[#FF2E3A] text-white flex items-center justify-center gap-0.5">
                         <span>Lihat</span>
                         <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
@@ -179,7 +185,7 @@
                     </a>
                     @endif
 
-                    <button type="button" class="btn-delete-invitation py-1 px-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-[10px] sm:text-xs font-medium flex items-center justify-center gap-1 cursor-pointer {{ !$invitation->isPublished() ? 'col-span-2' : '' }}" data-id="{{ $invitation->id }}" data-title="{{ $invitation->title ?? 'Undangan' }}">
+                    <button type="button" class="btn-delete-invitation py-1.5 px-1 sm:px-3 sm:py-2 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-[10px] sm:text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors {{ !$invitation->isPublished() ? 'col-span-2' : '' }}" data-id="{{ $invitation->id }}" data-title="{{ $invitation->title ?? 'Undangan' }}">
                         <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         <span>Hapus</span>
                     </button>

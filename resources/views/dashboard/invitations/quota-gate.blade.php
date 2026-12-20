@@ -15,12 +15,12 @@
     </div>
 
     <!-- Quota Gate Notice Card -->
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-6 sm:p-8 bg-gradient-to-r from-[#DBF6FF]/60 via-white to-rose-50/40 border-b border-slate-200">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 mb-3">
+    <div class="bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #BAE6FD; box-shadow: 0 6px 0 #BAE6FD;">
+        <div class="p-6 sm:p-8 bg-gradient-to-r from-[#DBF6FF]/60 via-white to-rose-50/40" style="border-bottom: 2px dashed #BAE6FD;">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3" style="background-color: #FDE047; color: #1E407A;">
                 Kuota Undangan Pertama Sudah Digunakan
             </span>
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="playful-display text-2xl sm:text-3xl font-bold" style="color: #1E407A;">
                 Buat Undangan Berikutnya
             </h1>
             <p class="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-2xl">
@@ -43,7 +43,7 @@
         <div class="p-6 sm:p-8 bg-slate-50/60">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
                 <!-- Basic Slot Rp10.000 -->
-                <div class="bg-white border-2 border-slate-200 hover:border-[#0284C7]/60 rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs transition">
+                <div class="playful-dash-card bg-white rounded-3xl p-5 sm:p-6 flex flex-col justify-between" style="--card-shadow: #BAE6FD; border: 1.5px solid #BAE6FD;">
                     <div class="space-y-3.5">
                         <div class="flex items-center justify-between">
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
@@ -86,14 +86,14 @@
                         </ul>
                     </div>
                     <div class="pt-5">
-                        <button type="button" onclick="checkoutNewInvitationSlot('basic_slot', this)" class="w-full py-3 px-4 rounded-xl border-2 border-[#FF2E3A] text-[#FF2E3A] hover:bg-[#FF2E3A] hover:text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                        <button type="button" onclick="checkoutNewInvitationSlot('basic_slot', this)" class="btn-3d-white w-full py-3 px-4 rounded-full border border-slate-300 text-[#1E407A] hover:bg-slate-50 font-extrabold text-xs sm:text-sm cursor-pointer">
                             Bayar Rp10.000 &amp; Buat Undangan
                         </button>
                     </div>
                 </div>
 
                 <!-- Premium Slot Rp59.000 -->
-                <div class="bg-gradient-to-br from-[#FF2E3A] to-[#D61824] text-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-lg ring-2 ring-[#FF2E3A]/30">
+                <div class="rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-white" style="background-color: #FF2E3A; border: 1.5px solid #C41420; box-shadow: 0 7px 0 #C41420;">
                     <div class="space-y-3.5">
                         <div class="flex items-center justify-between">
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30">
@@ -136,7 +136,7 @@
                         </ul>
                     </div>
                     <div class="pt-5">
-                        <button type="button" onclick="checkoutNewInvitationSlot('premium_slot', this)" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-[#FF2E3A] font-extrabold text-xs sm:text-sm transition cursor-pointer shadow-md">
+                        <button type="button" onclick="checkoutNewInvitationSlot('premium_slot', this)" class="btn-3d-yellow w-full py-3 px-4 rounded-full font-extrabold text-xs sm:text-sm cursor-pointer" style="background-color: #FDE047; color: #1E407A;">
                             Bayar Rp59.000 &amp; Buat Undangan
                         </button>
                     </div>

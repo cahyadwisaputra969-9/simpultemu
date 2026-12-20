@@ -130,4 +130,35 @@ class Theme extends Model
 
         return $themeConfig['default_music'] ?? 'Musik Preset Default';
     }
+
+    /**
+     * Build dual-phone preview mockup data for hero & auth pages.
+     *
+     * @return array{back: ?array{id: int, name: string, mockup_html: string}, front: ?array{id: int, name: string, mockup_html: string}}
+     */
+    public static function heroPhones(): array
+    {
+        $backTheme = static::where('is_active', true)
+            ->where('slug', 'basic-lilac-blooms')
+            ->first()
+            ?? static::where('is_active', true)->where('tier', 'basic')->first();
+
+        $frontTheme = static::where('is_active', true)
+            ->where('slug', 'premium-crayon-dreams')
+            ->first()
+            ?? static::where('is_active', true)->where('tier', 'premium')->first();
+
+        return [
+            'back' => $backTheme ? [
+                'id' => $backTheme->id,
+                'name' => $backTheme->name,
+                'mockup_html' => view('partials.theme-phone-mockup', ['theme' => $backTheme, 'size' => 'catalog'])->render(),
+            ] : null,
+            'front' => $frontTheme ? [
+                'id' => $frontTheme->id,
+                'name' => $frontTheme->name,
+                'mockup_html' => view('partials.theme-phone-mockup', ['theme' => $frontTheme, 'size' => 'catalog'])->render(),
+            ] : null,
+        ];
+    }
 }

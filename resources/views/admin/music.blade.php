@@ -8,14 +8,25 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Pustaka Musik Undangan</h1>
-            <p class="text-sm text-slate-500 mt-1">Kelola musik latar yang dapat dipilih oleh calon pengantin untuk undangan pernikahan mereka.</p>
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider mb-1.5 shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
+                Manajemen Audio
+            </span>
+            <h1 class="playful-display text-2xl sm:text-3xl font-bold" style="color: #1E407A;">Pustaka Musik Undangan</h1>
+            <p class="text-sm text-slate-600 font-semibold mt-1">Kelola musik latar yang dapat dipilih oleh calon pengantin untuk undangan pernikahan mereka.</p>
         </div>
-        <div class="flex items-center gap-2.5">
-            <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">
+        <div class="flex flex-wrap items-center gap-2.5">
+            <div class="hidden sm:flex items-center gap-2 text-xs font-extrabold text-[#1E407A] bg-white px-4 py-2 rounded-full" style="border: 1.5px solid #BAE6FD; box-shadow: 0 4px 0 #BAE6FD;">
                 <span>Aktif: <strong class="text-emerald-600">{{ $totalActive }}</strong> / {{ $totalTracks }} Lagu</span>
             </div>
-            <button type="button" onclick="openAddMusicModal()" class="px-4 py-2.5 rounded-xl bg-[#FF2E3A] hover:bg-[#E02631] text-white text-xs sm:text-sm font-bold transition shadow-xs flex items-center gap-2 cursor-pointer">
+            @if($totalTracks > 0)
+            <button type="button" onclick="confirmDeleteAllMusic({{ $totalTracks }})" class="px-4 py-2.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                <span>Hapus Semua</span>
+            </button>
+            @endif
+            <button type="button" onclick="openAddMusicModal()" class="btn-3d-red px-4 py-2.5 rounded-full bg-[#FF2E3A] text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -52,7 +63,7 @@
     @endif
 
     <!-- Search & Filter Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">
+    <div class="bg-white rounded-3xl p-4 sm:p-5" style="border: 1.5px solid #BAE6FD; box-shadow: 0 5px 0 #BAE6FD;">
         <form method="GET" action="{{ route('admin.music.index') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <!-- Search Query -->
             <div class="sm:col-span-6 relative">
@@ -85,11 +96,11 @@
 
             <!-- Submit Button & Reset -->
             <div class="sm:col-span-2 flex items-center gap-2">
-                <button type="submit" class="flex-1 px-4 py-2 rounded-xl bg-[#FF2E3A] hover:bg-[#E02631] text-white text-xs font-bold transition shadow-xs">
+                <button type="submit" class="btn-3d-red flex-1 px-4 py-2 rounded-full bg-[#FF2E3A] text-white text-xs font-extrabold cursor-pointer">
                     Filter
                 </button>
                 @if(request()->hasAny(['q', 'status', 'tier']))
-                <a href="{{ route('admin.music.index') }}" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-500 hover:text-slate-800 text-xs font-semibold hover:bg-slate-50 transition">
+                <a href="{{ route('admin.music.index') }}" class="btn-3d-white px-3.5 py-2 rounded-full border border-slate-300 text-[#1E407A] text-xs font-bold bg-white hover:bg-slate-50">
                     Reset
                 </a>
                 @endif
@@ -98,10 +109,10 @@
     </div>
 
     <!-- Music List Table Card -->
-    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="bg-white rounded-3xl overflow-hidden" style="border: 1.5px solid #FBCFE8; box-shadow: 0 6px 0 #FBCFE8;">
+        <div class="p-4 sm:p-5 bg-[#FFF9FB] flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-bottom: 2px dashed #FBCFE8;">
             <div>
-                <h2 class="font-bold text-slate-900 text-base">Daftar Pustaka Musik ({{ $musicList->total() }})</h2>
+                <h2 class="playful-display font-bold text-base sm:text-lg" style="color: #1E407A;">Daftar Pustaka Musik ({{ $musicList->total() }})</h2>
                 <p class="text-xs text-slate-500">Lagu yang berstatus aktif akan langsung muncul di pilihan musik pengantin saat membuat undangan.</p>
             </div>
             <!-- Global Audio Player Indicator -->
@@ -168,21 +179,17 @@
             </button>
         </div>
         @else
-        <!-- 1. Tampilan Desktop & Tablet (Tabel Ramping, Pas di Layar, Kolom Aksi Sticky di Kanan) -->
-        <div class="hidden md:block overflow-x-auto relative">
-            <table class="w-full text-left text-sm">
+        <!-- 1. Tampilan Desktop & Tablet (Ringkas 6 Kolom, Tanpa Scroll Horizontal) -->
+        <div class="hidden md:block">
+            <table class="w-full table-fixed text-left text-sm">
                 <thead>
                     <tr class="bg-slate-50/90 border-b border-slate-100 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <th class="py-3 px-2 w-20 text-center whitespace-nowrap" title="Urutan nomor posisi lagu secara global">Urutan No.</th>
-                        <th class="py-3 px-2 w-18 text-center whitespace-nowrap" title="Nomor urut lagu di dalam paketnya">No. Paket</th>
-                        <th class="py-3 px-2 w-10 text-center whitespace-nowrap">Putar</th>
-                        <th class="py-3 px-3 min-w-[160px]">Judul Lagu &amp; Artis</th>
-                        <th class="py-3 px-2.5 whitespace-nowrap">Paket Akses Lagu</th>
-                        <th class="py-3 px-2 text-center whitespace-nowrap">Tipe Sumber</th>
-                        <th class="py-3 px-2 text-center whitespace-nowrap">Durasi</th>
-                        <th class="py-3 px-2 text-center whitespace-nowrap">Dipakai di</th>
-                        <th class="py-3 px-2.5 text-center whitespace-nowrap">Status</th>
-                        <th class="py-3 px-3 text-right whitespace-nowrap">Aksi</th>
+                        <th class="py-2.5 px-2.5 w-28 text-center whitespace-nowrap">Urutan</th>
+                        <th class="py-2.5 px-3">Lagu &amp; Info</th>
+                        <th class="py-2.5 px-2 w-36 whitespace-nowrap">Paket</th>
+                        <th class="py-2.5 px-2 w-24 text-center whitespace-nowrap">Dipakai</th>
+                        <th class="py-2.5 px-2 w-24 text-center whitespace-nowrap">Status</th>
+                        <th class="py-2.5 px-3 w-28 text-right whitespace-nowrap">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -191,150 +198,106 @@
                         $isExternal = str_starts_with($item->file_path, 'http://') || str_starts_with($item->file_path, 'https://');
                     @endphp
                     <tr class="hover:bg-slate-50/70 transition group" id="track-row-{{ $item->id }}">
-                        <!-- 0. Urutan Global & Naik/Turun -->
-                        <td class="py-3 px-2 align-middle whitespace-nowrap">
-                            <div class="flex items-center justify-center gap-1">
-                                <form action="{{ route('admin.music.move', $item) }}" method="POST" class="inline">
-                                    @csrf
-                                    <input type="hidden" name="direction" value="up">
-                                    <button type="submit" 
-                                            @if($item->order <= 1) disabled @endif
-                                            class="w-6 h-6 rounded-md flex items-center justify-center transition cursor-pointer {{ $item->order <= 1 ? 'opacity-20 cursor-not-allowed text-slate-300' : 'text-slate-600 hover:text-white hover:bg-[#FF2E3A] border border-slate-200 hover:border-[#FF2E3A] bg-white shadow-2xs active:scale-95' }}"
-                                            title="{{ $item->order <= 1 ? 'Sudah teratas' : 'Naikkan ke #'.($item->order - 1) }}">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+                        <!-- 1. Urutan & Paket Badge -->
+                        <td class="py-2.5 px-2 align-middle whitespace-nowrap">
+                            <div class="flex flex-col items-center gap-1">
+                                <div class="flex items-center justify-center gap-0.5">
+                                    <form action="{{ route('admin.music.move', $item) }}" method="POST" class="inline">
+                                        @csrf
+                                        <input type="hidden" name="direction" value="up">
+                                        <button type="submit"
+                                                @if($item->order <= 1) disabled @endif
+                                                class="w-5 h-5 rounded flex items-center justify-center transition cursor-pointer {{ $item->order <= 1 ? 'opacity-20 cursor-not-allowed text-slate-300' : 'text-slate-600 hover:text-white hover:bg-[#FF2E3A] border border-slate-200 bg-white' }}"
+                                                title="{{ $item->order <= 1 ? 'Sudah teratas' : 'Naikkan ke #'.($item->order - 1) }}">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+                                        </button>
+                                    </form>
+                                    <button type="button"
+                                            onclick="openReorderMusicModal('{{ $item->id }}', '{{ addslashes($item->title) }}', '{{ $item->order }}', '{{ $item->tier_label }}', '{{ $item->tier_order ?? ($tierOrders[$item->id] ?? 1) }}')"
+                                            class="min-w-7 h-6 px-1.5 rounded-md bg-slate-100 hover:bg-[#DBF6FF] text-slate-800 hover:text-[#FF2E3A] font-extrabold font-mono text-[11px] border border-slate-200 flex items-center justify-center transition cursor-pointer"
+                                            title="Klik untuk pindah posisi">
+                                        #{{ $item->order }}
                                     </button>
-                                </form>
+                                    <form action="{{ route('admin.music.move', $item) }}" method="POST" class="inline">
+                                        @csrf
+                                        <input type="hidden" name="direction" value="down">
+                                        <button type="submit"
+                                                @if($item->order >= $totalTracks) disabled @endif
+                                                class="w-5 h-5 rounded flex items-center justify-center transition cursor-pointer {{ $item->order >= $totalTracks ? 'opacity-20 cursor-not-allowed text-slate-300' : 'text-slate-600 hover:text-white hover:bg-[#FF2E3A] border border-slate-200 bg-white' }}"
+                                                title="{{ $item->order >= $totalTracks ? 'Sudah terbawah' : 'Turunkan ke #'.($item->order + 1) }}">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                                        </button>
+                                    </form>
+                                </div>
+                                <span style="{{ $item->tier === 'basic_addon_2' ? 'background-color: #f3e8ff; color: #581c87;' : ($item->tier === 'basic_addon_1' ? 'background-color: #fef3c7; color: #78350f;' : ($item->tier === 'basic' ? 'background-color: #d1fae5; color: #064e3b;' : 'background: linear-gradient(to right, #f59e0b, #f43f5e); color: #ffffff;')) }}"
+                                      class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold">
+                                    {{ $item->tier_label }} #{{ $item->tier_order ?? ($tierOrders[$item->id] ?? 1) }}
+                                </span>
+                            </div>
+                        </td>
 
-                                <button type="button" 
-                                        onclick="openReorderMusicModal('{{ $item->id }}', '{{ addslashes($item->title) }}', '{{ $item->order }}', '{{ $item->tier_label }}', '{{ $item->tier_order ?? ($tierOrders[$item->id] ?? 1) }}')"
-                                        class="min-w-7 h-7 px-1.5 rounded-lg bg-slate-100 hover:bg-[#DBF6FF] text-slate-800 hover:text-[#FF2E3A] font-extrabold font-mono text-xs border border-slate-200 hover:border-[#FF2E3A]/40 shadow-2xs flex items-center justify-center transition cursor-pointer"
-                                        title="Urutan Global #{{ $item->order }} (Klik untuk pindahkan)">
-                                    #{{ $item->order }}
+                        <!-- 2. Play + Judul + Artis + Sumber + Durasi -->
+                        <td class="py-2.5 px-3 align-middle min-w-0">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <button type="button"
+                                        onclick="togglePlayAudio('{{ $item->id }}', '{{ $item->audio_url }}', '{{ addslashes($item->title) }}')"
+                                        id="play-btn-{{ $item->id }}"
+                                        class="play-btn-{{ $item->id }} w-8 h-8 rounded-full bg-slate-100 hover:bg-[#FF2E3A] text-slate-700 hover:text-white transition flex items-center justify-center shadow-2xs cursor-pointer shrink-0">
+                                    <svg class="w-3.5 h-3.5 play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    <svg class="w-3.5 h-3.5 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
                                 </button>
-
-                                <form action="{{ route('admin.music.move', $item) }}" method="POST" class="inline">
-                                    @csrf
-                                    <input type="hidden" name="direction" value="down">
-                                    <button type="submit" 
-                                            @if($item->order >= $totalTracks) disabled @endif
-                                            class="w-6 h-6 rounded-md flex items-center justify-center transition cursor-pointer {{ $item->order >= $totalTracks ? 'opacity-20 cursor-not-allowed text-slate-300' : 'text-slate-600 hover:text-white hover:bg-[#FF2E3A] border border-slate-200 hover:border-[#FF2E3A] bg-white shadow-2xs active:scale-95' }}"
-                                            title="{{ $item->order >= $totalTracks ? 'Sudah terbawah' : 'Turunkan ke #'.($item->order + 1) }}">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                                    </button>
-                                </form>
+                                <div class="min-w-0 flex-1">
+                                    <div class="font-bold text-slate-900 text-xs sm:text-sm group-hover:text-[#FF2E3A] transition-colors truncate" title="{{ $item->title }}">
+                                        {{ str_replace('+', ' ', $item->title) }}
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5 truncate">
+                                        <span class="truncate">{{ str_replace('+', ' ', $item->artist) }}</span>
+                                        <span class="text-slate-300 shrink-0">•</span>
+                                        <span class="font-mono text-slate-400 shrink-0">{{ $item->formatted_duration }}</span>
+                                        <span class="text-slate-300 shrink-0">•</span>
+                                        <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold shrink-0 {{ $isExternal ? 'bg-sky-50 text-sky-700' : 'bg-indigo-50 text-indigo-700' }}">
+                                            {{ $isExternal ? 'URL' : 'MP3' }}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </td>
 
-                        <!-- 0B. Nomor Paket -->
-                        <td class="py-3 px-2 text-center align-middle whitespace-nowrap">
-                            <div class="inline-flex flex-col items-center justify-center">
-                                <span style="{{ $item->tier === 'basic_addon_2' ? 'background-color: #f3e8ff; color: #581c87; border-color: #e9d5ff;' : ($item->tier === 'basic_addon_1' ? 'background-color: #fef3c7; color: #78350f; border-color: #fde68a;' : ($item->tier === 'basic' ? 'background-color: #d1fae5; color: #064e3b; border-color: #a7f3d0;' : 'background: linear-gradient(to right, #f59e0b, #f43f5e); color: #ffffff;')) }}"
-                                      class="inline-flex items-center justify-center min-w-8 h-6 px-2 rounded-lg text-xs font-black font-mono shadow-2xs {{ 
-                                    $item->tier === 'premium' ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-amber-500/20' : (
-                                    $item->tier === 'basic_addon_2' ? 'bg-purple-100 text-purple-900 border border-purple-200' : (
-                                    $item->tier === 'basic_addon_1' ? 'bg-amber-100 text-amber-900 border border-amber-200' : 
-                                    'bg-emerald-100 text-emerald-900 border border-emerald-200')) }}">
-                                    #{{ $item->tier_order ?? ($tierOrders[$item->id] ?? 1) }}
-                                </span>
-                                <span class="text-[9px] font-bold text-slate-400 tracking-tight mt-0.5">
-                                    {{ $item->tier_label }}
-                                </span>
-                            </div>
-                        </td>
-
-                        <!-- 1. Play Button -->
-                        <td class="py-3 px-2 text-center align-middle whitespace-nowrap">
-                            <button type="button" 
-                                    onclick="togglePlayAudio('{{ $item->id }}', '{{ $item->audio_url }}', '{{ addslashes($item->title) }}')"
-                                    id="play-btn-{{ $item->id }}"
-                                    class="play-btn-{{ $item->id }} w-8 h-8 rounded-full bg-slate-100 hover:bg-[#FF2E3A] text-slate-700 hover:text-white transition flex items-center justify-center shadow-2xs cursor-pointer mx-auto">
-                                <svg class="w-3.5 h-3.5 play-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                <svg class="w-3.5 h-3.5 pause-icon hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                            </button>
-                        </td>
-
-                        <!-- 2. Track & Artist -->
-                        <td class="py-3 px-3 align-middle">
-                            <div class="font-bold text-slate-900 text-sm group-hover:text-[#FF2E3A] transition-colors leading-snug">
-                                {{ $item->title }}
-                            </div>
-                            <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
-                                <span>{{ $item->artist }}</span>
-                                <span class="text-slate-300">•</span>
-                                <span class="text-[11px] text-slate-400">{{ $item->category }}</span>
-                            </div>
-                        </td>
-
-                        <!-- 2B. Paket Akses Lagu -->
-                        <td class="py-3 px-2.5 align-middle whitespace-nowrap">
-                            <form action="{{ route('admin.music.updateTier', $item) }}" method="POST" class="inline-flex items-center" title="Ubah Akses Paket Lagu Ini">
+                        <!-- 3. Paket Akses Lagu -->
+                        <td class="py-2.5 px-2 align-middle whitespace-nowrap">
+                            <form action="{{ route('admin.music.updateTier', $item) }}" method="POST" class="inline-flex items-center w-full" title="Ubah Paket Lagu">
                                 @csrf
-                                <select name="tier" onchange="this.form.submit()" class="px-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 shadow-2xs hover:border-[#FF2E3A] focus:outline-none focus:ring-1 focus:ring-[#FF2E3A] cursor-pointer">
-                                    <option value="basic" {{ ($item->tier ?: 'basic') === 'basic' ? 'selected' : '' }}>Basic (5 Lagu)</option>
-                                    <option value="basic_addon_1" {{ $item->tier === 'basic_addon_1' ? 'selected' : '' }}>Add-On 1 (10 Lagu)</option>
-                                    <option value="basic_addon_2" {{ $item->tier === 'basic_addon_2' ? 'selected' : '' }}>Add-On 2 (20 Lagu)</option>
+                                <select name="tier" onchange="this.form.submit()" class="w-full px-2 py-1 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 hover:border-[#FF2E3A] focus:outline-none focus:ring-1 focus:ring-[#FF2E3A] cursor-pointer">
+                                    <option value="basic" {{ ($item->tier ?: 'basic') === 'basic' ? 'selected' : '' }}>Basic</option>
+                                    <option value="basic_addon_1" {{ $item->tier === 'basic_addon_1' ? 'selected' : '' }}>Add-On 1</option>
+                                    <option value="basic_addon_2" {{ $item->tier === 'basic_addon_2' ? 'selected' : '' }}>Add-On 2</option>
                                     <option value="premium" {{ $item->tier === 'premium' ? 'selected' : '' }}>Premium</option>
                                 </select>
                             </form>
                         </td>
 
-                        <!-- 3. Source Type -->
-                        <td class="py-3 px-2 text-center align-middle whitespace-nowrap">
-                            @if($isExternal)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200" title="Link MP3 Online">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                                <span>URL Online</span>
-                            </span>
-                            @else
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200" title="File Upload Lokal">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                                <span>File MP3</span>
-                            </span>
-                            @endif
-                        </td>
-
-                        <!-- 4. Duration -->
-                        <td class="py-3 px-2 text-center align-middle font-mono text-xs text-slate-600 whitespace-nowrap">
-                            {{ $item->formatted_duration }}
-                        </td>
-
-                        <!-- 5. Usage Count -->
-                        <td class="py-3 px-2 text-center align-middle whitespace-nowrap">
-                            <span class="inline-block px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
-                                {{ $item->invitations_count ?? 0 }} Undangan
+                        <!-- 4. Dipakai -->
+                        <td class="py-2.5 px-2 text-center align-middle whitespace-nowrap">
+                            <span class="inline-block px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700">
+                                {{ $item->invitations_count ?? 0 }}x
                             </span>
                         </td>
 
-                        <!-- 6. Status -->
-                        <td class="py-3 px-2.5 text-center align-middle whitespace-nowrap">
+                        <!-- 5. Status -->
+                        <td class="py-2.5 px-2 text-center align-middle whitespace-nowrap">
                             <form action="{{ route('admin.music.toggleActive', $item) }}" method="POST" class="inline">
                                 @csrf
-                                <button type="submit" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border transition cursor-pointer whitespace-nowrap {{ $item->is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200' }}" title="{{ $item->is_active ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan' }}">
+                                <button type="submit" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer whitespace-nowrap {{ $item->is_active ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200' }}" title="{{ $item->is_active ? 'Klik untuk nonaktifkan' : 'Klik untuk aktifkan' }}">
                                     <span class="w-1.5 h-1.5 rounded-full shrink-0 {{ $item->is_active ? 'bg-emerald-500' : 'bg-slate-400' }}"></span>
-                                    <span>{{ $item->is_active ? 'Aktif' : 'Non-aktif' }}</span>
+                                    <span>{{ $item->is_active ? 'Aktif' : 'Off' }}</span>
                                 </button>
                             </form>
                         </td>
 
-                        <!-- 7. Actions -->
-                        <td class="py-3 px-3 text-right align-middle whitespace-nowrap">
+                        <!-- 6. Aksi -->
+                        <td class="py-2.5 px-3 text-right align-middle whitespace-nowrap">
                             <div class="flex items-center justify-end gap-1">
-                                <!-- Toggle Active Status Icon -->
-                                <form action="{{ route('admin.music.toggleActive', $item) }}" method="POST" class="inline">
-                                    @csrf
-                                    <button type="submit" 
-                                            class="w-7 h-7 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition flex items-center justify-center cursor-pointer"
-                                            title="{{ $item->is_active ? 'Nonaktifkan Lagu' : 'Aktifkan Lagu' }}">
-                                        @if($item->is_active)
-                                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                                        @else
-                                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>
-                                        @endif
-                                    </button>
-                                </form>
-
-                                <!-- Edit Music Button -->
-                                <button type="button" 
+                                <button type="button"
                                         onclick="openEditMusicModal({{ json_encode([
                                             'id' => $item->id,
                                             'title' => $item->title,
@@ -349,17 +312,13 @@
                                         title="Edit Informasi Lagu">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </button>
-
-                                <!-- Reorder / Jump Button -->
-                                <button type="button" 
+                                <button type="button"
                                         onclick="openReorderMusicModal('{{ $item->id }}', '{{ addslashes($item->title) }}', '{{ $item->order }}', '{{ $item->tier_label }}', '{{ $item->tier_order ?? ($tierOrders[$item->id] ?? 1) }}')"
                                         class="w-7 h-7 rounded-lg border border-slate-200 hover:border-[#FF2E3A]/40 hover:bg-[#DBF6FF]/30 text-slate-600 hover:text-[#FF2E3A] transition flex items-center justify-center cursor-pointer"
-                                        title="Pindah Urutan Lagu (Lompat ke No. X)">
+                                        title="Pindah Urutan Lagu">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
                                 </button>
-
-                                <!-- Delete Button -->
-                                <button type="button" 
+                                <button type="button"
                                         onclick="confirmDeleteMusic('{{ $item->id }}', '{{ addslashes($item->title) }}', '{{ $item->invitations_count ?? 0 }}')"
                                         class="w-7 h-7 rounded-lg border border-red-200 bg-red-50/50 hover:bg-red-100 text-red-600 transition flex items-center justify-center cursor-pointer"
                                         title="Hapus Lagu">
@@ -743,8 +702,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
             </svg>
         </div>
-        <h3 class="text-lg font-bold text-slate-900 mb-1">Hapus Lagu?</h3>
-        <p class="text-xs text-slate-500 mb-3">
+        <h3 id="delete-music-heading" class="text-lg font-bold text-slate-900 mb-1">Hapus Lagu?</h3>
+        <p id="delete-music-desc" class="text-xs text-slate-500 mb-3">
             Apakah Anda yakin ingin menghapus lagu <strong id="delete-music-title" class="text-slate-800"></strong> dari pustaka musik?
         </p>
         <div id="delete-music-usage-warning" class="hidden mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 text-left">
@@ -758,7 +717,7 @@
                 <button type="button" onclick="closeDeleteMusicModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-semibold transition cursor-pointer">
                     Batal
                 </button>
-                <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
+                <button type="submit" id="delete-music-submit-btn" class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
                     Ya, Hapus Lagu
                 </button>
             </div>
@@ -952,12 +911,19 @@ function toggleSourceType(type) {
 
 function confirmDeleteMusic(id, title, usageCount) {
     const modal = document.getElementById('delete-music-modal');
-    const titleEl = document.getElementById('delete-music-title');
+    const headingEl = document.getElementById('delete-music-heading');
+    const descEl = document.getElementById('delete-music-desc');
     const form = document.getElementById('delete-music-form');
+    const submitBtn = document.getElementById('delete-music-submit-btn');
     const usageWarning = document.getElementById('delete-music-usage-warning');
     const usageCountEl = document.getElementById('delete-music-usage-count');
 
-    if (titleEl) titleEl.textContent = title;
+    if (headingEl) headingEl.textContent = 'Hapus Lagu?';
+    if (descEl) {
+        descEl.innerHTML = 'Apakah Anda yakin ingin menghapus lagu <strong class="text-slate-800"></strong> dari pustaka musik?';
+        descEl.querySelector('strong').textContent = title;
+    }
+    if (submitBtn) submitBtn.textContent = 'Ya, Hapus Lagu';
     if (form) form.action = '/admin/music/' + id;
 
     if (parseInt(usageCount) > 0) {
@@ -966,6 +932,25 @@ function confirmDeleteMusic(id, title, usageCount) {
     } else {
         if (usageWarning) usageWarning.classList.add('hidden');
     }
+
+    modal.classList.remove('hidden');
+}
+
+function confirmDeleteAllMusic(totalTracks) {
+    const modal = document.getElementById('delete-music-modal');
+    const headingEl = document.getElementById('delete-music-heading');
+    const descEl = document.getElementById('delete-music-desc');
+    const form = document.getElementById('delete-music-form');
+    const submitBtn = document.getElementById('delete-music-submit-btn');
+    const usageWarning = document.getElementById('delete-music-usage-warning');
+
+    if (headingEl) headingEl.textContent = 'Hapus Semua Lagu?';
+    if (descEl) {
+        descEl.innerHTML = 'Apakah Anda yakin ingin menghapus <strong class="text-red-600">SEMUA ' + totalTracks + ' lagu</strong> dari pustaka musik? Tindakan ini tidak dapat dibatalkan.';
+    }
+    if (submitBtn) submitBtn.textContent = 'Ya, Hapus Semua';
+    if (form) form.action = '{{ route('admin.music.destroyAll') }}';
+    if (usageWarning) usageWarning.classList.add('hidden');
 
     modal.classList.remove('hidden');
 }

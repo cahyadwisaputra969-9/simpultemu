@@ -252,7 +252,7 @@
         'large' => 'w-full flex justify-center items-center',
         'detail' => 'w-full flex justify-center items-center',
         'compact' => 'w-full flex justify-center items-center overflow-hidden py-0.5',
-        'catalog' => 'w-full flex justify-center items-center overflow-hidden py-0.5',
+        'catalog' => 'w-full flex justify-center items-center overflow-visible py-0.5',
         default => 'w-full flex justify-center items-center overflow-hidden py-0.5',
     };
     $innerScale = match($size) {

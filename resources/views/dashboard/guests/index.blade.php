@@ -12,7 +12,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <h1 class="font-heading text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Kelola Tamu</h1>
+                <h1 class="playful-display text-2xl font-bold" style="color: #1E407A;">Kelola Tamu</h1>
                 @if($isUnlimited)
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 flex items-center gap-1 shadow-2xs">
                         <svg class="w-3.5 h-3.5 text-amber-600 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
@@ -27,15 +27,15 @@
             <p class="text-sm text-gray-500">{{ $invitation->groom_nickname }} & {{ $invitation->bride_nickname }}</p>
         </div>
         <div class="flex space-x-2.5 sm:space-x-3">
-            <a href="{{ route('dashboard.guests.share', $invitation) }}" class="inline-flex items-center px-3.5 sm:px-4 py-2 border border-slate-300 shadow-xs text-xs sm:text-sm font-medium rounded-xl text-slate-700 bg-white hover:bg-slate-50 transition">
+            <a href="{{ route('dashboard.guests.share', $invitation) }}" class="btn-3d-white inline-flex items-center px-4 py-2 border border-slate-300 text-xs sm:text-sm font-extrabold rounded-full text-[#1E407A] bg-white hover:bg-slate-50">
                 Sebar Undangan
             </a>
             @if($isLimitReached)
-                <button type="button" onclick="openUpgradeModal({{ $invitation->id }}, 'Batas {{ $guestLimit }} tamu untuk {{ $packageLabel }} telah tercapai. Tambah kuota atau upgrade ke Premium sekarang!')" class="inline-flex items-center px-3.5 sm:px-4 py-2 border border-transparent shadow-xs text-xs sm:text-sm font-bold rounded-xl text-white bg-gradient-to-r from-amber-500 to-[#FF2E3A] hover:opacity-95 cursor-pointer">
+                <button type="button" onclick="openUpgradeModal({{ $invitation->id }}, 'Batas {{ $guestLimit }} tamu untuk {{ $packageLabel }} telah tercapai. Tambah kuota atau upgrade ke Premium sekarang!')" class="btn-3d-red inline-flex items-center px-4 py-2 text-xs sm:text-sm font-extrabold rounded-full text-white bg-[#FF2E3A] cursor-pointer">
                     <svg class="w-3.5 h-3.5 inline-block mr-1 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2L12 16.8 5.7 21.2 8 14l-6-4.6h7.6z"/></svg>Tambah Kuota / Upgrade
                 </button>
             @else
-                <button type="button" onclick="document.getElementById('add-guest-modal').classList.remove('hidden')" class="inline-flex items-center px-3.5 sm:px-4 py-2 border border-transparent shadow-xs text-xs sm:text-sm font-semibold rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] cursor-pointer transition">
+                <button type="button" onclick="document.getElementById('add-guest-modal').classList.remove('hidden')" class="btn-3d-red inline-flex items-center px-4 py-2 text-xs sm:text-sm font-extrabold rounded-full text-white bg-[#FF2E3A] cursor-pointer">
                     + Tambah Tamu
                 </button>
             @endif
