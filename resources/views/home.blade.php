@@ -51,6 +51,15 @@
             }
         }
 
+        #beranda-stage {
+            height: calc(100svh + 260px);
+        }
+        #beranda {
+            position: sticky;
+            top: 0;
+            min-height: 100svh;
+        }
+
         @media (min-width: 1024px) {
             #beranda-stage {
                 height: calc(100vh + 320px);
@@ -484,6 +493,13 @@
             <div class="hero-circle-mint playful-blob absolute rounded-full" style="width: 240px; height: 240px; bottom: 24px; left: -70px; animation-delay: -3s; background-color: #BFE8FF;"></div>
         </div>
 
+        <!-- Lapisan Langit Biru Cerah (muncul makin cerah saat discroll agar langit tampak nyata!) -->
+        <div id="hero-sky-bg" class="absolute inset-0 pointer-events-none" style="z-index: 0; opacity: 0.22; background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 42%, #BAE6FD 78%, #E0F2FE 100%);" aria-hidden="true"></div>
+        <!-- Ruangan & Panggung Nikah 3D Gaya Kartun (Samar di awal, makin jelas saat scroll!) -->
+        <canvas id="hero-wedding-stage-3d" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1; opacity: 0.34; filter: blur(1.4px);" aria-hidden="true"></canvas>
+        <!-- Lapisan Terang Lembut di Belakang Teks (hilang saat scroll agar pemandangan 3D ikut tajam!) -->
+        <div id="hero-text-wash" class="absolute inset-0 pointer-events-none" style="z-index: 2; background: radial-gradient(ellipse 68% 72% at 32% 46%, rgba(223, 243, 255, 0.88) 0%, rgba(223, 243, 255, 0.58) 58%, rgba(223, 243, 255, 0) 100%);" aria-hidden="true"></div>
+
         <div class="relative z-20 w-full mx-auto px-4 sm:px-6 lg:px-8" style="max-width: 74rem;">
             <div class="playful-hero-grid">
                 <!-- Left Column: Yellow Tilted Pill, Fredoka Navy Headline, Subtitle, CTAs & Pastel Feature Pills -->
@@ -742,7 +758,8 @@
     </div>
 
     <!-- Featured Themes Section (5 Atas & 5 Bawah Sama Rata Pastel Playful, Animasi Kereta Api) -->
-    <section id="tema-pilihan" class="relative py-12 sm:py-16 lg:py-16 border-b border-slate-100 overflow-hidden w-full bg-white">
+    <section id="tema-pilihan" class="relative py-12 sm:py-16 lg:py-16 border-b border-slate-100 overflow-x-clip w-full bg-white">
+        <div class="absolute left-0 right-0 pointer-events-none select-none" style="top: -42px; height: 42px; z-index: 25; background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 55%, #FFFFFF 100%);" aria-hidden="true"></div>
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
                 <div class="reveal-init reveal-down delay-100 inline-block">
@@ -989,9 +1006,15 @@
         </div>
     </section>
 
-    <!-- Interactive Mini Game: Panah Hati SimpulTemu -->
-    <section id="mini-game-panah" class="relative py-12 sm:py-16 border-b border-sky-100 overflow-hidden bg-white">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Interactive Mini Game: Lindungi Putri & Panah Hati SimpulTemu -->
+    <section id="mini-game-panah" class="relative pt-14 pb-12 sm:pt-18 sm:pb-16 border-t-2 border-dashed border-sky-200 border-b border-b-sky-100 overflow-hidden" style="background: linear-gradient(180deg, #F0F9FF 0%, #F8FAFC 45%, #FFFFFF 100%);">
+        <!-- Pembatas Dekoratif Bergelombang di Atas Mini Game -->
+        <div class="absolute top-0 left-0 right-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+            <svg class="w-full h-6 sm:h-8" viewBox="0 0 1440 36" preserveAspectRatio="none">
+                <path d="M0,0 L1440,0 L1440,12 Q1260,34 1080,12 Q900,-4 720,14 Q540,34 360,12 Q180,-4 0,12 Z" fill="#FFFFFF"/>
+            </svg>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto mb-5 sm:mb-6 space-y-2.5">
                 <span class="inline-block px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold shadow-2xs" style="background-color: #FDE047; color: #1E407A;">
                     Main Sebentar Yuk!
@@ -1110,38 +1133,34 @@
                         <span>•</span>
                         <span>Tembak: Klik / <kbd class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-mono text-[10px]">Spasi</kbd></span>
                     </div>
-                    <div class="flex sm:hidden items-center justify-between gap-3 w-full px-1 py-1">
-                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS -->
-                        <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
-                            <div></div>
-                            <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
-                            <div></div>
-                            <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
-                            <div class="flex items-center justify-center">
-                                <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                    <div class="flex sm:hidden items-center justify-between gap-2 w-full px-1 py-1">
+                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS + Tombol Loncat -->
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
+                                <div></div>
+                                <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
+                                <div></div>
+                                <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
+                                <div class="flex items-center justify-center">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                                </div>
+                                <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
+                                <div></div>
+                                <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
+                                <div></div>
                             </div>
-                            <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
-                            <div></div>
-                            <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
-                            <div></div>
-                        </div>
 
-                        <!-- Tengah: Petunjuk singkat -->
-                        <div class="text-center text-[10px] font-bold text-slate-500 leading-tight px-1">
-                            D-Pad: Jalan<br>⤴️: Loncat<br>🏹: Bidik/Tembak
-                        </div>
-
-                        <!-- Kanan: Tombol Loncat + Analog Bulat Logo Panah Ala Stik PS -->
-                        <div class="flex items-center gap-2 shrink-0">
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
                                 <span class="text-base leading-none">⤴️</span>
                                 <span class="text-[9px] leading-tight mt-0.5">Loncat</span>
                             </button>
-                            <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
-                                <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
-                                <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
-                                    <span class="text-xl leading-none">🏹</span>
-                                </div>
+                        </div>
+
+                        <!-- Kanan: Analog Bulat Logo Panah Ala Stik PS -->
+                        <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
+                            <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
+                            <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
+                                <span class="text-xl leading-none">🏹</span>
                             </div>
                         </div>
                     </div>
@@ -1253,38 +1272,34 @@
                         <span>•</span>
                         <span>Tembak: Klik / <kbd class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-mono text-[10px]">Spasi</kbd></span>
                     </div>
-                    <div class="flex sm:hidden items-center justify-between gap-3 w-full px-1 py-1">
-                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS -->
-                        <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
-                            <div></div>
-                            <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
-                            <div></div>
-                            <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
-                            <div class="flex items-center justify-center">
-                                <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                    <div class="flex sm:hidden items-center justify-between gap-2 w-full px-1 py-1">
+                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS + Tombol Loncat -->
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
+                                <div></div>
+                                <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
+                                <div></div>
+                                <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
+                                <div class="flex items-center justify-center">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                                </div>
+                                <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
+                                <div></div>
+                                <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
+                                <div></div>
                             </div>
-                            <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
-                            <div></div>
-                            <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
-                            <div></div>
-                        </div>
 
-                        <!-- Tengah: Petunjuk singkat -->
-                        <div class="text-center text-[10px] font-bold text-slate-500 leading-tight px-1">
-                            D-Pad: Jalan<br>⤴️: Loncat<br>🏹: Bidik/Tembak
-                        </div>
-
-                        <!-- Kanan: Tombol Loncat + Analog Bulat Logo Panah Ala Stik PS -->
-                        <div class="flex items-center gap-2 shrink-0">
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
                                 <span class="text-base leading-none">⤴️</span>
                                 <span class="text-[9px] leading-tight mt-0.5">Loncat</span>
                             </button>
-                            <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
-                                <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
-                                <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
-                                    <span class="text-xl leading-none">🏹</span>
-                                </div>
+                        </div>
+
+                        <!-- Kanan: Analog Bulat Logo Panah Ala Stik PS -->
+                        <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
+                            <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
+                            <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
+                                <span class="text-xl leading-none">🏹</span>
                             </div>
                         </div>
                     </div>
@@ -4470,6 +4485,1002 @@ window.switchMiniGameSlide = function(slideNum) {
     };
     requestAnimationFrame(renderMonsterLoop);
 })();
+
+// Background Ruangan & Panggung Nikah 3D Gaya Kartun di Hero Beranda
+window.addEventListener('load', function() {
+    var canvas = document.getElementById('hero-wedding-stage-3d');
+    if (!canvas || typeof THREE === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        return;
+    }
+
+    var host = canvas.parentElement;
+    var renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+    } catch (e) {
+        return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
+    camera.position.set(2.2, 4.25, 6.8);
+
+    var isPortraitViewport = false;
+    function syncStageSize() {
+        var w = host ? host.clientWidth : window.innerWidth;
+        var h = host ? host.clientHeight : 640;
+        isPortraitViewport = w < h;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h);
+        camera.fov = isPortraitViewport ? 62 : 44;
+        camera.position.z = isPortraitViewport ? 7.4 : 6.8;
+        camera.updateProjectionMatrix();
+    }
+    syncStageSize();
+    window.addEventListener('resize', syncStageSize, { passive: true });
+
+    // Pencahayaan kartun seimbang agar warna panggung, karpet & sofa tidak silau memutih
+    scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+    var dirLight = new THREE.DirectionalLight(0xfffbeb, 0.72);
+    dirLight.position.set(4, 8, 6);
+    scene.add(dirLight);
+    var pinkFill = new THREE.DirectionalLight(0xfbcfe8, 0.35);
+    pinkFill.position.set(-5, 4, 3);
+    scene.add(pinkFill);
+
+    // Grup ruangan & panggung digeser ke kanan, dilihat dari atas kanan menghadap tengah-kiri
+    var stageGroup = new THREE.Group();
+    stageGroup.position.set(2.45, -0.15, -0.4);
+    stageGroup.rotation.y = -0.22;
+    scene.add(stageGroup);
+
+    // Lantai teras bukit SOLID (tidak transparan) + ketebalan dek teras agar bukit tidak tembus ke atas ubin
+    var floorMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.85 });
+    var floor = new THREE.Mesh(new THREE.BoxGeometry(14.8, 0.42, 9.8), floorMat);
+    floor.position.set(0.0, -1.86, -3.3);
+    stageGroup.add(floor);
+
+    var grid = new THREE.GridHelper(14.2, 12, 0x60a5fa, 0x93c5fd);
+    grid.scale.set(1, 1, 9.4 / 14.2);
+    grid.position.set(0.0, -1.64, -3.3);
+    grid.material.opacity = 0.48;
+    grid.material.transparent = true;
+    stageGroup.add(grid);
+
+    // Karpet merah muda coral pekat + lis emas menempel rapat ke tangga panggung
+    var carpet = new THREE.Mesh(
+        new THREE.BoxGeometry(2.5, 0.06, 9.8),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.7 })
+    );
+    carpet.position.set(0, -1.61, -0.4);
+    stageGroup.add(carpet);
+    var trimGeo = new THREE.BoxGeometry(0.11, 0.07, 9.8);
+    var trimMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45 });
+    var trimL = new THREE.Mesh(trimGeo, trimMat);
+    trimL.position.set(-1.25, -1.61, -0.4);
+    var trimR = new THREE.Mesh(trimGeo, trimMat);
+    trimR.position.set(1.25, -1.61, -0.4);
+    stageGroup.add(trimL, trimR);
+
+    // Panggung pelaminan persegi bertingkat 2 (warna lebih tegas agar tidak memutih kena cahaya atas)
+    var step1 = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 0.28, 4.0),
+        new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.72 })
+    );
+    step1.position.set(0, -1.50, -6.2);
+    stageGroup.add(step1);
+
+    var step2 = new THREE.Mesh(
+        new THREE.BoxGeometry(6.3, 0.26, 3.4),
+        new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.70 })
+    );
+    step2.position.set(0, -1.23, -6.3);
+    stageGroup.add(step2);
+
+    // Permadani / karpet panggung berdetail di bawah sofa (bingkai pink, list emas, motif sudut & rumbai)
+    var rugGroup = new THREE.Group();
+    rugGroup.position.set(0, -1.09, -6.15);
+    var rugBorderMat = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.78 });
+    var rugGoldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.5 });
+    var rugBodyMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.82 });
+    var rugPatternMat = new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.75 });
+    var rugFringeMat = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.85 });
+
+    var rugOuter = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.028, 2.2), rugBorderMat);
+    var rugGoldFrame = new THREE.Mesh(new THREE.BoxGeometry(3.36, 0.032, 1.96), rugGoldMat);
+    var rugInner = new THREE.Mesh(new THREE.BoxGeometry(3.22, 0.036, 1.82), rugBodyMat);
+    var rugCenterBand = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.039, 1.18), rugPatternMat);
+    var rugCenterCore = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.041, 1.00), rugBodyMat);
+    rugGroup.add(rugOuter, rugGoldFrame, rugInner, rugCenterBand, rugCenterCore);
+
+    // Motif belah ketupat di 4 sudut karpet & tengah depan
+    var rugCorners = [
+        { x: -1.32, z: -0.66 }, { x: 1.32, z: -0.66 },
+        { x: -1.32, z:  0.66 }, { x: 1.32, z:  0.66 },
+        { x:  0.00, z:  0.74 }
+    ];
+    for (var rc = 0; rc < rugCorners.length; rc++) {
+        var rMotif = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.044, 0.16), rugGoldMat);
+        rMotif.position.set(rugCorners[rc].x, 0, rugCorners[rc].z);
+        rMotif.rotation.y = Math.PI / 4;
+        rugGroup.add(rMotif);
+    }
+
+    // Rumbai-rumbai halus di tepi depan & belakang karpet
+    var fringeGeo = new THREE.BoxGeometry(0.055, 0.014, 0.10);
+    for (var fx = -1.68; fx <= 1.68; fx += 0.14) {
+        var frFront = new THREE.Mesh(fringeGeo, rugFringeMat);
+        frFront.position.set(fx, -0.005, 1.14);
+        var frBack = new THREE.Mesh(fringeGeo, rugFringeMat);
+        frBack.position.set(fx, -0.005, -1.14);
+        rugGroup.add(frFront, frBack);
+    }
+    stageGroup.add(rugGroup);
+
+    // Helper membuat Bunga Kartun 3D Kecil & Rimbun + Daun Hijau Terlihat Jelas di Sekitarnya
+    var petalGeo3D = new THREE.SphereGeometry(0.082, 10, 8);
+    var centerGeo3D = new THREE.SphereGeometry(0.052, 10, 8);
+    var leafGeo3D = new THREE.SphereGeometry(0.11, 10, 8);
+    var leafMat3D = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.55 });
+    var darkLeafMat3D = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.6 });
+    var centerMat3D = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35 });
+
+    function makeSingleFlower(petalColor, sizeScale) {
+        var fg = new THREE.Group();
+        var pMat = new THREE.MeshStandardMaterial({ color: petalColor, roughness: 0.4 });
+        for (var p = 0; p < 5; p++) {
+            var pa = (p / 5) * Math.PI * 2;
+            var pet = new THREE.Mesh(petalGeo3D, pMat);
+            pet.scale.set(0.95, 1.15, 0.40);
+            pet.rotation.z = pa - Math.PI / 2;
+            pet.position.set(Math.cos(pa) * 0.095, Math.sin(pa) * 0.095, 0);
+            fg.add(pet);
+        }
+        var ctr = new THREE.Mesh(centerGeo3D, centerMat3D);
+        ctr.scale.set(1, 1, 0.65);
+        ctr.position.z = 0.035;
+        fg.add(ctr);
+        fg.scale.set(sizeScale, sizeScale, sizeScale);
+        return fg;
+    }
+
+    function addFlowerCluster(cx, cy, cz, scale, count) {
+        var cluster = new THREE.Group();
+        var petalCols = [0xf472b6, 0xfb7185, 0xfda4af, 0xfecdd3, 0xfde68a];
+        var numFlowers = Math.max(4, Math.min(7, Math.round(count / 2)));
+        // Daun hijau menyebar keluar di sekeliling bunga agar terlihat rimbun
+        for (var l = 0; l < 6; l++) {
+            var la = (l / 6) * Math.PI * 2 + 0.25;
+            var lf = new THREE.Mesh(leafGeo3D, l % 2 === 0 ? leafMat3D : darkLeafMat3D);
+            lf.scale.set(1.55 * scale, 0.50 * scale, 0.32 * scale);
+            lf.rotation.z = la;
+            lf.position.set(Math.cos(la) * 0.34 * scale, Math.sin(la) * 0.16 * scale, -0.04);
+            cluster.add(lf);
+        }
+        for (var i = 0; i < numFlowers; i++) {
+            var spread = numFlowers === 1 ? 0 : ((i / (numFlowers - 1)) - 0.5) * 0.68 * scale;
+            var rowY = (i % 2 === 0 ? -0.04 : 0.07) * scale;
+            var fl = makeSingleFlower(petalCols[i % petalCols.length], (i % 2 === 0 ? 0.82 : 0.72) * scale);
+            fl.position.set(spread, rowY, 0.03 + (i % 2) * 0.03 * scale);
+            fl.rotation.x = -0.15;
+            cluster.add(fl);
+        }
+        cluster.position.set(cx, cy, cz);
+        stageGroup.add(cluster);
+    }
+
+    // Backdrop 3 Bagian Lurus dengan Panel Pink Lembut, Bingkai Emas, Lampu Hias & Tirai Peach
+    var pillarMat = new THREE.MeshStandardMaterial({ color: 0xf3ede4, roughness: 0.58 });
+    var drapeMat = new THREE.MeshStandardMaterial({ color: 0xf4a261, roughness: 0.72 });
+    var sheerMat = new THREE.MeshStandardMaterial({ color: 0xfce7f3, roughness: 0.82 });
+    var frameAccentMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4, metalness: 0.25 });
+
+    // Panel tirai belakang berwarna pink pastel lembut + panel sayap kiri-kanan berdekorasi + lampu hias
+    var backSheer = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 3.15), sheerMat);
+    backSheer.position.set(0, 0.48, -7.65);
+    var innerPanelMat = new THREE.MeshStandardMaterial({ color: 0xfbcfe8, roughness: 0.8 });
+    var centerInnerFrame = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.75, 0.05), innerPanelMat);
+    centerInnerFrame.position.set(0, 0.52, -7.60);
+    var leftWingPanel = new THREE.Mesh(new THREE.BoxGeometry(1.55, 2.25, 0.05), innerPanelMat);
+    leftWingPanel.position.set(-2.72, 0.14, -7.60);
+    var rightWingPanel = new THREE.Mesh(new THREE.BoxGeometry(1.55, 2.25, 0.05), innerPanelMat);
+    rightWingPanel.position.set(2.72, 0.14, -7.60);
+    var fairyMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xfacc15, emissiveIntensity: 0.65, roughness: 0.3 });
+    var fairyGeo = new THREE.SphereGeometry(0.06, 8, 8);
+    for (var fli = -4; fli <= 4; fli++) {
+        var fairy = new THREE.Mesh(fairyGeo, fairyMat);
+        fairy.position.set(fli * 0.36, 1.88 - Math.abs(fli) * 0.04, -7.42);
+        stageGroup.add(fairy);
+    }
+    var wingFairyXs = [-3.25, -2.75, -2.25, 2.25, 2.75, 3.25];
+    for (var wf = 0; wf < wingFairyXs.length; wf++) {
+        var wFairy = new THREE.Mesh(fairyGeo, fairyMat);
+        wFairy.position.set(wingFairyXs[wf], 1.18, -7.42);
+        stageGroup.add(wFairy);
+    }
+    stageGroup.add(backSheer, centerInnerFrame, leftWingPanel, rightWingPanel);
+
+    // Dekorasi lengkung emas cerah + corak bunga-bunga di dinding belakang sofa
+    var archGoldMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xfacc15, emissiveIntensity: 0.12, roughness: 0.34, metalness: 0.08 });
+    var archGroup = new THREE.Group();
+    archGroup.position.set(0, 0.72, -7.52);
+    var archRadius = 1.02;
+    var archRing = new THREE.Mesh(new THREE.TorusGeometry(archRadius, 0.068, 10, 28, Math.PI), archGoldMat);
+    archGroup.add(archRing);
+    var archInnerRing = new THREE.Mesh(new THREE.TorusGeometry(archRadius - 0.11, 0.030, 8, 26, Math.PI), pillarMat);
+    archInnerRing.position.z = -0.01;
+    archGroup.add(archInnerRing);
+    var archPostGeo = new THREE.CylinderGeometry(0.068, 0.068, 1.80, 10);
+    var archLeftPost = new THREE.Mesh(archPostGeo, archGoldMat);
+    archLeftPost.position.set(-archRadius, -0.90, 0);
+    var archRightPost = new THREE.Mesh(archPostGeo, archGoldMat);
+    archRightPost.position.set(archRadius, -0.90, 0);
+    var archInnerPostGeo = new THREE.CylinderGeometry(0.030, 0.030, 1.80, 8);
+    var archInnerLeftPost = new THREE.Mesh(archInnerPostGeo, pillarMat);
+    archInnerLeftPost.position.set(-(archRadius - 0.11), -0.90, -0.01);
+    var archInnerRightPost = new THREE.Mesh(archInnerPostGeo, pillarMat);
+    archInnerRightPost.position.set(archRadius - 0.11, -0.90, -0.01);
+    archGroup.add(archLeftPost, archRightPost, archInnerLeftPost, archInnerRightPost);
+
+    // Rangkaian bunga & daun mengikuti lengkungan di dinding belakang sofa
+    var archPetalCols = [0xf472b6, 0xfef08a, 0xfb7185, 0xffffff, 0xfda4af];
+    var archFlowerCount = 11;
+    for (var af = 0; af < archFlowerCount; af++) {
+        var theta = 0.18 + (af / (archFlowerCount - 1)) * (Math.PI - 0.36);
+        var fx = Math.cos(theta) * (archRadius + 0.01);
+        var fy = Math.sin(theta) * (archRadius + 0.01);
+        var leafL = new THREE.Mesh(leafGeo3D, af % 2 === 0 ? leafMat3D : darkLeafMat3D);
+        leafL.scale.set(1.15, 0.42, 0.25);
+        leafL.rotation.z = theta + 0.55;
+        leafL.position.set(fx - Math.cos(theta) * 0.05, fy - Math.sin(theta) * 0.05, 0.02);
+        archGroup.add(leafL);
+        var leafR = new THREE.Mesh(leafGeo3D, af % 2 === 0 ? darkLeafMat3D : leafMat3D);
+        leafR.scale.set(1.10, 0.40, 0.25);
+        leafR.rotation.z = theta - 0.55;
+        leafR.position.set(fx + Math.cos(theta) * 0.04, fy + Math.sin(theta) * 0.04, 0.02);
+        archGroup.add(leafR);
+        var archFl = makeSingleFlower(archPetalCols[af % archPetalCols.length], af % 2 === 0 ? 0.68 : 0.56);
+        archFl.position.set(fx, fy, 0.075);
+        archGroup.add(archFl);
+    }
+
+    // Corak bunga-bunga lembut di dalam panel dinding belakang sofa
+    var wallMotifs = [
+        { x: -0.56, y: 0.46, s: 0.54, c: 0xf9a8d4 },
+        { x:  0.56, y: 0.46, s: 0.54, c: 0xf9a8d4 },
+        { x:  0.00, y: 0.66, s: 0.62, c: 0xfde68a },
+        { x: -0.36, y: 0.14, s: 0.46, c: 0xffffff },
+        { x:  0.36, y: 0.14, s: 0.46, c: 0xffffff },
+        { x: -0.68, y: -0.18, s: 0.42, c: 0xfda4af },
+        { x:  0.68, y: -0.18, s: 0.42, c: 0xfda4af }
+    ];
+    for (var wm = 0; wm < wallMotifs.length; wm++) {
+        var m = wallMotifs[wm];
+        var mLeaf1 = new THREE.Mesh(leafGeo3D, leafMat3D);
+        mLeaf1.scale.set(0.95 * m.s, 0.36 * m.s, 0.16 * m.s);
+        mLeaf1.rotation.z = 0.5;
+        mLeaf1.position.set(m.x - 0.08 * m.s, m.y - 0.05 * m.s, -0.045);
+        var mLeaf2 = new THREE.Mesh(leafGeo3D, darkLeafMat3D);
+        mLeaf2.scale.set(0.95 * m.s, 0.36 * m.s, 0.16 * m.s);
+        mLeaf2.rotation.z = -0.5;
+        mLeaf2.position.set(m.x + 0.08 * m.s, m.y - 0.05 * m.s, -0.045);
+        var mFl = makeSingleFlower(m.c, m.s);
+        mFl.position.set(m.x, m.y, -0.03);
+        archGroup.add(mLeaf1, mLeaf2, mFl);
+    }
+    stageGroup.add(archGroup);
+
+    // 4 Pilar kotak beralur & berukir (2 tengah tinggi, 2 sayap luar)
+    var pillarCarveMat = new THREE.MeshStandardMaterial({ color: 0xd6cbb9, roughness: 0.62 });
+    var pillarTrimMat = new THREE.MeshStandardMaterial({ color: 0xc5b8a5, roughness: 0.58 });
+    pillarMat.color.setHex(0xeae2d6);
+
+    var innerPillarGeo = new THREE.BoxGeometry(0.38, 3.25, 0.34);
+    var outerPillarGeo = new THREE.BoxGeometry(0.34, 2.50, 0.30);
+    var pPositions = [
+        { x: -1.85, y: 0.52, w: 0.38, h: 3.25, d: 0.34, geo: innerPillarGeo },
+        { x:  1.85, y: 0.52, w: 0.38, h: 3.25, d: 0.34, geo: innerPillarGeo },
+        { x: -3.55, y: 0.15, w: 0.34, h: 2.50, d: 0.30, geo: outerPillarGeo },
+        { x:  3.55, y: 0.15, w: 0.34, h: 2.50, d: 0.30, geo: outerPillarGeo }
+    ];
+    for (var pi = 0; pi < pPositions.length; pi++) {
+        var pCfg = pPositions[pi];
+        var pGrp = new THREE.Group();
+        pGrp.position.set(pCfg.x, pCfg.y, -7.35);
+
+        var pm = new THREE.Mesh(pCfg.geo, pillarMat);
+        pGrp.add(pm);
+
+        // Alas bawah & mahkota atas pilar (list profil lebih gelap)
+        var capBase = new THREE.Mesh(new THREE.BoxGeometry(pCfg.w + 0.08, 0.14, pCfg.d + 0.08), pillarCarveMat);
+        capBase.position.y = -pCfg.h / 2 + 0.07;
+        var capTop = new THREE.Mesh(new THREE.BoxGeometry(pCfg.w + 0.08, 0.14, pCfg.d + 0.08), pillarCarveMat);
+        capTop.position.y = pCfg.h / 2 - 0.07;
+        var capNeck = new THREE.Mesh(new THREE.BoxGeometry(pCfg.w + 0.04, 0.06, pCfg.d + 0.04), pillarTrimMat);
+        capNeck.position.y = pCfg.h / 2 - 0.18;
+        pGrp.add(capBase, capTop, capNeck);
+
+        // Alur ukiran vertikal & panel bingkai depan pilar
+        var panelBack = new THREE.Mesh(new THREE.BoxGeometry(pCfg.w * 0.68, pCfg.h * 0.74, 0.02), pillarCarveMat);
+        panelBack.position.z = pCfg.d / 2 + 0.008;
+        pGrp.add(panelBack);
+
+        var fluteOffsets = [-pCfg.w * 0.18, 0, pCfg.w * 0.18];
+        for (var fl = 0; fl < fluteOffsets.length; fl++) {
+            var flute = new THREE.Mesh(new THREE.BoxGeometry(0.032, pCfg.h * 0.66, 0.022), pillarTrimMat);
+            flute.position.set(fluteOffsets[fl], 0, pCfg.d / 2 + 0.016);
+            pGrp.add(flute);
+        }
+
+        // Ornamen ukiran belah ketupat kecil di bagian atas & bawah panel pilar
+        var motifYs = [pCfg.h * 0.22, -pCfg.h * 0.22];
+        for (var my = 0; my < motifYs.length; my++) {
+            var diamond = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.028), pillarTrimMat);
+            diamond.position.set(0, motifYs[my], pCfg.d / 2 + 0.024);
+            diamond.rotation.z = Math.PI / 4;
+            pGrp.add(diamond);
+        }
+
+        stageGroup.add(pGrp);
+    }
+
+    // Balok horizontal lurus di atas tengah & sayap kiri/kanan + list ukiran bawah
+    var centerBeam = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.24, 0.42), pillarMat);
+    centerBeam.position.set(0, 2.18, -7.32);
+    var centerBeamTrim = new THREE.Mesh(new THREE.BoxGeometry(4.22, 0.06, 0.45), pillarCarveMat);
+    centerBeamTrim.position.set(0, 2.08, -7.32);
+    var leftBeam = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.20, 0.36), pillarMat);
+    leftBeam.position.set(-2.78, 1.44, -7.32);
+    var leftBeamTrim = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.05, 0.39), pillarCarveMat);
+    leftBeamTrim.position.set(-2.78, 1.35, -7.32);
+    var rightBeam = leftBeam.clone();
+    rightBeam.position.set(2.78, 1.44, -7.32);
+    var rightBeamTrim = leftBeamTrim.clone();
+    rightBeamTrim.position.set(2.78, 1.35, -7.32);
+    stageGroup.add(centerBeam, centerBeamTrim, leftBeam, leftBeamTrim, rightBeam, rightBeamTrim);
+
+    // Tirai peach berlipit (pleated folds) + pita pengikat emas di pinggang
+    var tieGoldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.3 });
+    var drapeDarkMat = new THREE.MeshStandardMaterial({ color: 0xea8c4a, roughness: 0.75 });
+    function addTiedCurtain(topX, topY, waistX, waistY, botX, botY, zPos) {
+        var foldOffsets = [-0.09, 0, 0.09];
+        for (var f = 0; f < foldOffsets.length; f++) {
+            var off = foldOffsets[f];
+            var mat = f === 1 ? drapeMat : drapeDarkMat;
+            var upper = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.045, 1.45, 10), mat);
+            upper.position.set((topX + waistX) / 2 + off * 0.7, (topY + waistY) / 2, zPos + (f === 1 ? 0.03 : 0));
+            upper.rotation.z = Math.atan2(waistX - (topX + off), topY - waistY);
+            var lower = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.095, 1.55, 10), mat);
+            lower.position.set((waistX + botX) / 2 + off * 0.7, (waistY + botY) / 2, zPos + (f === 1 ? 0.03 : 0));
+            lower.rotation.z = Math.atan2((botX + off) - waistX, waistY - botY);
+            stageGroup.add(upper, lower);
+        }
+        // Pita ikat emas di pinggang tirai
+        var tieRing = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.07, 14), tieGoldMat);
+        tieRing.position.set(waistX, waistY, zPos + 0.01);
+        stageGroup.add(tieRing);
+    }
+    addTiedCurtain(-1.15, 2.05, -1.62, 0.72, -1.58, -0.95, -7.38);
+    addTiedCurtain( 1.15, 2.05,  1.62, 0.72,  1.58, -0.95, -7.38);
+    addTiedCurtain(-2.20, 1.32, -2.65, 0.35, -2.75, -0.95, -7.42);
+    addTiedCurtain(-3.25, 1.32, -2.85, 0.35, -2.80, -0.95, -7.42);
+    addTiedCurtain( 2.20, 1.32,  2.65, 0.35,  2.75, -0.95, -7.42);
+    addTiedCurtain( 3.25, 1.32,  2.85, 0.35,  2.80, -0.95, -7.42);
+
+    // Rangkaian bunga lurus memanjang di atas balok tengah, kiri, dan kanan (persis referensi!)
+    addFlowerCluster(0, 2.34, -7.12, 1.35, 12);
+    addFlowerCluster(-1.05, 2.28, -7.12, 1.10, 10);
+    addFlowerCluster(1.05, 2.28, -7.12, 1.10, 10);
+    addFlowerCluster(-2.78, 1.58, -7.12, 1.05, 10);
+    addFlowerCluster(2.78, 1.58, -7.12, 1.05, 10);
+
+    // Vas emas tinggi + kaki alas melebar menapak penuh di atas panggung
+    var goldMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.35 });
+    var vasSpots = [
+        { x: -2.32, z: -6.35, h: 1.02 },
+        { x: -2.78, z: -5.65, h: 0.82 },
+        { x:  2.32, z: -6.35, h: 1.02 },
+        { x:  2.78, z: -5.65, h: 0.82 }
+    ];
+    var vasBaseGeo = new THREE.CylinderGeometry(0.17, 0.23, 0.09, 14);
+    var vasRimGeo = new THREE.CylinderGeometry(0.19, 0.16, 0.06, 14);
+    for (var vi = 0; vi < vasSpots.length; vi++) {
+        var vs = vasSpots[vi];
+        var vas = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.14, vs.h, 14), goldMat);
+        vas.position.set(vs.x, -1.10 + vs.h / 2, vs.z);
+        var vBase = new THREE.Mesh(vasBaseGeo, goldMat);
+        vBase.position.set(vs.x, -1.06, vs.z);
+        var vRim = new THREE.Mesh(vasRimGeo, goldMat);
+        vRim.position.set(vs.x, -1.10 + vs.h, vs.z);
+        stageGroup.add(vas, vBase, vRim);
+        addFlowerCluster(vs.x, -1.05 + vs.h + 0.12, vs.z, 0.92, 10);
+    }
+    // Semak bunga di ujung depan kiri & kanan atas panggung (dinaikkan agar tidak tenggelam)
+    addFlowerCluster(-2.55, -0.90, -4.95, 1.05, 10);
+    addFlowerCluster( 2.55, -0.90, -4.95, 1.05, 10);
+
+    // Sofa Pelaminan 3D Gaya Kartun Empuk & Membulat (sesuai gambar referensi sofa + bantal sudut!)
+    var sofaGroup = new THREE.Group();
+    sofaGroup.position.set(0, -1.08, -6.45);
+    var sofaOuterMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.65 });
+    var sofaSeatMat = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.68 });
+    var sofaBackMat = new THREE.MeshStandardMaterial({ color: 0xfff1f2, roughness: 0.72 });
+    var sofaWoodMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45 });
+    var pillowMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.6 });
+
+    function makeRoundedBox(w, h, d, r, mat) {
+        var hw = w / 2 - r, hh = h / 2 - r;
+        var s = new THREE.Shape();
+        s.moveTo(-hw, -h / 2);
+        s.lineTo(hw, -h / 2);
+        s.quadraticCurveTo(w / 2, -h / 2, w / 2, -hh);
+        s.lineTo(w / 2, hh);
+        s.quadraticCurveTo(w / 2, h / 2, hw, h / 2);
+        s.lineTo(-hw, h / 2);
+        s.quadraticCurveTo(-w / 2, h / 2, -w / 2, hh);
+        s.lineTo(-w / 2, -hh);
+        s.quadraticCurveTo(-w / 2, -h / 2, -hw, -h / 2);
+        var geo = new THREE.ExtrudeGeometry(s, { depth: Math.max(0.04, d - r * 2), bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 3 });
+        geo.center();
+        return new THREE.Mesh(geo, mat);
+    }
+
+    // Rangka kayu bawah + 4 kaki kayu miring imut
+    var woodBar = makeRoundedBox(2.05, 0.10, 0.76, 0.03, sofaWoodMat);
+    woodBar.position.set(0, 0.16, 0);
+    sofaGroup.add(woodBar);
+    var legGeo = new THREE.CylinderGeometry(0.055, 0.035, 0.22, 10);
+    var legSpecs = [
+        { x: -0.90, z:  0.30, rx:  0.14, rz: -0.14 },
+        { x:  0.90, z:  0.30, rx:  0.14, rz:  0.14 },
+        { x: -0.90, z: -0.30, rx: -0.14, rz: -0.14 },
+        { x:  0.90, z: -0.30, rx: -0.14, rz:  0.14 }
+    ];
+    for (var lsi = 0; lsi < legSpecs.length; lsi++) {
+        var ls = legSpecs[lsi];
+        var leg = new THREE.Mesh(legGeo, sofaWoodMat);
+        leg.position.set(ls.x, 0.08, ls.z);
+        leg.rotation.set(ls.rx, 0, ls.rz);
+        sofaGroup.add(leg);
+    }
+
+    // Alas dasar sofa membulat
+    var baseBody = makeRoundedBox(2.26, 0.22, 0.88, 0.08, sofaOuterMat);
+    baseBody.position.set(0, 0.27, 0);
+    sofaGroup.add(baseBody);
+
+    // 2 Bantalan duduk empuk & membulat
+    var seatL = makeRoundedBox(0.92, 0.22, 0.72, 0.075, sofaSeatMat);
+    seatL.position.set(-0.47, 0.42, 0.06);
+    var seatR = makeRoundedBox(0.92, 0.22, 0.72, 0.075, sofaSeatMat);
+    seatR.position.set(0.47, 0.42, 0.06);
+    sofaGroup.add(seatL, seatR);
+
+    // 2 Sandaran punggung tinggi & membulat lembut
+    var backL = makeRoundedBox(0.94, 0.66, 0.26, 0.09, sofaBackMat);
+    backL.position.set(-0.48, 0.74, -0.28);
+    backL.rotation.x = -0.10;
+    var backR = makeRoundedBox(0.94, 0.66, 0.26, 0.09, sofaBackMat);
+    backR.position.set(0.48, 0.74, -0.28);
+    backR.rotation.x = -0.10;
+    sofaGroup.add(backL, backR);
+
+    // Sandaran tangan membulat menyatu di kiri & kanan
+    var armL = makeRoundedBox(0.28, 0.42, 0.84, 0.10, sofaOuterMat);
+    armL.position.set(-1.04, 0.48, 0.02);
+    var armR = makeRoundedBox(0.28, 0.42, 0.84, 0.10, sofaOuterMat);
+    armR.position.set(1.04, 0.48, 0.02);
+    sofaGroup.add(armL, armR);
+
+    // 2 Bantal kecil miring di sudut kiri & kanan sofa
+    var pilL = makeRoundedBox(0.32, 0.30, 0.12, 0.045, pillowMat);
+    pilL.position.set(-0.74, 0.60, -0.06);
+    pilL.rotation.set(-0.22, 0.38, 0.18);
+    var pilR = makeRoundedBox(0.32, 0.30, 0.12, 0.045, pillowMat);
+    pilR.position.set(0.74, 0.60, -0.06);
+    pilR.rotation.set(-0.22, -0.38, -0.18);
+    sofaGroup.add(pilL, pilR);
+    stageGroup.add(sofaGroup);
+
+    // Lembah & Perbukitan Hijau Memanjang Penuh (lebih rendah agar langit biru cerah & awan terlihat luas!)
+    var valleyGeo = new THREE.PlaneGeometry(110, 56, 36, 18);
+    valleyGeo.rotateX(-Math.PI / 2);
+    var vPos = valleyGeo.attributes.position;
+    for (var vi0 = 0; vi0 < vPos.count; vi0++) {
+        var vx = vPos.getX(vi0);
+        var vz = vPos.getZ(vi0);
+        var waveH = Math.sin(vx * 0.14) * 0.55 + Math.cos(vz * 0.16) * 0.35;
+        vPos.setY(vi0, waveH);
+    }
+    valleyGeo.computeVertexNormals();
+    var valleyMesh = new THREE.Mesh(
+        valleyGeo,
+        new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.92 })
+    );
+    valleyMesh.position.set(0, -6.8, -12.0);
+    stageGroup.add(valleyMesh);
+
+    var farRidgeGeo = new THREE.PlaneGeometry(120, 20, 32, 8);
+    farRidgeGeo.rotateX(-Math.PI / 2);
+    var frPos = farRidgeGeo.attributes.position;
+    for (var fi0 = 0; fi0 < frPos.count; fi0++) {
+        var fx = frPos.getX(fi0);
+        frPos.setY(fi0, Math.sin(fx * 0.10 + 1.2) * 0.75);
+    }
+    farRidgeGeo.computeVertexNormals();
+    var farRidgeMesh = new THREE.Mesh(
+        farRidgeGeo,
+        new THREE.MeshStandardMaterial({ color: 0x6ee7b7, roughness: 0.94 })
+    );
+    farRidgeMesh.position.set(0, -6.3, -22.0);
+    stageGroup.add(farRidgeMesh);
+
+    // Matahari hangat jauh di langit belakang + Awan Kartun 3D Jauh di Langit Terbuka
+    var sunMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.15, 20, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xfacc15, emissiveIntensity: 0.35, roughness: 0.4 })
+    );
+    sunMesh.position.set(11.5, 2.2, -26.0);
+    stageGroup.add(sunMesh);
+
+    var cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, transparent: true, opacity: 0.92 });
+    var cloudSphere = new THREE.SphereGeometry(0.55, 12, 10);
+    var cloudConfigs = [
+        { x: -13.0, y: 1.5, z: -24.0, s: 1.35, spd: 0.35, puffs: [[0,0,1.0],[-0.62,-0.1,0.78],[0.55,-0.08,0.84],[1.02,-0.18,0.62]] },
+        { x:  -2.5, y: 2.1, z: -27.0, s: 1.45, spd: 0.26, puffs: [[-0.2,0.08,1.05],[0.38,0.12,0.92],[-0.75,-0.12,0.75],[0.88,-0.12,0.72],[0.08,-0.14,0.88]] },
+        { x:   7.5, y: 1.6, z: -25.0, s: 1.25, spd: 0.40, puffs: [[0,0.04,0.95],[-0.55,-0.08,0.72],[0.52,-0.12,0.68]] },
+        { x:  16.0, y: 2.2, z: -26.5, s: 1.15, spd: 0.30, puffs: [[-0.25,0,0.88],[0.35,-0.06,0.72],[-0.68,-0.12,0.58]] }
+    ];
+    var clouds = [];
+    for (var cli = 0; cli < cloudConfigs.length; cli++) {
+        var cs = cloudConfigs[cli];
+        var cg = new THREE.Group();
+        for (var pf = 0; pf < cs.puffs.length; pf++) {
+            var p = cs.puffs[pf];
+            var cm = new THREE.Mesh(cloudSphere, cloudMat);
+            cm.scale.set(p[2], p[2] * 0.88, p[2] * 0.85);
+            cm.position.set(p[0], p[1], (pf % 2) * 0.08);
+            cg.add(cm);
+        }
+        cg.position.set(cs.x, cs.y, cs.z);
+        cg.scale.set(cs.s * 1.18, cs.s * 0.86, cs.s * 0.8);
+        stageGroup.add(cg);
+        clouds.push({ mesh: cg, baseX: cs.x, baseY: cs.y, spd: cs.spd, phase: cli * 1.7 });
+    }
+
+    // Tiang-Tiang Teras Bulat Berukir & Pagar Terbuka di Tepi Kiri & Belakang + Kain Drapery Berlipit Menyambung
+    var railPillarMat = new THREE.MeshStandardMaterial({ color: 0xeae2d6, roughness: 0.58 });
+    var railCarveMat = new THREE.MeshStandardMaterial({ color: 0xd6cbb9, roughness: 0.62 });
+    var railGoldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.25 });
+    var railGeo = new THREE.CylinderGeometry(0.14, 0.17, 4.4, 14);
+    var capGeo = new THREE.SphereGeometry(0.20, 12, 10);
+    var railBaseGeo = new THREE.CylinderGeometry(0.24, 0.28, 0.22, 14);
+    var railPlinthGeo = new THREE.CylinderGeometry(0.20, 0.23, 0.16, 14);
+    var railRingGeo = new THREE.TorusGeometry(0.165, 0.032, 8, 18);
+    var railTopCollarGeo = new THREE.CylinderGeometry(0.21, 0.17, 0.18, 14);
+    var railFluteGeo = new THREE.BoxGeometry(0.028, 3.6, 0.028);
+
+    var terracePillars = [
+        { x: -7.2, z:  1.4 },
+        { x: -7.2, z: -3.4 },
+        { x: -7.2, z: -8.1 },
+        { x: -3.6, z: -8.1 },
+        { x:  3.6, z: -8.1 },
+        { x:  7.2, z: -8.1 }
+    ];
+    for (var tp = 0; tp < terracePillars.length; tp++) {
+        var pos = terracePillars[tp];
+        var tpGrp = new THREE.Group();
+        tpGrp.position.set(pos.x, 0, pos.z);
+
+        var tPil = new THREE.Mesh(railGeo, railPillarMat);
+        tPil.position.y = 0.55;
+        var tCap = new THREE.Mesh(capGeo, railGoldMat);
+        tCap.position.y = 2.84;
+
+        // Alas bertingkat di bawah pilar bulat
+        var tBase = new THREE.Mesh(railBaseGeo, railCarveMat);
+        tBase.position.y = -1.56;
+        var tPlinth = new THREE.Mesh(railPlinthGeo, railPillarMat);
+        tPlinth.position.y = -1.39;
+
+        // Mahkota & cincin ukiran melingkar di atas, tengah & bawah pilar bulat
+        var tCollar = new THREE.Mesh(railTopCollarGeo, railCarveMat);
+        tCollar.position.y = 2.66;
+        var ringYs = [-1.20, 0.55, 2.48];
+        for (var ry = 0; ry < ringYs.length; ry++) {
+            var rMesh = new THREE.Mesh(railRingGeo, railCarveMat);
+            rMesh.rotation.x = Math.PI / 2;
+            rMesh.position.y = ringYs[ry];
+            tpGrp.add(rMesh);
+        }
+
+        // Alur ukiran vertikal mengelilingi batang pilar bulat
+        for (var flIdx = 0; flIdx < 6; flIdx++) {
+            var flAng = (flIdx / 6) * Math.PI * 2;
+            var flMesh = new THREE.Mesh(railFluteGeo, railCarveMat);
+            flMesh.position.set(Math.cos(flAng) * 0.145, 0.62, Math.sin(flAng) * 0.145);
+            flMesh.rotation.y = -flAng;
+            tpGrp.add(flMesh);
+        }
+
+        tpGrp.add(tPil, tCap, tBase, tPlinth, tCollar);
+        stageGroup.add(tpGrp);
+    }
+
+    // Palang pagar teras menyambung rapat antar tiang sudut kiri & belakang + list atas
+    var leftRailBar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 9.6), railPillarMat);
+    leftRailBar.position.set(-7.2, -0.75, -3.35);
+    var leftRailTrim = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.04, 9.6), railCarveMat);
+    leftRailTrim.position.set(-7.2, -0.66, -3.35);
+    var backRailBar = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.14, 0.14), railPillarMat);
+    backRailBar.position.set(0, -0.75, -8.1);
+    var backRailTrim = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.04, 0.18), railCarveMat);
+    backRailTrim.position.set(0, -0.66, -8.1);
+    stageGroup.add(leftRailBar, leftRailTrim, backRailBar, backRailTrim);
+
+    // Kain Drapery Tebal Berlipit Berlapis (menyambung rapat antar tiang, sesuai referensi kain!)
+    var swagMat1 = new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.78, side: THREE.DoubleSide });
+    var swagMat2 = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.72, side: THREE.DoubleSide });
+    function addFabricSwag(x1, z1, x2, z2, yTop) {
+        var dx = x2 - x1;
+        var dz = z2 - z1;
+        var span = Math.hypot(dx, dz);
+        var yaw = Math.atan2(-dz, dx);
+        var swagGroup = new THREE.Group();
+        swagGroup.position.set((x1 + x2) / 2, yTop, (z1 + z2) / 2);
+        swagGroup.rotation.y = yaw;
+
+        // 3 lapis lipatan kain penuh (mesh lengkung berisi) agar tampak bertekstur & tidak putus
+        var layers = [
+            { sag: 0.55, zOff:  0.00, mat: swagMat1 },
+            { sag: 0.78, zOff:  0.04, mat: swagMat2 },
+            { sag: 1.02, zOff:  0.08, mat: swagMat1 }
+        ];
+        for (var li = 0; li < layers.length; li++) {
+            var ly = layers[li];
+            var shape = new THREE.Shape();
+            var halfW = span / 2;
+            shape.moveTo(-halfW, 0);
+            shape.quadraticCurveTo(0, -ly.sag * 1.6, halfW, 0);
+            shape.quadraticCurveTo(0, -ly.sag * 1.15, -halfW, 0);
+            var cloth = new THREE.Mesh(
+                new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }),
+                ly.mat
+            );
+            cloth.position.z = ly.zOff - 0.025;
+            swagGroup.add(cloth);
+        }
+        stageGroup.add(swagGroup);
+    }
+
+    // Pasang kain menyambung antar tiang kiri & sudut belakang tanpa putus
+    addFabricSwag(-7.2,  1.4, -7.2, -3.4, 2.72);
+    addFabricSwag(-7.2, -3.4, -7.2, -8.1, 2.72);
+    addFabricSwag(-7.2, -8.1, -3.6, -8.1, 2.72);
+    addFabricSwag( 3.6, -8.1,  7.2, -8.1, 2.72);
+
+    // Kain menjuntai vertikal di tiang depan kiri
+    var tailCloth = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.24, 2.4, 12), swagMat1);
+    tailCloth.position.set(-7.2, 1.52, 1.48);
+    stageGroup.add(tailCloth);
+
+    // 2 Buket Balon Terikat Rapi ke Pemberat Emas di Samping Kiri & Kanan Panggung
+    var balloons = [];
+    var balloonClusters = [
+        { anchorX: -4.15, anchorZ: -5.3, items: [
+            { dx: -0.46, dy: 2.08, dz:  0.22, color: 0x38bdf8 },
+            { dx:  0.42, dy: 2.48, dz: -0.18, color: 0xfacc15 },
+            { dx: -0.02, dy: 1.72, dz: -0.28, color: 0xf472b6 }
+        ]},
+        { anchorX: 4.15, anchorZ: -5.3, items: [
+            { dx:  0.46, dy: 2.12, dz:  0.22, color: 0xf43f5e },
+            { dx: -0.42, dy: 2.52, dz: -0.18, color: 0xfacc15 },
+            { dx:  0.02, dy: 1.75, dz: -0.28, color: 0x38bdf8 }
+        ]}
+    ];
+    var balloonGeo = new THREE.SphereGeometry(0.32, 18, 16);
+    var knotGeo = new THREE.ConeGeometry(0.06, 0.10, 10);
+    var stringMat = new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.78 });
+    var floorY = -1.62;
+
+    for (var ci = 0; ci < balloonClusters.length; ci++) {
+        var cl = balloonClusters[ci];
+        var weight = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.14, 12), goldMat);
+        weight.position.set(cl.anchorX, floorY + 0.07, cl.anchorZ);
+        stageGroup.add(weight);
+
+        for (var bi = 0; bi < cl.items.length; bi++) {
+            var it = cl.items[bi];
+            var bGroup = new THREE.Group();
+            var bMat = new THREE.MeshStandardMaterial({ color: it.color, roughness: 0.3, metalness: 0.08 });
+            var bBody = new THREE.Mesh(balloonGeo, bMat);
+            bBody.scale.set(1, 1.22, 1);
+            var bKnot = new THREE.Mesh(knotGeo, bMat);
+            bKnot.position.y = -0.40;
+            bGroup.add(bBody, bKnot);
+            var bx = cl.anchorX + it.dx;
+            var by = floorY + it.dy;
+            var bz = cl.anchorZ + it.dz;
+            bGroup.position.set(bx, by, bz);
+            stageGroup.add(bGroup);
+
+            var strGeo = new THREE.BufferGeometry().setFromPoints([
+                new THREE.Vector3(cl.anchorX, floorY + 0.12, cl.anchorZ),
+                new THREE.Vector3(bx, by - 0.42, bz)
+            ]);
+            var strLine = new THREE.Line(strGeo, stringMat);
+            stageGroup.add(strLine);
+
+            balloons.push({
+                mesh: bGroup,
+                line: strLine,
+                baseX: bx,
+                baseY: by,
+                z: bz,
+                phase: (ci * 3 + bi) * 1.1
+            });
+        }
+    }
+
+    // Kupu-Kupu 3D Terbang Mengepakkan Sayap dengan Motif Sayap Asli, Antena & Kepala
+    var butterflies = [];
+    var bfBodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+    var bfWingShape = new THREE.Shape();
+    bfWingShape.moveTo(0, 0.02);
+    bfWingShape.bezierCurveTo(0.14, 0.24, 0.34, 0.22, 0.29, 0.02);
+    bfWingShape.bezierCurveTo(0.25, -0.05, 0.13, -0.03, 0.07, -0.05);
+    bfWingShape.bezierCurveTo(0.21, -0.10, 0.23, -0.24, 0.08, -0.22);
+    bfWingShape.bezierCurveTo(0.02, -0.20, 0.01, -0.08, 0, -0.04);
+    var bfWingGeo = new THREE.ExtrudeGeometry(bfWingShape, { depth: 0.014, bevelEnabled: true, bevelThickness: 0.005, bevelSize: 0.005, bevelSegments: 2 });
+    bfWingGeo.rotateX(Math.PI / 2);
+
+    // Normalisasi UV sayap agar motif CanvasTexture menempel pas di permukaan atas & bawah sayap
+    var bfPosAttr = bfWingGeo.attributes.position;
+    var bfUvArr = new Float32Array(bfPosAttr.count * 2);
+    for (var uvi = 0; uvi < bfPosAttr.count; uvi++) {
+        var vx = bfPosAttr.getX(uvi);
+        var vz = bfPosAttr.getZ(uvi);
+        bfUvArr[uvi * 2] = Math.min(1, Math.max(0, vx / 0.31));
+        bfUvArr[uvi * 2 + 1] = Math.min(1, Math.max(0, (0.23 - vz) / 0.46));
+    }
+    bfWingGeo.setAttribute('uv', new THREE.BufferAttribute(bfUvArr, 2));
+
+    function makeButterflyWingTexture(baseHex, accentHex, spotHex) {
+        var c = document.createElement('canvas');
+        c.width = 128;
+        c.height = 128;
+        var ctx = c.getContext('2d');
+
+        // Gradasi warna dasar sayap dari pangkal ke ujung luar
+        var grad = ctx.createLinearGradient(0, 0, 128, 128);
+        grad.addColorStop(0, accentHex);
+        grad.addColorStop(0.55, baseHex);
+        grad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 128, 128);
+
+        // Bingkai gelap alami di tepi luar sayap kupu-kupu
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.moveTo(118, 6);
+        ctx.quadraticCurveTo(124, 64, 108, 122);
+        ctx.stroke();
+
+        // Urat / tulang sayap halus memancar dari pangkal badan
+        ctx.strokeStyle = 'rgba(30, 41, 59, 0.55)';
+        ctx.lineWidth = 2.6;
+        var veinTargets = [
+            [110, 18], [116, 40], [112, 62],
+            [96, 86], [90, 108], [68, 120]
+        ];
+        for (var vt = 0; vt < veinTargets.length; vt++) {
+            ctx.beginPath();
+            ctx.moveTo(4, vt < 3 ? 52 : 72);
+            ctx.quadraticCurveTo(56, (vt < 3 ? 36 : 84), veinTargets[vt][0], veinTargets[vt][1]);
+            ctx.stroke();
+        }
+
+        // Bintik-bintik putih/pastel di tepi hitam luar sayap (ciri khas motif kupu-kupu)
+        ctx.fillStyle = '#ffffff';
+        var edgeDots = [
+            [113, 18, 4.2], [116, 36, 4.5], [114, 54, 4.0],
+            [106, 84, 3.8], [100, 102, 4.2], [84, 115, 3.8]
+        ];
+        for (var ed = 0; ed < edgeDots.length; ed++) {
+            ctx.beginPath();
+            ctx.arc(edgeDots[ed][0], edgeDots[ed][1], edgeDots[ed][2], 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Motif mata / bintik utama berwarna cerah di sayap atas & bawah
+        var mainSpots = [
+            { x: 76, y: 34, r: 14, col: spotHex },
+            { x: 64, y: 96, r: 11, col: spotHex },
+            { x: 44, y: 46, r: 7,  col: '#ffffff' }
+        ];
+        for (var ms = 0; ms < mainSpots.length; ms++) {
+            var sp = mainSpots[ms];
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.35)';
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r + 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = sp.col;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(sp.x - sp.r * 0.25, sp.y - sp.r * 0.25, sp.r * 0.32, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        var tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+    }
+
+    var bfSpecs = [
+        { cx: -2.0, cy: 0.90, cz: -5.5, rx: 1.1, ry: 0.40, rz: 0.8, spd: 0.85, base: '#f472b6', acc: '#fbcfe8', spot: '#fef08a', s: 0.95 },
+        { cx:  2.2, cy: 1.00, cz: -5.4, rx: 1.0, ry: 0.38, rz: 0.8, spd: 0.92, base: '#facc15', acc: '#fef08a', spot: '#fb7185', s: 0.95 },
+        { cx: -8.8, cy: 0.15, cz: -5.0, rx: 1.6, ry: 0.45, rz: 1.4, spd: 0.68, base: '#38bdf8', acc: '#bae6fd', spot: '#fde047', s: 1.10 },
+        { cx: -6.4, cy: 0.75, cz: -9.8, rx: 1.8, ry: 0.42, rz: 1.2, spd: 0.76, base: '#a78bfa', acc: '#ddd6fe', spot: '#f9a8d4', s: 1.05 },
+        { cx: -10.6, cy: 0.35, cz: -1.2, rx: 1.9, ry: 0.48, rz: 2.0, spd: 0.70, base: '#fb923c', acc: '#fed7aa', spot: '#fef08a', s: 1.12 },
+        { cx: -11.4, cy: 1.15, cz: -6.2, rx: 2.1, ry: 0.45, rz: 1.8, spd: 0.64, base: '#f472b6', acc: '#fce7f3', spot: '#7dd3fc', s: 1.15 },
+        { cx:  7.8, cy: 0.45, cz: -6.8, rx: 1.5, ry: 0.42, rz: 1.3, spd: 0.80, base: '#fb7185', acc: '#fecdd3', spot: '#fef08a', s: 1.08 }
+    ];
+    for (var bfi = 0; bfi < bfSpecs.length; bfi++) {
+        var bs = bfSpecs[bfi];
+        var bfGroup = new THREE.Group();
+        var bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.014, 0.24, 8), bfBodyMat);
+        bodyMesh.rotation.x = Math.PI / 2;
+        var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), bfBodyMat);
+        headMesh.position.set(0, 0.008, 0.13);
+        var antGeo = new THREE.CylinderGeometry(0.004, 0.004, 0.09, 6);
+        var antL = new THREE.Mesh(antGeo, bfBodyMat);
+        antL.position.set(-0.022, 0.042, 0.16);
+        antL.rotation.set(0.6, 0, 0.35);
+        var antR = new THREE.Mesh(antGeo, bfBodyMat);
+        antR.position.set(0.022, 0.042, 0.16);
+        antR.rotation.set(0.6, 0, -0.35);
+        bfGroup.add(bodyMesh, headMesh, antL, antR);
+
+        var wTex = makeButterflyWingTexture(bs.base, bs.acc, bs.spot);
+        var wMat = new THREE.MeshStandardMaterial({ map: wTex, roughness: 0.38, side: THREE.DoubleSide });
+        var wingR = new THREE.Mesh(bfWingGeo, wMat);
+        var wingL = new THREE.Mesh(bfWingGeo, wMat);
+        wingL.scale.x = -1;
+        bfGroup.add(wingR, wingL);
+        bfGroup.scale.set(bs.s, bs.s, bs.s);
+        stageGroup.add(bfGroup);
+
+        butterflies.push({
+            group: bfGroup,
+            wingL: wingL,
+            wingR: wingR,
+            spec: bs,
+            phase: bfi * 1.4
+        });
+    }
+
+    function applyCameraParallax(nx, ny, xRange, yRange) {
+        var baseCamX = isPortraitViewport ? 2.0 : 2.2;
+        var baseCamY = isPortraitViewport ? 4.65 : 4.25;
+        var baseLookX = isPortraitViewport ? 0.35 : 0.55;
+        targetCamX = baseCamX + nx * xRange;
+        targetCamY = baseCamY - ny * yRange;
+        targetLookX = baseLookX + nx * 1.65;
+        targetLookY = -0.35 - ny * 0.85;
+    }
+
+    var targetCamX = isPortraitViewport ? 2.0 : 2.2;
+    var targetCamY = isPortraitViewport ? 4.65 : 4.25;
+    var targetLookX = isPortraitViewport ? 0.35 : 0.55;
+    var targetLookY = -0.35;
+    var curLookX = targetLookX;
+    var curLookY = -0.35;
+    var gyroActive = false;
+
+    window.addEventListener('pointermove', function(e) {
+        if (e.pointerType === 'touch' || gyroActive) return;
+        var nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+        var ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+        applyCameraParallax(nx, ny, 4.4, 2.2);
+    }, { passive: true });
+
+    // Sensor kompas & gyroscope HP (saat HP diarahkan/dimiringkan kiri-kanan & atas-bawah)
+    var baseAlpha = null;
+    var baseBeta = null;
+    function onDeviceOrientation(e) {
+        if (e.alpha === null && e.gamma === null && e.beta === null) return;
+        gyroActive = true;
+        if (baseAlpha === null && typeof e.alpha === 'number') baseAlpha = e.alpha;
+        if (baseBeta === null && typeof e.beta === 'number') baseBeta = e.beta;
+
+        var deltaAlpha = 0;
+        if (typeof e.alpha === 'number' && baseAlpha !== null) {
+            deltaAlpha = ((e.alpha - baseAlpha + 540) % 360) - 180;
+        }
+        var gammaTilt = typeof e.gamma === 'number' ? e.gamma : 0;
+        var deltaBeta = (typeof e.beta === 'number' && baseBeta !== null) ? (e.beta - baseBeta) : 0;
+
+        var nx = Math.max(-1, Math.min(1, (-deltaAlpha / 34) + (gammaTilt / 36)));
+        var ny = Math.max(-1, Math.min(1, deltaBeta / 30));
+        applyCameraParallax(nx, ny, 3.2, 1.5);
+    }
+
+    if (typeof window.DeviceOrientationEvent !== 'undefined') {
+        if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+            var askGyroOnce = function() {
+                window.DeviceOrientationEvent.requestPermission().then(function(state) {
+                    if (state === 'granted') {
+                        window.addEventListener('deviceorientation', onDeviceOrientation, true);
+                    }
+                }).catch(function() {});
+            };
+            window.addEventListener('touchstart', askGyroOnce, { once: true, passive: true });
+        } else {
+            window.addEventListener('deviceorientation', onDeviceOrientation, true);
+        }
+    }
+
+    var textWash = document.getElementById('hero-text-wash');
+    var skyBgEl = document.getElementById('hero-sky-bg');
+    function renderStage(now) {
+        var t = now * 0.001;
+        var scrollY = window.scrollY || window.pageYOffset || 0;
+        var revealT = Math.min(1, Math.max(0, scrollY / 240));
+        canvas.style.opacity = (0.34 + revealT * 0.61).toFixed(3);
+        canvas.style.filter = 'blur(' + ((1 - revealT) * 1.4).toFixed(2) + 'px)';
+        if (textWash) textWash.style.opacity = (1 - revealT).toFixed(3);
+        if (skyBgEl) skyBgEl.style.opacity = (0.22 + revealT * 0.78).toFixed(3);
+        if (scrollY < (host ? host.offsetHeight + 160 : 900)) {
+            camera.position.x += (targetCamX - camera.position.x) * 0.09;
+            camera.position.y += ((targetCamY + Math.min(2.2, scrollY * 0.0065)) - camera.position.y) * 0.09;
+            curLookX += (targetLookX - curLookX) * 0.09;
+            curLookY += (targetLookY - curLookY) * 0.09;
+            camera.lookAt(curLookX, curLookY, -6.2);
+
+            for (var k = 0; k < balloons.length; k++) {
+                var bl = balloons[k];
+                var bx = bl.baseX + Math.sin(t * 1.1 + bl.phase) * 0.08;
+                var by = bl.baseY + Math.cos(t * 1.5 + bl.phase) * 0.12;
+                bl.mesh.position.set(bx, by, bl.z);
+                bl.mesh.rotation.z = Math.sin(t * 1.1 + bl.phase) * 0.08;
+                var posArr = bl.line.geometry.attributes.position.array;
+                posArr[3] = bx;
+                posArr[4] = by - 0.47;
+                bl.line.geometry.attributes.position.needsUpdate = true;
+            }
+            for (var ci0 = 0; ci0 < clouds.length; ci0++) {
+                var cld = clouds[ci0];
+                cld.mesh.position.x = ((cld.baseX + t * cld.spd + 22) % 44) - 22;
+                cld.mesh.position.y = cld.baseY + Math.sin(t * 0.65 + cld.phase) * 0.08;
+            }
+            for (var bfk = 0; bfk < butterflies.length; bfk++) {
+                var bf = butterflies[bfk];
+                var sp = bf.spec;
+                var ang = t * sp.spd + bf.phase;
+                var nx = sp.cx + Math.sin(ang) * sp.rx;
+                var ny = sp.cy + Math.sin(ang * 2.0) * sp.ry;
+                var nz = sp.cz + Math.cos(ang) * sp.rz;
+                var dx = Math.cos(ang) * sp.rx;
+                var dz = -Math.sin(ang) * sp.rz;
+                bf.group.position.set(nx, ny, nz);
+                bf.group.rotation.y = Math.atan2(dx, dz);
+                bf.group.rotation.x = -0.18;
+                var flap = Math.sin(t * 16 + bf.phase) * 0.88;
+                bf.wingR.rotation.z = flap;
+                bf.wingL.rotation.z = -flap;
+            }
+            renderer.render(scene, camera);
+        }
+        requestAnimationFrame(renderStage);
+    }
+    requestAnimationFrame(renderStage);
+});
 </script>
 @endpush
 

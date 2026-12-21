@@ -227,7 +227,7 @@
             animation: playfulFloatOrnament 4.5s ease-in-out infinite;
         }
 
-        /* Real 3D Three.js Scroll-Following Ornaments Canvas */
+        /* Real 3D Three.js Scroll-Following Ornaments Canvas (Depan) + Background 3D Besar (Belakang) */
         .scroll-3d-stage {
             position: fixed;
             inset: 0;
@@ -235,6 +235,32 @@
             height: 100%;
             pointer-events: none;
             z-index: 30;
+        }
+        .scroll-3d-bg-stage {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.34;
+        }
+        body.has-3d-page-bg .scroll-3d-bg-stage {
+            opacity: 0.52;
+        }
+        body.has-3d-page-bg main > section.bg-white,
+        body.has-3d-page-bg main > div.bg-white {
+            background-color: rgba(255, 255, 255, 0.62) !important;
+        }
+        body.has-3d-page-bg main > section[style*="#DFF3FF"],
+        body.has-3d-page-bg main > div[style*="#DFF3FF"] {
+            background-color: rgba(223, 243, 255, 0.62) !important;
+        }
+        body.has-3d-page-bg main > section[style*="#F8FBFF"],
+        body.has-3d-page-bg main > div[style*="#F8FBFF"],
+        body.has-3d-page-bg main > section[style*="#EBF7FF"],
+        body.has-3d-page-bg main > div[style*="#EBF7FF"] {
+            background-color: rgba(248, 251, 255, 0.62) !important;
         }
 
         /* Heartbeat 3-Ring Outer Border Pulse (semakin keluar semakin blur, teks & ikon tetap diam) */
@@ -419,7 +445,7 @@
         }
     </style>
 </head>
-<body class="antialiased bg-[#F8FAFC] text-slate-800 font-sans selection:bg-[#DBF6FF] selection:text-[#FF2E3A] min-h-screen flex flex-col justify-between">
+<body class="antialiased bg-[#F8FAFC] text-slate-800 font-sans selection:bg-[#DBF6FF] selection:text-[#FF2E3A] min-h-screen flex flex-col justify-between {{ request()->routeIs('themes.*', 'pricing', 'how-it-works', 'faq') ? 'has-3d-page-bg' : '' }}">
     <!-- Floating Glassmorphism Navbar (Transparan di atas Hero, Kapsul Putih saat Scroll) -->
     @php
         $isDarkHeroNav = request()->routeIs('themes.show', 'themes.demo');
@@ -541,11 +567,11 @@
         </div>
     </header>
 
-    <main class="flex-grow {{ request()->routeIs('home', 'login', 'register', 'themes.*', 'pricing', 'how-it-works', 'faq', 'about') ? '' : 'pt-16 sm:pt-20' }}">
+    <main class="relative z-10 flex-grow {{ request()->routeIs('home', 'login', 'register', 'themes.*', 'pricing', 'how-it-works', 'faq', 'about') ? '' : 'pt-16 sm:pt-20' }}">
         @yield('content')
     </main>
 
-    <footer class="text-[#1E407A]" style="background-color: #EBF7FF; border-top: 2px dashed #93C5FD; font-family: 'Nunito', var(--font-sans), sans-serif;">
+    <footer class="relative z-10 text-[#1E407A]" style="background-color: rgba(203, 234, 253, 0.78); border-top: 2px dashed #60A5FA; font-family: 'Nunito', var(--font-sans), sans-serif;">
         <div class="max-w-7xl mx-auto py-14 px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
                 <div class="reveal-init reveal-up delay-100 space-y-4">
@@ -756,7 +782,8 @@
         });
     </script>
     @stack('scripts')
-    <!-- Real 3D Three.js Scroll-Following Ornaments (Bintang & Love 3D tebal, berputar, membesar & meliuk kiri-kanan saat scroll) -->
+    <!-- Background 3D Besar (di belakang konten) + Ornamen 3D Depan -->
+    <canvas id="scroll-3d-bg-canvas" class="scroll-3d-bg-stage" aria-hidden="true"></canvas>
     <canvas id="scroll-3d-canvas" class="scroll-3d-stage" aria-hidden="true"></canvas>
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <script>
@@ -994,11 +1021,11 @@
                 var homeSections = hasHeroGap ? Array.prototype.slice.call(document.querySelectorAll('section')) : [];
                 var curSwap = 1;
                 var configs = [
-                    { type: 'star',       mat: starMat,         xPct: -0.92, yPct:  0.52, mobYPct:  0.78, baseScale: 0.38, swayAmp: 0.28, speed: 0.16, dir:  1, desktopOnly: false, heroGapX: -0.16, heroGapY: 0.62 },
-                    { type: 'heart',      mat: heartMatCoral,   xPct:  0.86, yPct:  0.26, mobYPct:  0.64, baseScale: 0.42, swayAmp: 0.45, speed: 0.22, dir: -1, desktopOnly: false, heroGapX: 0.08, heroGapY: 0.06 },
-                    { type: 'flower',     mat: flowerPinkMat,   xPct: -0.92, yPct: -0.06, mobYPct: -0.62, baseScale: 0.39, swayAmp: 0.30, speed: 0.19, dir: -1, desktopOnly: false, heroGapX: -0.92, heroGapY: 0.42 },
-                    { type: 'heart',      mat: heartMatPink,    xPct: -0.91, yPct: -0.52, baseScale: 0.38, swayAmp: 0.35, speed: 0.18, dir:  1, desktopOnly: true  },
-                    { type: 'flowerPink', mat: flowerYellowMat, xPct:  0.89, yPct: -0.46, mobYPct: -0.78, baseScale: 0.39, swayAmp: 0.35, speed: 0.25, dir: -1, desktopOnly: false }
+                    { type: 'star',       mat: starMat,         xPct: -0.92, yPct:  0.52, swapYPct:  0.02, mobYPct:  0.78, mobSwapYPct:  0.58, arcX: -0.42, arcY:  0.34, baseScale: 0.38, swayAmp: 0.28, speed: 0.16, dir:  1, desktopOnly: false, heroGapX: -0.16, heroGapY: 0.62 },
+                    { type: 'heart',      mat: heartMatCoral,   xPct:  0.86, yPct:  0.26, swapYPct: -0.46, mobYPct:  0.64, mobSwapYPct: -0.64, arcX:  0.46, arcY: -0.26, baseScale: 0.42, swayAmp: 0.45, speed: 0.22, dir: -1, desktopOnly: false, heroGapX: 0.08, heroGapY: 0.06 },
+                    { type: 'flower',     mat: flowerPinkMat,   xPct: -0.92, yPct: -0.06, swapYPct: -0.50, mobYPct: -0.62, mobSwapYPct: -0.76, arcX:  0.32, arcY: -0.34, baseScale: 0.39, swayAmp: 0.30, speed: 0.19, dir: -1, desktopOnly: false, heroGapX: -0.92, heroGapY: 0.42 },
+                    { type: 'heart',      mat: heartMatPink,    xPct: -0.91, yPct: -0.52, swapYPct:  0.48, arcX: -0.28, arcY:  0.38, baseScale: 0.38, swayAmp: 0.35, speed: 0.18, dir:  1, desktopOnly: true  },
+                    { type: 'flowerPink', mat: flowerYellowMat, xPct:  0.89, yPct: -0.46, swapYPct:  0.44, mobYPct: -0.78, mobSwapYPct:  0.72, arcX: -0.48, arcY:  0.28, baseScale: 0.39, swayAmp: 0.35, speed: 0.25, dir: -1, desktopOnly: false }
                 ];
 
                 var items = configs.map(function(cfg, idx) {
@@ -1039,10 +1066,52 @@
                 }
 
                 var bounds = getViewBounds();
+                // Scene & Renderer kedua untuk Background 3D ukuran besar di belakang konten
+                var bgCanvas = document.getElementById('scroll-3d-bg-canvas');
+                var bgRenderer = null;
+                var bgScene = null;
+                var bgItems = [];
+                if (bgCanvas) {
+                    try {
+                        bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+                        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                        bgRenderer.setSize(window.innerWidth, window.innerHeight);
+                        bgScene = new THREE.Scene();
+                        bgScene.add(new THREE.AmbientLight(0xffffff, 1.0));
+                        var bgKey = new THREE.DirectionalLight(0xffffff, 1.2);
+                        bgKey.position.set(5, 7, 9);
+                        bgScene.add(bgKey);
+
+                        var isFullPageBg3D = document.body.classList.contains('has-3d-page-bg');
+                        var bgConfigs = isFullPageBg3D ? [
+                            { type: 'star',  mat: starMat,      xPct: -0.64, yPct:  0.42, scale: 1.32, dir:  1, freeDrift: true },
+                            { type: 'heart', mat: heartMatPink, xPct:  0.64, yPct: -0.38, scale: 1.42, dir: -1, freeDrift: true }
+                        ] : [
+                            { type: 'heart',  mat: heartMatPink,  xPct: -0.54, yPct:  0.12, scale: 1.45, dir:  1 },
+                            { type: 'flower', mat: flowerPinkMat, xPct:  0.54, yPct: -0.14, scale: 1.38, dir: -1 }
+                        ];
+                        bgItems = bgConfigs.map(function(bc, bi) {
+                            var mesh;
+                            if (bc.type === 'flower' || bc.type === 'flowerPink') {
+                                mesh = new THREE.Group();
+                                mesh.add(new THREE.Mesh(geomMap[bc.type], bc.mat));
+                                mesh.add(new THREE.Mesh(flowerCenterGeo, bc.type === 'flowerPink' ? flowerOrangeCenterMat : flowerCenterMat));
+                            } else {
+                                mesh = new THREE.Mesh(geomMap[bc.type], bc.mat);
+                            }
+                            bgScene.add(mesh);
+                            return { mesh: mesh, cfg: bc, idx: bi };
+                        });
+                    } catch (e) {
+                        bgRenderer = null;
+                    }
+                }
+
                 window.addEventListener('resize', function() {
                     camera.aspect = window.innerWidth / window.innerHeight;
                     camera.updateProjectionMatrix();
                     renderer.setSize(window.innerWidth, window.innerHeight);
+                    if (bgRenderer) bgRenderer.setSize(window.innerWidth, window.innerHeight);
                     bounds = getViewBounds();
                 }, { passive: true });
 
@@ -1180,6 +1249,9 @@
                                 }
                             }
                         }
+                    } else if (!hasHeroGap) {
+                        // Untuk halaman lain (seperti Katalog Tema), tukar posisi kiri <-> kanan halus mengikuti jarak scroll
+                        targetSwap = Math.cos((smoothScroll / 520) * Math.PI);
                     }
                     curSwap += (targetSwap - curSwap) * 0.08;
 
@@ -1198,11 +1270,17 @@
                         var gapBlend = (hasHeroGap && !isMobile && typeof c.heroGapX === 'number')
                             ? Math.max(0, 1 - (smoothScroll / 220))
                             : 0;
-                        var swappedXPct = c.xPct * curSwap;
+                        var swapBlend = (1 - curSwap) * 0.5;
+                        var midArc = Math.sin(swapBlend * Math.PI);
+                        var swappedXPct = (c.xPct * curSwap) + (c.arcX || 0) * midArc;
                         var effXPct = (typeof c.heroGapX === 'number')
                             ? (c.heroGapX * gapBlend + swappedXPct * (1 - gapBlend))
                             : swappedXPct;
-                        var baseYPct = (isMobile && typeof c.mobYPct === 'number') ? c.mobYPct : c.yPct;
+                        var startYPct = (isMobile && typeof c.mobYPct === 'number') ? c.mobYPct : c.yPct;
+                        var endYPct = (isMobile && typeof c.mobSwapYPct === 'number')
+                            ? c.mobSwapYPct
+                            : (typeof c.swapYPct === 'number' ? c.swapYPct : startYPct);
+                        var baseYPct = startYPct * (1 - swapBlend) + endYPct * swapBlend + (c.arcY || 0) * midArc;
                         var effYPct = (typeof c.heroGapY === 'number')
                             ? (c.heroGapY * gapBlend + baseYPct * (1 - gapBlend))
                             : baseYPct;
@@ -1269,6 +1347,33 @@
 
                         var s = c.baseScale * mobileFactor * scrollPulse;
                         m.scale.set(s, s, s);
+                    }
+
+                    if (bgRenderer && bgScene) {
+                        for (var b = 0; b < bgItems.length; b++) {
+                            var biItem = bgItems[b];
+                            var bc = biItem.cfg;
+                            var bm = biItem.mesh;
+                            var bMob = isMobile ? 0.65 : 1;
+                            if (bc.freeDrift) {
+                                var driftX = Math.sin(t * 0.27 + b * 2.4) * 0.22 + Math.cos(smoothScroll * 0.0021 + b * 1.9) * 0.18;
+                                var driftY = Math.cos(t * 0.33 + b * 1.7) * 0.26 + Math.sin(smoothScroll * 0.0019 + b * 2.7) * 0.22;
+                                bm.position.x = (bc.xPct * bounds.halfW * 0.85) + driftX * bounds.halfW * 0.55;
+                                bm.position.y = (bc.yPct * bounds.halfH * 0.82) + driftY * bounds.halfH * 0.65;
+                            } else {
+                                bm.position.x = (bc.xPct * curSwap * bounds.halfW) + Math.sin(t * 0.4 + b * 2) * 0.35;
+                                bm.position.y = (bc.yPct * bounds.halfH) + Math.cos(t * 0.55 + b * 1.6) * 0.25;
+                            }
+                            bm.rotation.y = (smoothScroll * 0.0028 * bc.dir) + (t * 0.32 * bc.dir) + b;
+                            bm.rotation.x = Math.sin(t * 0.35 + b) * 0.28;
+                            bm.rotation.z = Math.cos(t * 0.25 + b) * 0.18;
+                            var scaleWave = bc.freeDrift
+                                ? Math.max(0.50, Math.min(1.80, 0.94 + 0.50 * Math.sin(t * 0.42 + b * 2.5) + 0.30 * Math.cos(smoothScroll * 0.0045 + b * 1.8)))
+                                : (1 + 0.08 * Math.sin(smoothScroll * 0.004 + b));
+                            var bs = bc.scale * bMob * scaleWave;
+                            bm.scale.set(bs, bs, bs);
+                        }
+                        bgRenderer.render(bgScene, camera);
                     }
 
                     renderer.render(scene, camera);
