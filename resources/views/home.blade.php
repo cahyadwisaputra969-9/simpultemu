@@ -496,7 +496,7 @@
         <!-- Lapisan Langit Biru Cerah (muncul makin cerah saat discroll agar langit tampak nyata!) -->
         <div id="hero-sky-bg" class="absolute inset-0 pointer-events-none" style="z-index: 0; opacity: 0.22; background: linear-gradient(180deg, #38BDF8 0%, #7DD3FC 42%, #BAE6FD 78%, #E0F2FE 100%);" aria-hidden="true"></div>
         <!-- Ruangan & Panggung Nikah 3D Gaya Kartun (Samar di awal, makin jelas saat scroll!) -->
-        <canvas id="hero-wedding-stage-3d" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1; opacity: 0.34; filter: blur(1.4px);" aria-hidden="true"></canvas>
+        <canvas id="hero-wedding-stage-3d" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1; opacity: 0.34; will-change: opacity;" aria-hidden="true"></canvas>
         <!-- Lapisan Terang Lembut di Belakang Teks (hilang saat scroll agar pemandangan 3D ikut tajam!) -->
         <div id="hero-text-wash" class="absolute inset-0 pointer-events-none" style="z-index: 2; background: radial-gradient(ellipse 68% 72% at 32% 46%, rgba(223, 243, 255, 0.88) 0%, rgba(223, 243, 255, 0.58) 58%, rgba(223, 243, 255, 0) 100%);" aria-hidden="true"></div>
 
@@ -1134,20 +1134,13 @@
                         <span>Tembak: Klik / <kbd class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-mono text-[10px]">Spasi</kbd></span>
                     </div>
                     <div class="flex sm:hidden items-center justify-between gap-2 w-full px-1 py-1">
-                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS + Tombol Loncat -->
+                        <!-- Kiri: Analog Bulat Jalan + Tombol Loncat -->
                         <div class="flex items-center gap-2.5 shrink-0">
-                            <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
-                                <div></div>
-                                <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
-                                <div></div>
-                                <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
-                                <div class="flex items-center justify-center">
-                                    <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                            <div id="m-move-joystick" aria-label="Analog Jalan" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
+                                <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
+                                <div id="m-move-knob" class="w-11 h-11 rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75" style="background-color: #1E407A;">
+                                    <span class="text-lg leading-none font-bold">✥</span>
                                 </div>
-                                <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
-                                <div></div>
-                                <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
-                                <div></div>
                             </div>
 
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
@@ -1273,20 +1266,13 @@
                         <span>Tembak: Klik / <kbd class="px-1.5 py-0.5 rounded bg-white border border-purple-200 font-mono text-[10px]">Spasi</kbd></span>
                     </div>
                     <div class="flex sm:hidden items-center justify-between gap-2 w-full px-1 py-1">
-                        <!-- Kiri: D-Pad 4 Arah Ala Stik PS + Tombol Loncat -->
+                        <!-- Kiri: Analog Bulat Jalan + Tombol Loncat -->
                         <div class="flex items-center gap-2.5 shrink-0">
-                            <div class="grid grid-cols-3 grid-rows-3 gap-1 w-[108px] h-[108px] shrink-0 p-1 rounded-2xl bg-white/80 border border-purple-200 shadow-inner">
-                                <div></div>
-                                <button type="button" id="m-btn-up" aria-label="Atas" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▲</button>
-                                <div></div>
-                                <button type="button" id="m-btn-left" aria-label="Mundur" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">◀</button>
-                                <div class="flex items-center justify-center">
-                                    <span class="w-3.5 h-3.5 rounded-full bg-purple-200/80 border border-purple-300"></span>
+                            <div id="m-move-joystick" aria-label="Analog Jalan" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
+                                <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
+                                <div id="m-move-knob" class="w-11 h-11 rounded-full text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75" style="background-color: #1E407A;">
+                                    <span class="text-lg leading-none font-bold">✥</span>
                                 </div>
-                                <button type="button" id="m-btn-right" aria-label="Maju" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▶</button>
-                                <div></div>
-                                <button type="button" id="m-btn-down" aria-label="Bawah" class="flex items-center justify-center rounded-lg bg-slate-100 hover:bg-purple-100 active:bg-purple-500 active:text-white border border-purple-200 text-xs font-extrabold text-[#1E407A] select-none touch-none shadow-2xs">▼</button>
-                                <div></div>
                             </div>
 
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
@@ -2770,18 +2756,57 @@ window.switchMiniGameSlide = function(slideNum) {
     canvas.addEventListener('pointerup', function() { isFiring = false; });
     canvas.addEventListener('pointercancel', function() { isFiring = false; });
 
-    function bindHoldBtn(id, keyName) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('pointerdown', function(e) { e.preventDefault(); keys[keyName] = true; });
-        el.addEventListener('pointerup', function() { keys[keyName] = false; });
-        el.addEventListener('pointerleave', function() { keys[keyName] = false; });
-        el.addEventListener('pointercancel', function() { keys[keyName] = false; });
-    }
-    bindHoldBtn('m-btn-up', 'up');
-    bindHoldBtn('m-btn-down', 'down');
-    bindHoldBtn('m-btn-left', 'left');
-    bindHoldBtn('m-btn-right', 'right');
+    // Analog kiri bulat (Jalan 8 arah ala stik PS)
+    (function setupMoveJoystick() {
+        var joy = document.getElementById('m-move-joystick');
+        var knob = document.getElementById('m-move-knob');
+        if (!joy || !knob) return;
+        var activePtr = null;
+        var maxR = 26;
+        var dead = 6;
+
+        function updateMove(clientX, clientY) {
+            var rect = joy.getBoundingClientRect();
+            var cx = rect.left + rect.width / 2;
+            var cy = rect.top + rect.height / 2;
+            var dx = clientX - cx;
+            var dy = clientY - cy;
+            var dist = Math.hypot(dx, dy);
+            if (dist > maxR) {
+                dx = (dx / dist) * maxR;
+                dy = (dy / dist) * maxR;
+            }
+            knob.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+            keys.left = dx < -dead;
+            keys.right = dx > dead;
+            keys.up = dy < -dead;
+            keys.down = dy > dead;
+        }
+
+        function resetMove() {
+            activePtr = null;
+            keys.left = false;
+            keys.right = false;
+            keys.up = false;
+            keys.down = false;
+            knob.style.transform = 'translate(0px, 0px)';
+        }
+
+        joy.addEventListener('pointerdown', function(e) {
+            e.preventDefault();
+            activePtr = e.pointerId;
+            updateMove(e.clientX, e.clientY);
+            if (joy.setPointerCapture) joy.setPointerCapture(e.pointerId);
+        });
+        joy.addEventListener('pointermove', function(e) {
+            if (activePtr !== e.pointerId) return;
+            updateMove(e.clientX, e.clientY);
+        });
+        joy.addEventListener('pointerup', function(e) {
+            if (activePtr === e.pointerId) resetMove();
+        });
+        joy.addEventListener('pointercancel', resetMove);
+    })();
 
     // Analog kanan bulat (Bidik sudut panah + Tembak saat digeser/ditekan)
     (function setupAimJoystick() {
@@ -4511,6 +4536,7 @@ window.addEventListener('load', function() {
         var w = host ? host.clientWidth : window.innerWidth;
         var h = host ? host.clientHeight : 640;
         isPortraitViewport = w < h;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPortraitViewport ? 1.35 : 1.75));
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(1, h);
         camera.fov = isPortraitViewport ? 62 : 44;
@@ -5428,14 +5454,17 @@ window.addEventListener('load', function() {
 
     var textWash = document.getElementById('hero-text-wash');
     var skyBgEl = document.getElementById('hero-sky-bg');
+    var lastRevealT = -1;
     function renderStage(now) {
         var t = now * 0.001;
         var scrollY = window.scrollY || window.pageYOffset || 0;
         var revealT = Math.min(1, Math.max(0, scrollY / 240));
-        canvas.style.opacity = (0.34 + revealT * 0.61).toFixed(3);
-        canvas.style.filter = 'blur(' + ((1 - revealT) * 1.4).toFixed(2) + 'px)';
-        if (textWash) textWash.style.opacity = (1 - revealT).toFixed(3);
-        if (skyBgEl) skyBgEl.style.opacity = (0.22 + revealT * 0.78).toFixed(3);
+        if (Math.abs(revealT - lastRevealT) > 0.002) {
+            lastRevealT = revealT;
+            canvas.style.opacity = (0.34 + revealT * 0.61).toFixed(3);
+            if (textWash) textWash.style.opacity = (1 - revealT).toFixed(3);
+            if (skyBgEl) skyBgEl.style.opacity = (0.22 + revealT * 0.78).toFixed(3);
+        }
         if (scrollY < (host ? host.offsetHeight + 160 : 900)) {
             camera.position.x += (targetCamX - camera.position.x) * 0.09;
             camera.position.y += ((targetCamY + Math.min(2.2, scrollY * 0.0065)) - camera.position.y) * 0.09;

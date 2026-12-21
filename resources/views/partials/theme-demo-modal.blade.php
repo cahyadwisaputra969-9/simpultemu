@@ -1,5 +1,5 @@
 <!-- ================= MODAL PRATINJAU / DEMO TEMA (RESPONSIF PENUH SESUAI DEVICE) ================= -->
-<div id="theme-demo-modal" class="fixed inset-0 z-50 bg-stone-950 flex flex-col hidden transition-all duration-300">
+<div id="theme-demo-modal" class="fixed inset-0 bg-stone-950 flex flex-col hidden transition-all duration-300" style="z-index: 9999;">
     <!-- Modal Top Header Bar -->
     <div class="px-4 sm:px-6 py-2.5 sm:py-3 bg-stone-950/95 backdrop-blur border-b border-stone-800 flex items-center justify-between text-white shrink-0 gap-3 z-30">
         <!-- Left: Theme Info -->
