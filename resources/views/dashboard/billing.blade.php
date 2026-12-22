@@ -148,6 +148,7 @@
                             <th class="py-3 px-4">Nominal</th>
                             <th class="py-3 px-4">Status</th>
                             <th class="py-3 px-4">Tanggal</th>
+                            <th class="py-3 px-4 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -177,6 +178,22 @@
                                     @endif
                                 </td>
                                 <td class="py-3 px-4 text-slate-500 whitespace-nowrap">{{ $tx->created_at->format('d M Y H:i') }}</td>
+                                <td class="py-3 px-4 text-right whitespace-nowrap">
+                                    @if($tx->status === 'pending')
+                                        <div class="inline-flex items-center gap-1.5">
+                                            @if($tx->reference || $tx->payment_url)
+                                                <button type="button" onclick="resumePendingTransaction(@js($tx->reference), @js($tx->payment_url))" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 transition cursor-pointer">
+                                                    Lanjutkan
+                                                </button>
+                                            @endif
+                                            <button type="button" onclick="cancelPendingTransaction({{ $tx->id }}, this)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 transition cursor-pointer">
+                                                Batalkan
+                                            </button>
+                                        </div>
+                                    @else
+                                        <span class="text-slate-300 text-xs">&mdash;</span>
+                                    @endif
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
@@ -194,4 +211,53 @@
         @endif
     </div>
 </div>
+
+<script>
+function resumePendingTransaction(snapToken, paymentUrl) {
+    if (snapToken && typeof window.snap !== 'undefined' && typeof window.snap.pay === 'function') {
+        window.snap.pay(snapToken, {
+            onSuccess: function() { window.location.reload(); },
+            onPending: function() { alert('Pembayaran masih menunggu penyelesaian.'); },
+            onError: function() { alert('Terjadi kendala saat memproses pembayaran.'); },
+            onClose: function() {}
+        });
+    } else if (paymentUrl) {
+        window.location.href = paymentUrl;
+    } else {
+        alert('Token pembayaran tidak tersedia. Silakan batalkan dan buat ulang transaksi.');
+    }
+}
+
+async function cancelPendingTransaction(txId, btn) {
+    if (!confirm('Batalkan transaksi menunggu ini?')) {
+        return;
+    }
+    const origText = btn ? btn.textContent : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Membatalkan...';
+    }
+    try {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const res = await fetch(`/dashboard/transaksi/${txId}/cancel`, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+            window.location.reload();
+        } else {
+            alert(data.message || 'Gagal membatalkan transaksi.');
+            if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+    } catch (e) {
+        alert('Terjadi kesalahan koneksi saat membatalkan transaksi.');
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+    }
+}
+</script>
 @endsection

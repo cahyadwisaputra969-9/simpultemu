@@ -56,7 +56,7 @@ class MidtransController extends Controller
     }
 
     /**
-     * Create a Midtrans Snap transaction with a fresh order_id on every click and return snap_token.
+     * Create (or reuse) a Midtrans Snap transaction and return snap_token.
      */
     public function createInvoice(Request $request, ?Invitation $invitation = null): JsonResponse
     {
@@ -125,6 +125,46 @@ class MidtransController extends Controller
 
         $amount = $packageConfig['amount'];
         $actualTier = $packageConfig['tier'];
+
+        // Reuse existing pending transaction (within 24h) for the same package & invitation to prevent DB/order spam
+        $existingPending = Transaction::where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->where('package_tier', $actualTier)
+            ->where('invitation_id', $invitation?->id)
+            ->where('created_at', '>=', now()->subHours(24))
+            ->whereNotNull('reference')
+            ->where('reference', '!=', '')
+            ->latest()
+            ->first();
+
+        if ($existingPending) {
+            return response()->json([
+                'success' => true,
+                'reused' => true,
+                'snap_token' => $existingPending->reference,
+                'redirect_url' => $existingPending->payment_url,
+                'order_id' => $existingPending->merchant_order_id,
+                'merchant_order_id' => $existingPending->merchant_order_id,
+                'amount' => (int) $existingPending->amount,
+                'package_tier' => $existingPending->package_tier,
+                'transaction_id' => $existingPending->id,
+                'message' => 'Melanjutkan transaksi menunggu yang sudah ada.',
+            ]);
+        }
+
+        // Hard cap on active pending transactions per user
+        $activePendingCount = Transaction::where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->where('created_at', '>=', now()->subHours(24))
+            ->count();
+
+        if ($activePendingCount >= 3) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda masih memiliki transaksi yang menunggu pembayaran. Silakan selesaikan atau batalkan transaksi sebelumnya di halaman Paket & Pembayaran.',
+            ], 429);
+        }
+
         $invIdPrefix = $invitation ? $invitation->id : 'USR-'.$user->id;
         $orderId = 'INV-'.$invIdPrefix.'-'.time().'-'.random_int(100, 999);
 
@@ -387,6 +427,61 @@ class MidtransController extends Controller
         Log::info("Midtrans callback processed ({$transactionStatus}) for order: {$orderId}");
 
         return response()->json(['status' => 'ok'], 200);
+    }
+
+    /**
+     * Batalkan transaksi berstatus menunggu milik pengguna.
+     */
+    public function cancelTransaction(Request $request, Transaction $transaction): JsonResponse
+    {
+        $user = $request->user();
+
+        if ($transaction->user_id !== $user->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Anda tidak memiliki hak akses untuk transaksi ini.',
+            ], 403);
+        }
+
+        if ($transaction->status !== 'pending') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Hanya transaksi berstatus Menunggu yang dapat dibatalkan.',
+            ], 422);
+        }
+
+        $serverKey = (string) config('services.midtrans.server_key');
+        $isProduction = (bool) config('services.midtrans.is_production', false);
+
+        if ($serverKey !== '' && $transaction->merchant_order_id) {
+            $cancelUrl = ($isProduction ? 'https://api.midtrans.com' : 'https://api.sandbox.midtrans.com')
+                .'/v2/'.rawurlencode($transaction->merchant_order_id).'/cancel';
+            try {
+                Http::withOptions(['force_ip_resolve' => 'v4'])
+                    ->timeout(6)
+                    ->connectTimeout(5)
+                    ->withBasicAuth($serverKey, '')
+                    ->withHeaders(['Accept' => 'application/json'])
+                    ->post($cancelUrl);
+            } catch (\Throwable $e) {
+                Log::info('Midtrans cancel skipped: '.$e->getMessage(), [
+                    'order_id' => $transaction->merchant_order_id,
+                ]);
+            }
+        }
+
+        $transaction->update([
+            'status' => 'failed',
+            'response_payload' => array_merge((array) $transaction->response_payload, [
+                'cancelled_by_user' => true,
+                'cancelled_at' => now()->toIso8601String(),
+            ]),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Transaksi menunggu berhasil dibatalkan.',
+        ]);
     }
 
     /**

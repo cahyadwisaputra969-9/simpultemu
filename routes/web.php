@@ -137,9 +137,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Share management
     Route::get('/dashboard/undangan/{invitation}/sebar', [GuestController::class, 'share'])->name('dashboard.guests.share');
 
-    // Midtrans Snap upgrade payment
-    Route::post('/dashboard/undangan/{invitation}/upgrade', [MidtransController::class, 'createInvoice'])->name('dashboard.invitations.upgrade');
-    Route::post('/dashboard/upgrade-package', [MidtransController::class, 'createInvoice'])->name('dashboard.upgrade.package');
+    // Midtrans Snap upgrade payment (rate-limited to prevent checkout spam)
+    Route::post('/dashboard/undangan/{invitation}/upgrade', [MidtransController::class, 'createInvoice'])->middleware('throttle:5,1')->name('dashboard.invitations.upgrade');
+    Route::post('/dashboard/upgrade-package', [MidtransController::class, 'createInvoice'])->middleware('throttle:5,1')->name('dashboard.upgrade.package');
+    Route::post('/dashboard/transaksi/{transaction}/cancel', [MidtransController::class, 'cancelTransaction'])->middleware('throttle:10,1')->name('dashboard.transactions.cancel');
     Route::get('/dashboard/undangan/{invitation}/upgrade/status', [MidtransController::class, 'checkStatus'])->name('dashboard.invitations.upgrade.status');
     Route::post('/dashboard/undangan/{invitation}/upgrade/confirm', [MidtransController::class, 'confirmPayment'])->name('dashboard.invitations.upgrade.confirm');
     Route::post('/dashboard/upgrade-package/confirm', [MidtransController::class, 'confirmPayment'])->name('dashboard.upgrade.confirm');

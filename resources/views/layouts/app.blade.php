@@ -795,12 +795,13 @@
                 }
 
                 var renderer;
+                var isNarrowMobile = window.innerWidth < 640;
                 try {
-                    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+                    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isNarrowMobile, powerPreference: 'low-power' });
                 } catch (e) {
                     return;
                 }
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
                 renderer.setSize(window.innerWidth, window.innerHeight);
 
                 var scene = new THREE.Scene();
@@ -1021,11 +1022,11 @@
                 var homeSections = hasHeroGap ? Array.prototype.slice.call(document.querySelectorAll('section')) : [];
                 var curSwap = 1;
                 var configs = [
-                    { type: 'star',       mat: starMat,         xPct: -0.92, yPct:  0.52, swapYPct:  0.02, mobYPct:  0.78, mobSwapYPct:  0.58, arcX: -0.42, arcY:  0.34, baseScale: 0.38, swayAmp: 0.28, speed: 0.16, dir:  1, desktopOnly: false, heroGapX: -0.16, heroGapY: 0.62 },
-                    { type: 'heart',      mat: heartMatCoral,   xPct:  0.86, yPct:  0.26, swapYPct: -0.46, mobYPct:  0.64, mobSwapYPct: -0.64, arcX:  0.46, arcY: -0.26, baseScale: 0.42, swayAmp: 0.45, speed: 0.22, dir: -1, desktopOnly: false, heroGapX: 0.08, heroGapY: 0.06 },
-                    { type: 'flower',     mat: flowerPinkMat,   xPct: -0.92, yPct: -0.06, swapYPct: -0.50, mobYPct: -0.62, mobSwapYPct: -0.76, arcX:  0.32, arcY: -0.34, baseScale: 0.39, swayAmp: 0.30, speed: 0.19, dir: -1, desktopOnly: false, heroGapX: -0.92, heroGapY: 0.42 },
+                    { type: 'star',       mat: starMat,         xPct: -0.92, yPct:  0.52, swapYPct:  0.02, mobYPct:  0.76, mobSwapYPct:  0.54, arcX: -0.42, arcY:  0.34, baseScale: 0.38, swayAmp: 0.28, speed: 0.16, dir:  1, desktopOnly: false, heroGapX: -0.16, heroGapY: 0.62 },
+                    { type: 'heart',      mat: heartMatCoral,   xPct:  0.86, yPct:  0.26, swapYPct: -0.46, mobYPct:  0.64, mobSwapYPct: -0.64, arcX:  0.46, arcY: -0.26, baseScale: 0.42, swayAmp: 0.45, speed: 0.22, dir: -1, desktopOnly: true,  heroGapX: 0.08, heroGapY: 0.06 },
+                    { type: 'flower',     mat: flowerPinkMat,   xPct: -0.92, yPct: -0.06, swapYPct: -0.50, mobYPct: -0.68, mobSwapYPct: -0.48, arcX:  0.32, arcY: -0.34, baseScale: 0.39, swayAmp: 0.30, speed: 0.19, dir: -1, desktopOnly: false, heroGapX: -0.92, heroGapY: 0.42 },
                     { type: 'heart',      mat: heartMatPink,    xPct: -0.91, yPct: -0.52, swapYPct:  0.48, arcX: -0.28, arcY:  0.38, baseScale: 0.38, swayAmp: 0.35, speed: 0.18, dir:  1, desktopOnly: true  },
-                    { type: 'flowerPink', mat: flowerYellowMat, xPct:  0.89, yPct: -0.46, swapYPct:  0.44, mobYPct: -0.78, mobSwapYPct:  0.72, arcX: -0.48, arcY:  0.28, baseScale: 0.39, swayAmp: 0.35, speed: 0.25, dir: -1, desktopOnly: false }
+                    { type: 'flowerPink', mat: flowerYellowMat, xPct:  0.89, yPct: -0.46, swapYPct:  0.44, mobYPct: -0.78, mobSwapYPct:  0.72, arcX: -0.48, arcY:  0.28, baseScale: 0.39, swayAmp: 0.35, speed: 0.25, dir: -1, desktopOnly: true  }
                 ];
 
                 var items = configs.map(function(cfg, idx) {
@@ -1073,8 +1074,8 @@
                 var bgItems = [];
                 if (bgCanvas) {
                     try {
-                        bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-                        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                        bgRenderer = new THREE.WebGLRenderer({ canvas: bgCanvas, alpha: true, antialias: !isNarrowMobile, powerPreference: 'low-power' });
+                        bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.0 : 1.25));
                         bgRenderer.setSize(window.innerWidth, window.innerHeight);
                         bgScene = new THREE.Scene();
                         bgScene.add(new THREE.AmbientLight(0xffffff, 1.0));
@@ -1221,6 +1222,10 @@
                 }, { passive: true });
 
                 function animate(now) {
+                    if (document.hidden) {
+                        requestAnimationFrame(animate);
+                        return;
+                    }
                     var t = now * 0.001;
                     smoothScroll += (targetScroll - smoothScroll) * 0.085;
                     var scrollDelta = targetScroll - smoothScroll;
@@ -1266,7 +1271,7 @@
                         }
                         m.visible = true;
 
-                        var mobileFactor = isMobile ? 0.68 : 1;
+                        var mobileFactor = isMobile ? 0.38 : 1;
                         var gapBlend = (hasHeroGap && !isMobile && typeof c.heroGapX === 'number')
                             ? Math.max(0, 1 - (smoothScroll / 220))
                             : 0;
@@ -1299,7 +1304,7 @@
 
                             var worldX = baseX + swayX + item.offX;
                             var worldY = baseY + floatY + item.offY;
-                            var pad = isMobile ? 0.38 : 0.55;
+                            var pad = isMobile ? 0.24 : 0.55;
 
                             if (worldX > bounds.halfW - pad) {
                                 item.offX = (bounds.halfW - pad) - (baseX + swayX);
@@ -1342,8 +1347,10 @@
                         item.popScale += (targetPop - item.popScale) * (targetPop > item.popScale ? 0.22 : 0.075);
                         var swapSwell = hasHeroGap ? (1 - Math.abs(curSwap)) * 0.22 : 0;
                         var scrollPulse = 0.92 + 0.36 * scrollWave + item.popScale + swapSwell + 0.05 * Math.sin(t * 2.4 + i);
-                        scrollPulse = Math.max(0.55, Math.min(1.58, scrollPulse));
-                        if (item.isDragging) { scrollPulse = 1.35; }
+                        scrollPulse = isMobile
+                            ? Math.max(0.78, Math.min(1.08, scrollPulse))
+                            : Math.max(0.55, Math.min(1.58, scrollPulse));
+                        if (item.isDragging) { scrollPulse = isMobile ? 1.15 : 1.35; }
 
                         var s = c.baseScale * mobileFactor * scrollPulse;
                         m.scale.set(s, s, s);
@@ -1354,7 +1361,7 @@
                             var biItem = bgItems[b];
                             var bc = biItem.cfg;
                             var bm = biItem.mesh;
-                            var bMob = isMobile ? 0.65 : 1;
+                            var bMob = isMobile ? 0.40 : 1;
                             if (bc.freeDrift) {
                                 var driftX = Math.sin(t * 0.27 + b * 2.4) * 0.22 + Math.cos(smoothScroll * 0.0021 + b * 1.9) * 0.18;
                                 var driftY = Math.cos(t * 0.33 + b * 1.7) * 0.26 + Math.sin(smoothScroll * 0.0019 + b * 2.7) * 0.22;
@@ -1368,7 +1375,7 @@
                             bm.rotation.x = Math.sin(t * 0.35 + b) * 0.28;
                             bm.rotation.z = Math.cos(t * 0.25 + b) * 0.18;
                             var scaleWave = bc.freeDrift
-                                ? Math.max(0.50, Math.min(1.80, 0.94 + 0.50 * Math.sin(t * 0.42 + b * 2.5) + 0.30 * Math.cos(smoothScroll * 0.0045 + b * 1.8)))
+                                ? Math.max(0.50, Math.min(isMobile ? 1.12 : 1.80, 0.94 + 0.50 * Math.sin(t * 0.42 + b * 2.5) + 0.30 * Math.cos(smoothScroll * 0.0045 + b * 1.8)))
                                 : (1 + 0.08 * Math.sin(smoothScroll * 0.004 + b));
                             var bs = bc.scale * bMob * scaleWave;
                             bm.scale.set(bs, bs, bs);

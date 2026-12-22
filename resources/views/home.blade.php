@@ -1030,11 +1030,13 @@
 
                 <!-- 2-Game Slide Switcher -->
                 <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-sky-50 border border-sky-200 shadow-2xs pt-1">
-                    <button type="button" id="mg-tab-2" onclick="switchMiniGameSlide(2)" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FF2E3A] text-white shadow-xs transition cursor-pointer">
-                        👑 Lindungi Putri
+                    <button type="button" id="mg-tab-2" onclick="switchMiniGameSlide(2)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FF2E3A] text-white shadow-xs transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                        <span>Lindungi Putri</span>
                     </button>
-                    <button type="button" id="mg-tab-1" onclick="switchMiniGameSlide(1)" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
-                        💘 Panah Hati
+                    <button type="button" id="mg-tab-1" onclick="switchMiniGameSlide(1)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>Panah Hati</span>
                     </button>
                 </div>
             </div>
@@ -1068,7 +1070,9 @@
                     <!-- Game Over Overlay (Waktu Habis / Kena Bom) -->
                     <div id="cupid-gameover-overlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/45 backdrop-blur-[3px] p-4 text-center">
                         <div class="bg-white rounded-3xl px-6 py-5 sm:px-8 sm:py-6 max-w-xs w-full shadow-2xl border-2 border-sky-100 space-y-3">
-                            <div id="cupid-go-emoji" class="text-3xl sm:text-4xl leading-none">💣</div>
+                            <div id="cupid-go-emoji" class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 border border-sky-200 text-[#FF2E3A] flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 8v4m0 4h.01"/></svg>
+                            </div>
                             <h3 id="cupid-go-title" class="playful-display font-heading text-lg sm:text-xl font-bold" style="color: #1E407A;">Duar! Kena Bom!</h3>
                             <p id="cupid-go-desc" class="text-xs sm:text-sm font-semibold text-slate-600">Skor akhir kamu: <span class="font-extrabold text-[#FF2E3A]">0</span></p>
                             <button type="button" id="cupid-play-again-btn" class="btn-3d-red w-full py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold cursor-pointer" style="background-color: #FF2E3A;">
@@ -1085,13 +1089,14 @@
                 <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-1 sm:px-3 pb-2.5">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-purple-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            👾 Skor: <span id="monster-score" class="text-[#FF2E3A]">0</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 text-purple-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2L12 16.8 5.7 21.2 8 14l-6-4.6h7.6z"/></svg>
+                            Skor: <span id="monster-score" class="text-[#FF2E3A]">0</span>
                         </span>
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-rose-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            Pahlawan: <span id="monster-lives" class="text-[#FF2E3A] tracking-tight">❤️❤️❤️</span>
+                            Pahlawan: <span id="monster-lives" class="inline-flex items-center gap-0.5 text-[#FF2E3A] align-middle"></span>
                         </span>
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-pink-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            Putri: <span id="monster-princess-life" class="text-[#EC4899]">👑❤️</span>
+                            Putri: <span id="monster-princess-life" class="inline-flex items-center gap-0.5 text-[#EC4899] align-middle"></span>
                         </span>
                         <span class="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] font-extrabold text-purple-800 bg-purple-100 border border-purple-200 whitespace-nowrap">
                             Gelombang <span id="monster-wave" class="ml-1">1</span>
@@ -1107,14 +1112,17 @@
                     <canvas id="monster-shooter-canvas" width="840" height="340" class="block w-full h-auto touch-none select-none cursor-crosshair"></canvas>
 
                     <!-- Tombol Aksi Gendong Putri (Muncul Jelas di Atas Layar Game) -->
-                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
-                        🤗 Gendong Putri (Tekan E)
+                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>Gendong Putri (Tekan E)</span>
                     </button>
 
                     <!-- Game Over Overlay Game 2 -->
                     <div id="monster-gameover-overlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/50 backdrop-blur-[3px] p-4 text-center">
                         <div class="bg-white rounded-3xl px-6 py-5 sm:px-8 sm:py-6 max-w-xs w-full shadow-2xl border-2 border-purple-100 space-y-3">
-                            <div class="text-3xl sm:text-4xl leading-none">👾</div>
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 border border-purple-200 text-purple-700 flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2L12 16.8 5.7 21.2 8 14l-6-4.6h7.6z"/></svg>
+                            </div>
                             <h3 id="monster-go-title" class="playful-display font-heading text-lg sm:text-xl font-bold" style="color: #1E407A;">Monster Menang!</h3>
                             <p id="monster-go-desc" class="text-xs sm:text-sm font-semibold text-slate-600">Skor akhir kamu: <span class="font-extrabold text-[#FF2E3A]">0</span></p>
                             <button type="button" id="monster-play-again-btn" class="btn-3d-red w-full py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold cursor-pointer" style="background-color: #FF2E3A;">
@@ -1144,7 +1152,7 @@
                             </div>
 
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
-                                <span class="text-base leading-none">⤴️</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
                                 <span class="text-[9px] leading-tight mt-0.5">Loncat</span>
                             </button>
                         </div>
@@ -1153,7 +1161,7 @@
                         <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
                             <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
                             <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
-                                <span class="text-xl leading-none">🏹</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                             </div>
                         </div>
                     </div>
@@ -1217,13 +1225,14 @@
                 <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-1 sm:px-3 pb-2.5">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-purple-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            👾 Skor: <span id="monster-score" class="text-[#FF2E3A]">0</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 text-purple-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2L12 16.8 5.7 21.2 8 14l-6-4.6h7.6z"/></svg>
+                            Skor: <span id="monster-score" class="text-[#FF2E3A]">0</span>
                         </span>
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-rose-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            Pahlawan: <span id="monster-lives" class="text-[#FF2E3A] tracking-tight">❤️❤️❤️</span>
+                            Pahlawan: <span id="monster-lives" class="inline-flex items-center gap-0.5 text-[#FF2E3A] align-middle"></span>
                         </span>
                         <span class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white text-[11px] sm:text-sm font-extrabold border border-pink-200 shadow-2xs whitespace-nowrap" style="color: #1E407A;">
-                            Putri: <span id="monster-princess-life" class="text-[#EC4899]">👑❤️</span>
+                            Putri: <span id="monster-princess-life" class="inline-flex items-center gap-0.5 text-[#EC4899] align-middle"></span>
                         </span>
                         <span class="inline-flex items-center px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[11px] font-extrabold text-purple-800 bg-purple-100 border border-purple-200 whitespace-nowrap">
                             Gelombang <span id="monster-wave" class="ml-1">1</span>
@@ -1239,14 +1248,17 @@
                     <canvas id="monster-shooter-canvas" width="840" height="340" class="block w-full h-auto touch-none select-none cursor-crosshair"></canvas>
 
                     <!-- Tombol Aksi Gendong Putri (Muncul Jelas di Atas Layar Game) -->
-                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
-                        🤗 Gendong Putri (Tekan E)
+                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <span>Gendong Putri (Tekan E)</span>
                     </button>
 
                     <!-- Game Over Overlay Game 2 -->
                     <div id="monster-gameover-overlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/50 backdrop-blur-[3px] p-4 text-center">
                         <div class="bg-white rounded-3xl px-6 py-5 sm:px-8 sm:py-6 max-w-xs w-full shadow-2xl border-2 border-purple-100 space-y-3">
-                            <div class="text-3xl sm:text-4xl leading-none">👾</div>
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-purple-100 border border-purple-200 text-purple-700 flex items-center justify-center">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.2L12 16.8 5.7 21.2 8 14l-6-4.6h7.6z"/></svg>
+                            </div>
                             <h3 id="monster-go-title" class="playful-display font-heading text-lg sm:text-xl font-bold" style="color: #1E407A;">Monster Menang!</h3>
                             <p id="monster-go-desc" class="text-xs sm:text-sm font-semibold text-slate-600">Skor akhir kamu: <span class="font-extrabold text-[#FF2E3A]">0</span></p>
                             <button type="button" id="monster-play-again-btn" class="btn-3d-red w-full py-2.5 rounded-full text-white text-xs sm:text-sm font-extrabold cursor-pointer" style="background-color: #FF2E3A;">
@@ -1276,7 +1288,7 @@
                             </div>
 
                             <button type="button" id="m-btn-jump" aria-label="Loncat" class="w-12 h-12 flex flex-col items-center justify-center rounded-full bg-amber-400 active:scale-90 text-[#1E407A] font-extrabold shadow-md border-2 border-white select-none touch-none">
-                                <span class="text-base leading-none">⤴️</span>
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>
                                 <span class="text-[9px] leading-tight mt-0.5">Loncat</span>
                             </button>
                         </div>
@@ -1285,7 +1297,7 @@
                         <div id="m-aim-joystick" aria-label="Analog Bidik dan Tembak" class="relative w-[92px] h-[92px] shrink-0 rounded-full bg-purple-100/80 border-2 border-purple-200 shadow-inner flex items-center justify-center select-none touch-none">
                             <div class="absolute inset-2 rounded-full border border-dashed border-purple-300/70 pointer-events-none"></div>
                             <div id="m-aim-knob" class="w-11 h-11 rounded-full bg-[#FF2E3A] text-white flex items-center justify-center shadow-lg border-2 border-white pointer-events-none transition-transform duration-75">
-                                <span class="text-xl leading-none">🏹</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                             </div>
                         </div>
                     </div>
@@ -1486,6 +1498,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }, { passive: true });
 
     function tickPhones3D(now) {
+        if (document.hidden || (window.scrollY || window.pageYOffset || 0) > 1100) {
+            requestAnimationFrame(tickPhones3D);
+            return;
+        }
         var idleRx = isHovering ? 0 : Math.sin(now * 0.0014) * 3;
         var idleRy = isHovering ? 0 : Math.cos(now * 0.0011) * 4;
         var floatY = Math.sin(now * 0.002) * 7;
@@ -1693,11 +1709,15 @@ document.addEventListener('DOMContentLoaded', function() {
         pullY = bowY;
         if (overlayEl) {
             if (reason === 'bomb') {
-                if (goEmojiEl) { goEmojiEl.textContent = '💣'; }
+                if (goEmojiEl) {
+                    goEmojiEl.innerHTML = '<svg class="w-8 h-8 text-[#FF2E3A]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>';
+                }
                 if (goTitleEl) { goTitleEl.textContent = 'Duar! Kena Bom!'; }
                 if (goDescEl) { goDescEl.innerHTML = 'Kamu langsung kalah! Skor: <span class="font-extrabold text-[#FF2E3A]">' + score + '</span>'; }
             } else {
-                if (goEmojiEl) { goEmojiEl.textContent = '⏰'; }
+                if (goEmojiEl) {
+                    goEmojiEl.innerHTML = '<svg class="w-8 h-8 text-[#1E407A]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>';
+                }
                 if (goTitleEl) { goTitleEl.textContent = 'Waktu Habis!'; }
                 if (goDescEl) { goDescEl.innerHTML = 'Hebat! Skor akhir kamu: <span class="font-extrabold text-[#FF2E3A]">' + score + '</span>'; }
             }
@@ -2010,6 +2030,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function renderLoop(now) {
+        if (document.hidden || window.activeMiniGameSlide === 2) {
+            lastFrameTime = now;
+            requestAnimationFrame(renderLoop);
+            return;
+        }
         var dt = Math.min(0.1, (now - lastFrameTime) / 1000);
         lastFrameTime = now;
         var t = now * 0.001;
@@ -2654,9 +2679,12 @@ window.switchMiniGameSlide = function(slideNum) {
     }
 
     function updateHud() {
+        var heartFullSvg = '<svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        var heartOffSvg = '<svg class="w-3.5 h-3.5 shrink-0 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        var crownSvg = '<svg class="w-3.5 h-3.5 shrink-0 text-amber-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>';
         if (scoreEl) scoreEl.textContent = String(score);
-        if (livesEl) livesEl.textContent = lives > 0 ? '❤️'.repeat(lives) : '💔';
-        if (princessLifeEl) princessLifeEl.textContent = princess.life > 0 ? '👑❤️' : '👑💔';
+        if (livesEl) livesEl.innerHTML = lives > 0 ? heartFullSvg.repeat(lives) : heartOffSvg;
+        if (princessLifeEl) princessLifeEl.innerHTML = crownSvg + (princess.life > 0 ? heartFullSvg : heartOffSvg);
         if (waveEl) waveEl.textContent = String(wave);
     }
 
@@ -3430,7 +3458,7 @@ window.switchMiniGameSlide = function(slideNum) {
 
     function renderMonsterLoop(now) {
         requestAnimationFrame(renderMonsterLoop);
-        if (window.activeMiniGameSlide !== 2) {
+        if (document.hidden || window.activeMiniGameSlide !== 2) {
             lastTime = now;
             return;
         }
@@ -4521,11 +4549,11 @@ window.addEventListener('load', function() {
     var host = canvas.parentElement;
     var renderer;
     try {
-        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: window.innerWidth >= 640, powerPreference: 'low-power' });
     } catch (e) {
         return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5));
 
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(44, 1, 0.1, 60);
@@ -4536,7 +4564,7 @@ window.addEventListener('load', function() {
         var w = host ? host.clientWidth : window.innerWidth;
         var h = host ? host.clientHeight : 640;
         isPortraitViewport = w < h;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPortraitViewport ? 1.35 : 1.75));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPortraitViewport ? 1.25 : 1.5));
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(1, h);
         camera.fov = isPortraitViewport ? 62 : 44;
@@ -5456,6 +5484,10 @@ window.addEventListener('load', function() {
     var skyBgEl = document.getElementById('hero-sky-bg');
     var lastRevealT = -1;
     function renderStage(now) {
+        if (document.hidden) {
+            requestAnimationFrame(renderStage);
+            return;
+        }
         var t = now * 0.001;
         var scrollY = window.scrollY || window.pageYOffset || 0;
         var revealT = Math.min(1, Math.max(0, scrollY / 240));

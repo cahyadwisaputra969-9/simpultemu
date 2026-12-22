@@ -272,7 +272,13 @@ async function checkoutNewInvitationSlot(slotTier, buttonEl = null) {
             })
         });
 
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
+
+        if (response.status === 429) {
+            alert(data.message || 'Terlalu banyak percobaan pembayaran dalam 1 menit. Tunggu sebentar atau selesaikan/batalkan transaksi menunggu di halaman Paket & Pembayaran.');
+            if (buttonEl) { buttonEl.disabled = false; buttonEl.innerHTML = origHtml; }
+            return;
+        }
 
         if (data.success && (data.snap_token || data.redirect_url)) {
             if (typeof window.snap !== 'undefined' && typeof window.snap.pay === 'function' && data.snap_token) {
