@@ -4439,14 +4439,22 @@ document.addEventListener('keydown', function(e) {
         canvasEl.addEventListener('pointerup', function(e) {
             if (dragPtr !== e.pointerId) return;
             dragPtr = null;
-            if (movedDist < 9 && mPhotoBoothHits.length > 0) {
+            if (movedDist < 5 && mPhotoBoothHits.length > 0) {
                 var rect = canvasEl.getBoundingClientRect();
                 pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                 pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
                 raycaster.setFromCamera(pointerNDC, mCamera);
                 var hits = raycaster.intersectObjects(mPhotoBoothHits, false);
-                if (hits.length > 0 && hits[0].object.userData.externalUrl) {
-                    window.open(hits[0].object.userData.externalUrl, '_blank', 'noopener,noreferrer');
+                if (hits.length > 0 && hits[0].object.userData.externalUrl && hits[0].distance <= 9.5) {
+                    // Pastikan tidak terhalang dinding gedung, pohon, atau objek lain di depan photobooth!
+                    var allHits = raycaster.intersectObjects(mScene.children, true);
+                    var firstHit = null;
+                    for (var hi = 0; hi < allHits.length; hi++) {
+                        if (allHits[hi].object.visible) { firstHit = allHits[hi]; break; }
+                    }
+                    if (firstHit && firstHit.object.userData && firstHit.object.userData.externalUrl) {
+                        window.open(firstHit.object.userData.externalUrl, '_blank', 'noopener,noreferrer');
+                    }
                 }
             }
         });
