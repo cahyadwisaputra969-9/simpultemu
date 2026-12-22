@@ -155,84 +155,64 @@
     }
 }
 
-/* Floating Draggable Bottom Sheet for Theme Catalog (Smartphone Only < 768px) */
-@media (max-width: 767px) {
-    .theme-sheet-overlay {
-        position: fixed;
-        inset: 0;
-        background-color: rgba(15, 23, 42, 0.55);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        z-index: 35;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .theme-sheet-overlay.is-open {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    .theme-catalog-sheet {
-        position: fixed !important;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 86dvh;
-        max-height: 86dvh;
-        background-color: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border-top: 1px solid rgba(226, 232, 240, 0.85);
-        border-radius: 24px 24px 0 0;
-        box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.28), 0 -2px 12px rgba(15, 23, 42, 0.08);
-        z-index: 40;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        padding: 0 !important;
-        transform: translateY(58%);
-        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-        will-change: transform;
-    }
-    .theme-catalog-sheet.state-expanded {
-        transform: translateY(0);
-    }
-    .theme-catalog-sheet.state-collapsed {
-        transform: translateY(58%);
-    }
-    .theme-catalog-sheet.state-closed {
-        transform: translateY(100%);
-        pointer-events: none;
-    }
-    .theme-catalog-sheet.is-dragging {
-        transition: none !important;
-    }
-
-    .theme-sheet-scroll-body {
-        flex: 1 1 auto;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        -webkit-overflow-scrolling: touch;
-        padding: 0.5rem 1rem 2rem;
-    }
-    .theme-catalog-sheet.state-collapsed .theme-sheet-scroll-body {
-        overflow-y: hidden;
-    }
-
-    .theme-hero-mobile-pad {
-        min-height: 100dvh !important;
-        justify-content: flex-start !important;
-        padding-top: 5.5rem !important;
-        padding-bottom: 42dvh !important;
-    }
+/* Museum 3D Mobile Analog Joystick & Compact Zone Bar */
+#museum-joystick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
-
-@media (min-width: 768px) {
-    .theme-sheet-overlay,
-    .theme-sheet-handle,
-    .theme-sheet-reopen-bar {
-        display: none !important;
+#museum-joystick-knob {
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #cbd5e1);
+    border: 2px solid rgba(15, 23, 42, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    transition: transform 0.12s ease-out;
+}
+#museum-joystick.is-active #museum-joystick-knob {
+    transition: none;
+}
+#museum-dpad {
+    display: none;
+}
+#museum-zone-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    scrollbar-width: none;
+}
+#museum-zone-pills::-webkit-scrollbar {
+    display: none;
+}
+#museum-zone-pills button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+@media (min-width: 640px) {
+    #museum-joystick {
+        display: none;
+    }
+    #museum-dpad {
+        display: flex;
+    }
+    #museum-zone-pills {
+        flex-wrap: wrap;
+        overflow-x: visible;
     }
 }
 
@@ -382,24 +362,11 @@
         </div>
     </section>
 
-    <!-- Dark Transparent Overlay for Expanded Theme Sheet (Smartphone Only) -->
-    <div id="themeSheetOverlay" class="theme-sheet-overlay md:hidden" aria-hidden="true"></div>
-
-    <!-- Reopen Floating Pill when Sheet is Closed (Smartphone Only) -->
-    <div id="themeSheetReopenBar" class="theme-sheet-reopen-bar hidden md:hidden fixed bottom-4 left-4 right-4 z-40 flex justify-center pointer-events-none">
-        <button type="button" id="themeSheetReopenBtn" class="pointer-events-auto px-5 py-3 rounded-full bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs font-bold shadow-[0_10px_28px_rgba(255,46,58,0.4)] flex items-center gap-2 cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
-            </svg>
-            <span>Lihat Katalog Tema (20)</span>
-        </button>
-    </div>
-
     <!-- Soft Top Gradient & Blur Fade Over Square Grid (Desktop) -->
     <div class="hidden md:block relative z-10 w-full h-16 -mb-16 pointer-events-none" style="background: linear-gradient(180deg, rgba(219, 246, 255, 0.88) 0%, rgba(242, 251, 255, 0.58) 45%, rgba(242, 251, 255, 0) 100%); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);" aria-hidden="true"></div>
 
-    <!-- Theme Cards Section (Static on Desktop, Floating Draggable Bottom Sheet on Smartphone) -->
-    <div id="themeCatalogSheet" class="theme-catalog-sheet relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+    <!-- Theme Cards Section (Normal Scroll Flow on Desktop & Smartphone) -->
+    <div id="themeCatalogSheet" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
         <!-- Ornamen 2D Minimal di Belakang Card (z-0) -->
         <div class="hidden md:block absolute inset-0 pointer-events-none select-none overflow-visible z-0" aria-hidden="true">
             <svg class="playful-float-ornament absolute" style="top: 14%; left: -10px; width: 16px; height: 16px; animation-delay: -0.8s;" viewBox="0 0 24 24">
@@ -409,22 +376,6 @@
                 <path fill="#FACC15" d="M12 1.5 14.9 8.6 22.5 9.3 16.8 14.3 18.5 21.8 12 17.8 5.5 21.8 7.2 14.3 1.5 9.3 9.1 8.6Z"/>
             </svg>
         </div>
-        <!-- Drag Handle & Header (Smartphone Only) -->
-        <div id="themeSheetHandle" class="theme-sheet-handle md:hidden shrink-0 px-4 pt-3 pb-2.5 border-b border-slate-100 cursor-grab active:cursor-grabbing select-none touch-none">
-            <div class="relative flex items-center justify-center mb-1.5">
-                <span class="w-11 h-1.5 rounded-full" style="background-color: #64748B;"></span>
-                <button type="button" id="themeSheetClose" class="absolute right-0 -top-0.5 w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF2E3A]/10 text-slate-500 hover:text-[#FF2E3A] flex items-center justify-center transition cursor-pointer" aria-label="Tutup daftar tema">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-                <span class="font-heading font-bold text-slate-900">Koleksi Tema Undangan</span>
-            </div>
-        </div>
-
-        <div class="theme-sheet-scroll-body">
 
         <!-- ================= 10 TEMA BASIC (GRATIS) ================= -->
         <div id="section-basic" class="mb-20">
@@ -653,8 +604,6 @@
                 @endforeach
             </div>
         </div>
-
-        </div>
     </div>
 </div>
 
@@ -688,174 +637,7 @@ function filterCategory(category) {
         secPremium.style.display = 'block';
         btnAll.classList.add('is-active');
     }
-
-    // Ensure bottom sheet is visible/expanded when filter button is tapped on smartphone
-    if (window.innerWidth < 768 && typeof window.setThemeSheetState === 'function') {
-        const sheetEl = document.getElementById('themeCatalogSheet');
-        if (sheetEl && sheetEl.classList.contains('state-closed')) {
-            window.setThemeSheetState('collapsed');
-        }
-        const bodyEl = sheetEl ? sheetEl.querySelector('.theme-sheet-scroll-body') : null;
-        if (bodyEl) bodyEl.scrollTop = 0;
-    }
 }
-
-// Floating Draggable Bottom Sheet Controller for Theme Catalog (Smartphone Only)
-(function () {
-    const MOBILE_MAX_WIDTH = 767;
-    const sheet = document.getElementById('themeCatalogSheet');
-    const overlay = document.getElementById('themeSheetOverlay');
-    const handle = document.getElementById('themeSheetHandle');
-    const closeBtn = document.getElementById('themeSheetClose');
-    const reopenBar = document.getElementById('themeSheetReopenBar');
-    const reopenBtn = document.getElementById('themeSheetReopenBtn');
-
-    if (!sheet || !overlay || !handle) return;
-
-    let currentState = 'collapsed'; // 'expanded' | 'collapsed' | 'closed'
-    let isDragging = false;
-    let dragMoved = false;
-    let startY = 0;
-    let deltaY = 0;
-    let baseY = 0;
-
-    function isMobile() {
-        return window.innerWidth <= MOBILE_MAX_WIDTH;
-    }
-
-    function getCollapsedY() {
-        return Math.round(sheet.offsetHeight * 0.58);
-    }
-
-    function setThemeSheetState(state) {
-        if (!isMobile()) {
-            sheet.style.transform = '';
-            sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
-            overlay.classList.remove('is-open');
-            if (reopenBar) reopenBar.classList.add('hidden');
-            return;
-        }
-
-        currentState = state;
-        sheet.style.transform = '';
-        sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
-
-        if (state === 'expanded') {
-            sheet.classList.add('state-expanded');
-            overlay.classList.add('is-open');
-            if (reopenBar) reopenBar.classList.add('hidden');
-        } else if (state === 'collapsed') {
-            sheet.classList.add('state-collapsed');
-            overlay.classList.remove('is-open');
-            if (reopenBar) reopenBar.classList.add('hidden');
-        } else {
-            sheet.classList.add('state-closed');
-            overlay.classList.remove('is-open');
-            if (reopenBar) reopenBar.classList.remove('hidden');
-        }
-    }
-
-    window.setThemeSheetState = setThemeSheetState;
-
-    function beginDrag(y) {
-        if (!isMobile()) return;
-        isDragging = true;
-        dragMoved = false;
-        startY = y;
-        deltaY = 0;
-        baseY = currentState === 'collapsed' ? getCollapsedY() : 0;
-        sheet.classList.add('is-dragging');
-    }
-
-    function moveDrag(y) {
-        if (!isDragging || !isMobile()) return;
-        const diff = y - startY;
-        if (Math.abs(diff) > 4) dragMoved = true;
-        deltaY = diff;
-        const maxTranslate = sheet.offsetHeight;
-        const nextY = Math.max(0, Math.min(maxTranslate, baseY + deltaY));
-        sheet.style.transform = 'translateY(' + nextY + 'px)';
-    }
-
-    function finishDrag() {
-        if (!isDragging || !isMobile()) return;
-        isDragging = false;
-        sheet.classList.remove('is-dragging');
-
-        if (!dragMoved) {
-            setThemeSheetState(currentState === 'expanded' ? 'collapsed' : 'expanded');
-            return;
-        }
-
-        const finalY = baseY + deltaY;
-        const collapsedY = getCollapsedY();
-        const closeThreshold = Math.round(sheet.offsetHeight * 0.80);
-
-        if (finalY > closeThreshold) {
-            setThemeSheetState('closed');
-        } else if (finalY > collapsedY * 0.55) {
-            setThemeSheetState('collapsed');
-        } else {
-            setThemeSheetState('expanded');
-        }
-    }
-
-    handle.addEventListener('touchstart', function (e) {
-        if (e.target.closest('#themeSheetClose')) return;
-        if (e.touches.length === 1) beginDrag(e.touches[0].clientY);
-    }, { passive: true });
-
-    window.addEventListener('touchmove', function (e) {
-        if (isDragging && e.touches.length === 1) moveDrag(e.touches[0].clientY);
-    }, { passive: true });
-
-    window.addEventListener('touchend', finishDrag);
-
-    handle.addEventListener('mousedown', function (e) {
-        if (e.target.closest('#themeSheetClose')) return;
-        beginDrag(e.clientY);
-    });
-
-    window.addEventListener('mousemove', function (e) {
-        if (isDragging) moveDrag(e.clientY);
-    });
-
-    window.addEventListener('mouseup', finishDrag);
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', function () {
-            setThemeSheetState('closed');
-        });
-    }
-
-    overlay.addEventListener('click', function () {
-        setThemeSheetState('collapsed');
-    });
-
-    if (reopenBtn) {
-        reopenBtn.addEventListener('click', function () {
-            setThemeSheetState('expanded');
-        });
-    }
-
-    window.addEventListener('resize', function () {
-        if (!isMobile()) {
-            setThemeSheetState('collapsed');
-        } else if (
-            !sheet.classList.contains('state-expanded') &&
-            !sheet.classList.contains('state-collapsed') &&
-            !sheet.classList.contains('state-closed')
-        ) {
-            setThemeSheetState('collapsed');
-        }
-    });
-
-    document.addEventListener('DOMContentLoaded', function () {
-        if (isMobile()) {
-            setThemeSheetState('collapsed');
-        }
-    });
-})();
 
 // Close modal on Escape key
 document.addEventListener('keydown', function(e) {
@@ -1024,9 +806,14 @@ document.addEventListener('keydown', function(e) {
         </div>
 
         <!-- Bottom Navigation Controls -->
-        <div class="absolute bottom-3 left-0 right-0 z-20 px-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <!-- Quick Zone Jump Pills -->
-            <div class="pointer-events-auto flex flex-wrap items-center gap-1 p-1.5 rounded-full border" style="background-color: rgba(15,23,42,0.85); border-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px);">
+        <div class="absolute bottom-3 left-0 right-0 z-20 px-2.5 sm:px-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pointer-events-none">
+            <!-- Analog Joystick (Smartphone Only) -->
+            <div id="museum-joystick" class="pointer-events-auto" aria-label="Analog Gerak">
+                <div id="museum-joystick-knob"></div>
+            </div>
+
+            <!-- Quick Zone Jump Pills (Scrollable single row on mobile, wrap on desktop) -->
+            <div id="museum-zone-pills" class="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full border" style="background-color: rgba(15,23,42,0.85); border-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px);">
                 <button type="button" onclick="museumGoZone('outside')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold text-white hover:bg-white/15 cursor-pointer">🏛️ Depan</button>
                 <button type="button" onclick="museumGoZone('entrance')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold text-white hover:bg-white/15 cursor-pointer">🚪 Lorong</button>
                 <button type="button" onclick="museumGoZone('about')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold hover:bg-white/15 cursor-pointer" style="color: #fde68a;">📜 Tentang</button>
@@ -1037,10 +824,11 @@ document.addEventListener('keydown', function(e) {
                 <button type="button" onclick="museumGoZone('photobooth')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold hover:bg-white/15 cursor-pointer" style="color: #fda4af;">📸 Photobooth</button>
                 <button type="button" onclick="museumGoZone('rooftop')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold hover:bg-white/15 cursor-pointer" style="color: #fef08a;">☕ Rooftop</button>
                 <button type="button" onclick="museumGoZone('stands')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold hover:bg-white/15 cursor-pointer" style="color: #fdba74;">🍜 Stand</button>
+                <button type="button" onclick="museumGoZone('rusun')" class="px-2 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold hover:bg-white/15 cursor-pointer" style="color: #fde68a;">🏢 Rusun</button>
             </div>
 
-            <!-- Walk Controls -->
-            <div class="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full border" style="background-color: rgba(15,23,42,0.85); border-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px);">
+            <!-- Walk D-Pad Controls (Desktop Only) -->
+            <div id="museum-dpad" class="pointer-events-auto items-center gap-1 p-1.5 rounded-full border" style="background-color: rgba(15,23,42,0.85); border-color: rgba(255,255,255,0.14); backdrop-filter: blur(8px);">
                 <button type="button" data-mwalk="left" aria-label="Geser Kiri" class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center touch-none cursor-pointer" style="background-color: rgba(255,255,255,0.14);">◀</button>
                 <button type="button" data-mwalk="forward" aria-label="Maju" class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center touch-none cursor-pointer" style="background-color: rgba(255,255,255,0.14);">▲</button>
                 <button type="button" data-mwalk="backward" aria-label="Mundur" class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center touch-none cursor-pointer" style="background-color: rgba(255,255,255,0.14);">▼</button>
@@ -1071,6 +859,13 @@ document.addEventListener('keydown', function(e) {
     var mPhotoBoothHits = [];
     var mFountainArcs = [];
     var mVendor = null;
+    var mBoomGate = null;
+    var mRusunDoors = null;
+    var mRusunBalcDoors = [];
+    var mRoom311Door = null;
+    var rsX = -38.4, rsSc = 1.30, rsZ = -26.30 - 7.90 * rsSc;
+    var rsFloor = 1;
+    var rsStair = null;
     var mCats = [];
     var lastZoneHint = '';
     var fotokitaUrl = 'https://studio-fotokita.zoema.web.id/';
@@ -1136,6 +931,7 @@ document.addEventListener('keydown', function(e) {
     var camPitch = -0.02;
     var targetPitch = -0.02;
     var walkState = { forward: false, backward: false, left: false, right: false };
+    var joyVec = { x: 0, y: 0 };
 
     /* ===== PROCEDURAL TEXTURES (ANTI WHITE-OUT, DETAIL TINGGI) ===== */
     function makeMarbleTileTex(c1, c2, grout, repeatX, repeatY) {
@@ -1500,15 +1296,17 @@ document.addEventListener('keydown', function(e) {
     /* ===== BUILD COMPLEX MULTI-ROOM MUSEUM + GARDEN ===== */
     function initMuseumScene() {
         if (mInitialized || typeof THREE === 'undefined' || !canvasEl) return;
+        var isLowMobile = (window.innerWidth < 640);
         try {
-            mRenderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, powerPreference: 'high-performance' });
+            mRenderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: !isLowMobile, powerPreference: 'high-performance' });
         } catch (err) {
             if (zoneLabelEl) zoneLabelEl.textContent = 'WebGL tidak tersedia di perangkat ini';
             return;
         }
         mInitialized = true;
 
-        mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        var maxDpr = (window.innerWidth < 768) ? 1.25 : 1.5;
+        mRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
         mRenderer.setSize(canvasEl.clientWidth, canvasEl.clientHeight, false);
         mRenderer.outputEncoding = THREE.sRGBEncoding;
         mRenderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1518,7 +1316,7 @@ document.addEventListener('keydown', function(e) {
         mScene.background = new THREE.Color(0x7dd3fc);
         mScene.fog = new THREE.Fog(0xbae6fd, 32, 74);
 
-        mCamera = new THREE.PerspectiveCamera(58, canvasEl.clientWidth / Math.max(1, canvasEl.clientHeight), 0.1, 120);
+        mCamera = new THREE.PerspectiveCamera(58, canvasEl.clientWidth / Math.max(1, canvasEl.clientHeight), 0.1, 92);
 
         // Pencahayaan hangat & seimbang (tidak memutihkan ruangan!)
         mScene.add(new THREE.AmbientLight(0xfff4e6, 0.44));
@@ -1840,17 +1638,18 @@ document.addEventListener('keydown', function(e) {
         }
 
         // Dinding depan aula (lubang pintu lorong x: -2.8 .. +2.8)
+        var atriumTopMat = new THREE.MeshStandardMaterial({ color: 0xe8dfd2, roughness: 0.82 });
         var atFrontL = new THREE.Mesh(new THREE.BoxGeometry(4.4, 5.5, 0.3), atriumWallMat); atFrontL.position.set(-4.9, 2.7, 3.5);
         var atFrontR = atFrontL.clone(); atFrontR.position.x = 4.9;
-        var atFrontTop = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.3, 0.3), atriumWallMat); atFrontTop.position.set(0, 4.8, 3.5);
-        // Dinding belakang aula (lubang pintu Taman Luar x: -3.0 .. +3.0)
+        var atFrontTop = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.3, 0.3), atriumTopMat); atFrontTop.position.set(0, 4.8, 3.5);
+        // Dinding belakang aula (lubang pintu Taman Luar x: -2.9 .. +2.9, dipotong pas bebas Z-fighting!)
         var atBackL = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.5, 0.3), atriumWallMat); atBackL.position.set(-5.0, 2.7, -15.5);
         var atBackR = atBackL.clone(); atBackR.position.x = 5.0;
-        var atBackTop = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.25, 0.3), atriumWallMat); atBackTop.position.set(0, 4.82, -15.5);
-        // Dinding kiri aula (lubang ke Ruang Basic z: -8.0 .. -4.0)
+        var atBackTop = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.25, 0.3), atriumTopMat); atBackTop.position.set(0, 4.82, -15.5);
+        // Dinding kiri aula (lubang ke Ruang Basic z: -8.0 .. -4.0, dipotong pas bebas Z-fighting!)
         var atLeftF = new THREE.Mesh(new THREE.BoxGeometry(0.32, 5.5, 7.6), atriumWallMat); atLeftF.position.set(-7.0, 2.7, -0.2);
         var atLeftB = new THREE.Mesh(new THREE.BoxGeometry(0.32, 5.5, 7.6), atriumWallMat); atLeftB.position.set(-7.0, 2.7, -11.8);
-        var atLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.5, 4.2), atriumWallMat); atLeftTop.position.set(-7.0, 4.7, -6.0);
+        var atLeftTop = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.5, 4.0), atriumTopMat); atLeftTop.position.set(-7.0, 4.7, -6.0);
         // Dinding kanan aula (lubang ke Ruang Premium z: -8.0 .. -4.0)
         var atRightF = atLeftF.clone(); atRightF.position.x = 7.0;
         var atRightB = atLeftB.clone(); atRightB.position.x = 7.0;
@@ -2518,37 +2317,106 @@ document.addEventListener('keydown', function(e) {
         var sengFrameMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.48, metalness: 0.35 });
         var fcPaveMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.82 });
         var fcWalkMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.86 });
-        var fcRoadMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.88 });
+        function makeAsphaltMat(rx, ry) {
+            var ac = document.createElement('canvas'); ac.width = 256; ac.height = 256;
+            var actx = ac.getContext('2d');
+            actx.fillStyle = '#5e6670'; actx.fillRect(0, 0, 256, 256);
+            var aSeed = 4219;
+            function aRnd() { aSeed = (aSeed * 16807) % 2147483647; return (aSeed - 1) / 2147483646; }
+            var tones = ['#495059', '#535b64', '#69727c', '#77808b', '#414851'];
+            for (var i = 0; i < 4800; i++) {
+                actx.fillStyle = tones[i % tones.length];
+                var sz = 1 + (i % 3 === 0 ? 1.6 : 0.9);
+                actx.fillRect(aRnd() * 256, aRnd() * 256, sz, sz);
+            }
+            var at = new THREE.CanvasTexture(ac);
+            at.wrapS = at.wrapT = THREE.RepeatWrapping;
+            at.repeat.set(rx || 2, ry || 12);
+            at.encoding = THREE.sRGBEncoding;
+            return new THREE.MeshStandardMaterial({ map: at, roughness: 0.94, metalness: 0.04 });
+        }
+        var fcRoadMat = makeAsphaltMat(11, 3);
         var fcWoodMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.65 });
         var fcHedgeMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.86, flatShading: true });
 
-        // Lantai area stand = RUMPUT alami, hanya jalan kecil 2.0m di tengah (tanpa semen penuh!)
-        var fcWalk = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.05, 37.4), fcWalkMat);
-        fcWalk.position.set(fcX, -0.005, -4.0);
-        // Jalan 1 abu-abu DIPERLEBAR (4.8m, x: -40.8 .. -36.0) di sebelah kanan area stand
-        var jalan1 = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.05, 44.6), fcRoadMat);
-        jalan1.position.set(-38.4, -0.02, -4.0);
-        // Pagar beton pendek belang kuning-hitam di tepi kiri & kanan Jalan 1
-        var hzCanvas = document.createElement('canvas'); hzCanvas.width = 128; hzCanvas.height = 32;
-        var hzCtx = hzCanvas.getContext('2d');
-        for (var hi = 0; hi < 4; hi++) {
-            hzCtx.fillStyle = hi % 2 === 0 ? '#facc15' : '#18181b';
-            hzCtx.fillRect(hi * 32, 0, 32, 32);
+        // Lantai area stand = RUMPUT alami, hanya jalan kecil 2.0m di tengah (dipotong pas ke rusunRoad di z = -20.1!)
+        var fcWalk = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.05, 34.8), fcWalkMat);
+        fcWalk.position.set(fcX, -0.005, -2.7);
+        // Jalan 1 aspal gelap DIPERLEBAR (4.8m, x: -40.8 .. -36.0) — dipotong pas di antara jalan depan & jalan Rusunawa!
+        var jalan1 = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.05, 34.8), makeAsphaltMat(2, 14));
+        jalan1.position.set(-38.4, -0.02, -2.7);
+        // Helper tekstur pagar beton pendek kuning-hitam agar ukuran belang konsisten di semua panjang
+        function makeHazardMat(segLen) {
+            var hc = document.createElement('canvas'); hc.width = 128; hc.height = 32;
+            var hctx = hc.getContext('2d');
+            for (var hi = 0; hi < 4; hi++) {
+                hctx.fillStyle = hi % 2 === 0 ? '#facc15' : '#18181b';
+                hctx.fillRect(hi * 32, 0, 32, 32);
+            }
+            var ht = new THREE.CanvasTexture(hc);
+            ht.wrapS = THREE.RepeatWrapping; ht.wrapT = THREE.ClampToEdgeWrapping;
+            ht.repeat.set(Math.max(1, Math.round(segLen / 2.6)), 1); ht.encoding = THREE.sRGBEncoding;
+            return new THREE.MeshStandardMaterial({ map: ht, roughness: 0.72 });
         }
-        var hzTex = new THREE.CanvasTexture(hzCanvas);
-        hzTex.wrapS = THREE.RepeatWrapping; hzTex.wrapT = THREE.ClampToEdgeWrapping;
-        hzTex.repeat.set(14, 1); hzTex.encoding = THREE.sRGBEncoding;
-        var hzMat = new THREE.MeshStandardMaterial({ map: hzTex, roughness: 0.72 });
-        var curbRoadL = new THREE.Mesh(new THREE.BoxGeometry(37.0, 0.34, 0.24), hzMat);
-        curbRoadL.position.set(-40.72, 0.17, -4.0); curbRoadL.rotation.y = Math.PI / 2;
-        var curbRoadR = new THREE.Mesh(new THREE.BoxGeometry(37.0, 0.34, 0.24), hzMat);
-        curbRoadR.position.set(-36.08, 0.17, -4.0); curbRoadR.rotation.y = Math.PI / 2;
-        // Penghubung depan & belakang (dipotong pas tanpa tumpang-tindih!)
-        var frontConnMid  = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.05, 3.6), walkMatH); frontConnMid.position.set(-31.65, -0.02, 16.5);
-        var frontConnWest = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.05, 3.6), walkMatH); frontConnWest.position.set(-44.9, -0.02, 16.5);
-        var backConnMid   = new THREE.Mesh(new THREE.BoxGeometry(8.7, 0.05, 3.6), walkMatH); backConnMid.position.set(-31.65, -0.02, -24.5);
-        var backConnWest  = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.05, 3.6), walkMatH); backConnWest.position.set(-44.9, -0.02, -24.5);
-        mScene.add(fcWalk, jalan1, curbRoadL, curbRoadR, frontConnMid, frontConnWest, backConnMid, backConnWest);
+        var hzMat = makeHazardMat(34.6);
+        var curbRoadL = new THREE.Mesh(new THREE.BoxGeometry(34.6, 0.34, 0.24), hzMat);
+        curbRoadL.position.set(-40.72, 0.17, -2.8); curbRoadL.rotation.y = Math.PI / 2;
+        var curbRoadR = new THREE.Mesh(new THREE.BoxGeometry(34.6, 0.34, 0.24), hzMat);
+        curbRoadR.position.set(-36.08, 0.17, -2.8); curbRoadR.rotation.y = Math.PI / 2;
+        // ===== PORTAL BESI KUNING BELANG HITAM DI DEPAN JALAN (x: -40.72 .. -36.08, z = 14.3) =====
+        var bgGrp = new THREE.Group();
+        var bgStoneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+        var bgBodyMat  = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.45, metalness: 0.35 });
+        var bgYelMat   = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.32, metalness: 0.22 });
+        var bgBlkMat   = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.42, metalness: 0.25 });
+        var bgMetMat   = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.75 });
+        // Dudukan beton kiri & kanan + kotak motor portal (kiri dekat Pos Satpam)
+        var bgBaseL = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.22, 0.72), bgStoneMat); bgBaseL.position.set(-40.72, 0.11, 14.3);
+        var bgBaseR = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.56), bgStoneMat); bgBaseR.position.set(-36.08, 0.11, 14.3);
+        var bgBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.06, 0.38), bgBodyMat); bgBox.position.set(-40.72, 0.75, 14.3);
+        var bgHead = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.38, 16), bgBodyMat);
+        bgHead.rotation.x = Math.PI / 2; bgHead.position.set(-40.72, 1.24, 14.3);
+        var bgLock = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.04, 8), bgMetMat);
+        bgLock.rotation.x = Math.PI / 2; bgLock.position.set(-40.62, 0.80, 14.50);
+        // Palang portal besi bulat kuning belang hitam (8 segmen tegas + pivot otomatis naik saat didekati!)
+        var boomPivot = new THREE.Group();
+        boomPivot.position.set(-40.72, 1.24, 14.3);
+        var boomLen = 4.92, segN = 8, segLen = boomLen / segN;
+        for (var bi = 0; bi < segN; bi++) {
+            var seg = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, segLen, 14), bi % 2 === 0 ? bgBlkMat : bgYelMat);
+            seg.rotation.z = Math.PI / 2;
+            seg.position.set((bi + 0.5) * segLen, 0, 0);
+            boomPivot.add(seg);
+        }
+        var boomCap = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), bgYelMat);
+        boomCap.position.set(boomLen, 0, 0); boomPivot.add(boomCap);
+        var boomHub = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.44, 12), bgBlkMat);
+        boomHub.rotation.x = Math.PI / 2; boomPivot.add(boomHub);
+        boomPivot.rotation.z = 0.58; // Sudut miring terbuka persis seperti contoh foto!
+        // Tiang lampu bollard pendek di sisi kanan jalan
+        var blPost = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.02, 0.14), bgBodyMat); blPost.position.set(-36.08, 0.73, 14.3);
+        var blLamp = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.28, 0.20), lampGlowMat); blLamp.position.set(-36.08, 1.38, 14.3);
+        var blCap  = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.28), bgBodyMat); blCap.position.set(-36.08, 1.55, 14.3);
+        bgGrp.add(bgBaseL, bgBaseR, bgBox, bgHead, bgLock, boomPivot, blPost, blLamp, blCap);
+        mScene.add(bgGrp);
+        mBoomGate = { pivot: boomPivot, x: -38.4, z: 14.3, ang: 0.58 };
+        // Penghubung depan + SATU jalan semen mulus di depan Rusunawa (tidak nimpa jalan tengah!)
+        var frontConnAll  = new THREE.Mesh(new THREE.BoxGeometry(21.7, 0.05, 3.6), walkMatH); frontConnAll.position.set(-38.15, -0.02, 16.5);
+        var rusunRoad = new THREE.Mesh(new THREE.BoxGeometry(26.5, 0.05, 6.2), fcRoadMat);
+        rusunRoad.position.set(-40.55, -0.02, -23.2);
+        // Pagar beton pendek belang kuning-hitam menyambung rapi di tepi selatan jalan depan Rusunawa
+        function addHorizCurb(x1, x2, zPos) {
+            var ln = Math.abs(x2 - x1);
+            var cb = new THREE.Mesh(new THREE.BoxGeometry(ln, 0.34, 0.24), makeHazardMat(ln));
+            cb.position.set((x1 + x2) / 2, 0.17, zPos);
+            mScene.add(cb);
+        }
+        // Sisi selatan saja (menyambung dari ujung curbRoadL & curbRoadR — tidak di depan Rusunawa!)
+        addHorizCurb(-53.80, -49.00, -20.02);
+        addHorizCurb(-47.00, -40.72, -20.02);
+        addHorizCurb(-36.08, -32.45, -20.02);
+        addHorizCurb(-30.85, -27.30, -20.02);
+        mScene.add(fcWalk, jalan1, curbRoadL, curbRoadR, frontConnAll, rusunRoad);
 
         // Helper 1 unit Stand Jualan Seng (diperbesar: 2.55 x 1.90 x 2.95m, variasi oranye/merah tua/navy tua!)
         function addZincStand(sx, sz, rotY, title, subText, colorKey) {
@@ -2667,7 +2535,10 @@ document.addEventListener('keydown', function(e) {
             t.encoding = THREE.sRGBEncoding;
             return t;
         }
-        var stnPadTopMat   = new THREE.MeshStandardMaterial({ color: 0xefe5c8, roughness: 0.84 });
+        var stnPadCerTex   = makeCeramicTileTex('#f2ebdc', '#eae1ce', '#bfb198', 1, 1);
+        stnPadCerTex.wrapS = stnPadCerTex.wrapT = THREE.RepeatWrapping;
+        stnPadCerTex.repeat.set(1.25, 1.25);
+        var stnPadTopMat   = new THREE.MeshStandardMaterial({ map: stnPadCerTex, roughness: 0.42 });
         var stnPadCurbMat  = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.90 });
         var stnPathMat     = new THREE.MeshStandardMaterial({ color: 0xe6d9b5, roughness: 0.86 });
         var stnLegCerMat   = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#efe3ce', '#e5d6bc', '#a89274', 2, 2), roughness: 0.38 });
@@ -2676,16 +2547,34 @@ document.addEventListener('keydown', function(e) {
         var stnBenchCerMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f1f5f9', '#e6ecf2', '#94a3b8', 1, 4), roughness: 0.30 });
         var stnStoolCerMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f1f5f9', '#e6ecf2', '#94a3b8', 2, 1), roughness: 0.30 });
 
-        // Jalur krem memanjang lurus menghubungkan ke-3 pad bundar dari jalan depan sampai jalan belakang (bebas Z-fighting!)
-        var stnStrip = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 37.4), stnPathMat);
-        stnStrip.position.set(sgX, -0.015, -4.0);
+        // Helper bentuk persegi panjang dengan sudut diagonal (chamfer)
+        function makeChamferRectShape(w, d, ch) {
+            var hw = w / 2, hd = d / 2;
+            var s = new THREE.Shape();
+            s.moveTo(-hw + ch, -hd);
+            s.lineTo( hw - ch, -hd);
+            s.lineTo( hw,      -hd + ch);
+            s.lineTo( hw,       hd - ch);
+            s.lineTo( hw - ch,  hd);
+            s.lineTo(-hw + ch,  hd);
+            s.lineTo(-hw,       hd - ch);
+            s.lineTo(-hw,      -hd + ch);
+            s.closePath();
+            return s;
+        }
+        var stnCurbGeo = new THREE.ExtrudeGeometry(makeChamferRectShape(4.20, 4.90, 0.65), { depth: 0.08, bevelEnabled: false });
+        var stnPadGeo  = new THREE.ExtrudeGeometry(makeChamferRectShape(3.96, 4.66, 0.58), { depth: 0.04, bevelEnabled: false });
+
+        // Jalur krem memanjang lurus menghubungkan ke-3 pad dari jalan depan sampai jalan belakang (bebas Z-fighting!)
+        var stnStrip = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 34.8), stnPathMat);
+        stnStrip.position.set(sgX, -0.015, -2.7);
         mScene.add(stnStrip);
 
         function addStoneGardenSet(sx, sz) {
             var sg = new THREE.Group(); sg.position.set(sx, 0, sz);
-            // Bantalan BUNDAR krem lebih besar dengan pinggiran batu gelap (tanpa Z-fighting!)
-            var curb = new THREE.Mesh(new THREE.CylinderGeometry(2.56, 2.60, 0.08, 32), stnPadCurbMat); curb.position.y = 0.04;
-            var pad  = new THREE.Mesh(new THREE.CylinderGeometry(2.46, 2.46, 0.04, 32), stnPadTopMat); pad.position.y = 0.10;
+            // Bantalan persegi panjang bersudut diagonal + lantai keramik (bukan bulat, bebas Z-fighting!)
+            var curb = new THREE.Mesh(stnCurbGeo, stnPadCurbMat); curb.rotation.x = -Math.PI / 2; curb.position.y = 0.00;
+            var pad  = new THREE.Mesh(stnPadGeo, stnPadTopMat);   pad.rotation.x  = -Math.PI / 2; pad.position.y  = 0.08;
             // Meja KERAMIK PERSEGI PANJANG lebih besar di atas kaki keramik krem
             var ped = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.64, 0.96), stnLegCerMat); ped.position.y = 0.44;
             var tableTop = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.11, 1.84), stnTopCerMat); tableTop.position.y = 0.815;
@@ -2854,6 +2743,960 @@ document.addEventListener('keydown', function(e) {
         });
         secGrp.add(spCementApron, spFloor, spFloorTop, spBackWall, spPartition, spLeftWall, spRightWall, spWinBackFrame, spWinBack, spWinSide, spWinBar, spWinMul, spCrown, spCeiling, spRightCol, spHeader, spTiltCol, spFrontGlass, spCounter, spRailTop, spRailBot, spLogo, spDoorFrame, spDoor, spDoorHandle, spDeskTop, spDeskLegL, spDeskLegR, spMonStand, spMon, spChairSeat, spChairBack, spChairLeg);
         mScene.add(secGrp);
+
+        /* ===== 4E. GEDUNG RUSUNAWA 3 LANTAI & TEMPAT PARKIR KAYU KECIL (BELAKANG STAND & TAMAN) ===== */
+        var rsGrp = new THREE.Group();
+        rsGrp.position.set(rsX, 0, rsZ);
+        rsGrp.scale.set(rsSc, 1, rsSc);
+        var rsBaseWallMat = new THREE.MeshStandardMaterial({ color: 0xd8c8a2, roughness: 0.78 }); // Lantai 1 pasir/khaki
+        var rsUpperWallMat = new THREE.MeshStandardMaterial({ color: 0xf3e7be, roughness: 0.76 }); // Lantai 2 & 3 krem hangat
+        var rsSlabMat = new THREE.MeshStandardMaterial({ color: 0xfaf3dc, roughness: 0.68 });
+        var rsPlinthMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
+        var rsDoorMat = new THREE.MeshStandardMaterial({ color: 0x4a3225, roughness: 0.65 });
+        var rsIronMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.50, metalness: 0.35 });
+        var rsWinFrameMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+        var rsGlassMat = new THREE.MeshStandardMaterial({ color: 0x0f2547, emissive: 0x091529, emissiveIntensity: 0.18, roughness: 0.14, metalness: 0.42, transparent: true, opacity: 0.90 });
+        // Tekstur genteng coklat tua
+        var rfC = document.createElement('canvas'); rfC.width = 128; rfC.height = 128;
+        var rfCtx = rfC.getContext('2d');
+        rfCtx.fillStyle = '#5c3329'; rfCtx.fillRect(0, 0, 128, 128);
+        for (var rr = 0; rr < 8; rr++) {
+            rfCtx.fillStyle = rr % 2 === 0 ? '#6e3d31' : '#4f2b22';
+            rfCtx.fillRect(0, rr * 16, 128, 14);
+            rfCtx.strokeStyle = '#3b1e17'; rfCtx.lineWidth = 2;
+            rfCtx.beginPath(); rfCtx.moveTo(0, rr * 16 + 15); rfCtx.lineTo(128, rr * 16 + 15); rfCtx.stroke();
+        }
+        var rfTex = new THREE.CanvasTexture(rfC);
+        rfTex.wrapS = rfTex.wrapT = THREE.RepeatWrapping; rfTex.repeat.set(8, 3); rfTex.encoding = THREE.sRGBEncoding;
+        var rsRoofMat = new THREE.MeshStandardMaterial({ map: rfTex, roughness: 0.78, side: THREE.DoubleSide });
+        // Pelat aspal depan Rusunawa (menyambung mulus tanpa sambungan nimpa ke jalan rusunRoad!)
+        var rsApron = new THREE.Mesh(new THREE.BoxGeometry(27.0, 0.05, 3.2), makeAsphaltMat(11, 1.5));
+        rsApron.position.set(0, -0.02, 6.3);
+        rsGrp.add(rsApron);
+
+        // Badan bangunan utama 3 lantai BERONGGA (27.0 x 10.76 x 9.4) agar bisa dimasuki!
+        var rsIntWallMat = new THREE.MeshStandardMaterial({ color: 0xf6f2e6, roughness: 0.84 });
+        var rsPlinth = new THREE.Mesh(new THREE.BoxGeometry(27.4, 0.42, 9.8), rsPlinthMat); rsPlinth.position.y = 0.21;
+        var rsEave = new THREE.Mesh(new THREE.BoxGeometry(28.2, 0.68, 10.3), rsSlabMat); rsEave.position.y = 11.44;
+        rsGrp.add(rsPlinth, rsEave);
+
+        // Helper dinding luar + lapisan dalam krem bersih agar interior rapi & terang
+        function addRsOuterWall(w, h, d, x, y, z, outMat, inOffX, inOffZ) {
+            var wm = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), outMat);
+            wm.position.set(x, y, z);
+            rsGrp.add(wm);
+            if (inOffX || inOffZ) {
+                var iw = new THREE.Mesh(
+                    new THREE.BoxGeometry(inOffX ? 0.02 : Math.max(0.1, w - 0.06), Math.max(0.1, h - 0.04), inOffZ ? 0.02 : Math.max(0.1, d - 0.06)),
+                    rsIntWallMat
+                );
+                iw.position.set(x + (inOffX || 0), y, z + (inOffZ || 0));
+                rsGrp.add(iw);
+            }
+        }
+        // Dinding keliling Lantai 1 (y: 0.42..3.82, bukaan pintu depan lebar x: -1.55..+1.55, y: 0.44..3.10)
+        addRsOuterWall(11.95, 3.40, 0.22, -7.525, 2.12,  4.59, rsBaseWallMat, 0, -0.12);
+        addRsOuterWall(11.95, 3.40, 0.22,  7.525, 2.12,  4.59, rsBaseWallMat, 0, -0.12);
+        addRsOuterWall( 3.10, 0.72, 0.22,  0.000, 3.46,  4.59, rsBaseWallMat, 0, -0.12);
+        addRsOuterWall(27.00, 3.40, 0.22,  0.000, 2.12, -4.59, rsBaseWallMat, 0,  0.12);
+        addRsOuterWall( 0.22, 3.40, 8.96, -13.39, 2.12,  0.00, rsBaseWallMat,  0.12, 0);
+        addRsOuterWall( 0.22, 3.40, 8.96,  13.39, 2.12,  0.00, rsBaseWallMat, -0.12, 0);
+        // Dinding keliling Lantai 2 (y: 4.16..7.46) & Lantai 3 (y: 7.80..11.10) — tengah dibuka lebar (x: -1.35..+1.35 pintu jalan keluar ke teras!)
+        [4.16, 7.80].forEach(function(fy, fi2) {
+            var wy = fy + 1.65;
+            if (fi2 === 1) {
+                // Lantai 3 selatan kiri: buka lubang jendela Kamar 3.11 (x: -8.90..-7.90, y: fy+0.82..fy+2.14) agar transparan tembus pandang keluar!
+                addRsOuterWall( 4.60, 3.30, 0.22, -11.20, wy, 4.59, rsUpperWallMat, 0, -0.12);
+                addRsOuterWall( 4.80, 3.30, 0.22,  -5.50, wy, 4.59, rsUpperWallMat, 0, -0.12);
+                addRsOuterWall( 1.00, 0.82, 0.22,  -8.40, fy + 0.41, 4.59, rsUpperWallMat, 0, -0.12);
+                addRsOuterWall( 1.00, 1.16, 0.22,  -8.40, fy + 2.72, 4.59, rsUpperWallMat, 0, -0.12);
+            } else {
+                addRsOuterWall(10.40, 3.30, 0.22, -8.30, wy, 4.59, rsUpperWallMat, 0, -0.12);
+            }
+            addRsOuterWall(10.40, 3.30, 0.22,  8.30, wy, 4.59, rsUpperWallMat, 0, -0.12);
+            addRsOuterWall( 6.20, 0.44, 0.22,  0.00, fy + 3.08, 4.59, rsUpperWallMat, 0, -0.12);
+            // Ambang bawah hanya kiri & kanan agar tengah x: -1.35..+1.35 bisa dilewati keluar ke balkon!
+            addRsOuterWall( 1.75, 0.42, 0.22, -2.225, fy + 0.21, 4.59, rsUpperWallMat, 0, -0.12);
+            addRsOuterWall( 1.75, 0.42, 0.22,  2.225, fy + 0.21, 4.59, rsUpperWallMat, 0, -0.12);
+            addRsOuterWall(27.00, 3.30, 0.22,  0.00, wy, -4.59, rsUpperWallMat, 0,  0.12);
+            addRsOuterWall( 0.22, 3.30, 8.96, -13.39, wy, 0.00, rsUpperWallMat,  0.12, 0);
+            addRsOuterWall( 0.22, 3.30, 8.96,  13.39, wy, 0.00, rsUpperWallMat, -0.12, 0);
+        });
+
+        // Lantai keramik interior Lantai 1, 2, 3 + pelat lantai dengan LUBANG TANGGA U-TURN KIRI & KANAN (sisi selatan x: ±9.70..±13.28, z: 1.15..4.48)
+        var rsLorongMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#cbd5e1', '#b8c4d4', '#94a3b8', 14, 2), roughness: 0.44 });
+        var rsKosongMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#dbeafe', '#cbd5e1', '#94a3b8', 4, 2), roughness: 0.38 });
+        var rsWcFloorMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f1f5f9', '#e2e8f0', '#cbd5e1', 2, 3), roughness: 0.36 });
+        var rsRoomBaseFloorMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55 });
+
+        function addRsFloorTiles(topY) {
+            // Lorong abu-abu penuh (x: -13.28..13.28, z: -1.25..1.15)
+            var lor = new THREE.Mesh(new THREE.BoxGeometry(26.56, 0.02, 2.40), rsLorongMat); lor.position.set(0, topY, -0.05);
+            // Area Kosong biru muda (lobi depan, x: -3.20..3.20, z: 1.15..4.48)
+            var kos = new THREE.Mesh(new THREE.BoxGeometry(6.40, 0.02, 3.33), rsKosongMat); kos.position.set(0, topY, 2.815);
+            // Lantai lorong WC kiri & kanan keramik biasa bersih (x: ±13.28..±9.70, z: -4.48..-1.25)
+            var wcFL = new THREE.Mesh(new THREE.BoxGeometry(3.58, 0.02, 3.23), rsWcFloorMat); wcFL.position.set(-11.49, topY, -2.865);
+            var wcFR = new THREE.Mesh(new THREE.BoxGeometry(3.58, 0.02, 3.23), rsWcFloorMat); wcFR.position.set( 11.49, topY, -2.865);
+            rsGrp.add(lor, kos, wcFL, wcFR);
+        }
+        // Lantai 1 dasar penuh (bawah ubin agar nol z-fighting)
+        var rsF1Base = new THREE.Mesh(new THREE.BoxGeometry(26.56, 0.02, 8.96), rsRoomBaseFloorMat);
+        rsF1Base.position.set(0, 0.415, 0); rsGrp.add(rsF1Base);
+        addRsFloorTiles(0.435);
+
+        // Pelat lantai 2 (y: 3.82..4.16) & lantai 3 (y: 7.46..7.80) berlubang presisi di shaft TANGGA (x: ±9.70..±13.28, z: 1.15..4.48)
+        [3.99, 7.63].forEach(function(sy) {
+            var topY = sy + 0.17 + 0.01;
+            // Pelat utara + koridor penuh (x: -13.5..13.5, z: -4.70..1.15)
+            var sNorth = new THREE.Mesh(new THREE.BoxGeometry(27.0, 0.34, 5.85), rsSlabMat); sNorth.position.set(0, sy, -1.775);
+            // Pelat selatan tengah (kamar x.1, x.4 + kosong + kamar x.9, x.11: x: -9.70..9.70, z: 1.15..4.70)
+            var sSouth = new THREE.Mesh(new THREE.BoxGeometry(19.4, 0.34, 3.55), rsSlabMat); sSouth.position.set(0, sy, 2.925);
+            // Penutup tipis dinding luar di tepi shaft tangga agar tampak mulus dari luar gedung
+            var rimF = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.34, 0.25), rsSlabMat); rimF.position.set(0, sy,  4.825);
+            var rimB = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.34, 0.25), rsSlabMat); rimB.position.set(0, sy, -4.825);
+            var rimL = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.34, 9.90), rsSlabMat); rimL.position.set(-13.65, sy, 0);
+            var rimR = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.34, 9.90), rsSlabMat); rimR.position.set( 13.65, sy, 0);
+            var sealFL = new THREE.Mesh(new THREE.BoxGeometry(3.80, 0.34, 0.22), rsSlabMat); sealFL.position.set(-11.60, sy, 4.59);
+            var sealFR = new THREE.Mesh(new THREE.BoxGeometry(3.80, 0.34, 0.22), rsSlabMat); sealFR.position.set( 11.60, sy, 4.59);
+            var sealSL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.34, 3.55), rsSlabMat); sealSL.position.set(-13.39, sy, 2.925);
+            var sealSR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.34, 3.55), rsSlabMat); sealSR.position.set( 13.39, sy, 2.925);
+            rsGrp.add(sNorth, sSouth, rimF, rimB, rimL, rimR, sealFL, sealFR, sealSL, sealSR);
+            addRsFloorTiles(topY);
+        });
+
+        // TERAS DEPAN BERKERAMIK PUTIH MINIMALIS + ANAK TANGGA MENYAMBUNG DEPAN, KIRI & KANAN
+        var rsWhiteCerMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f8fafc', '#eef2f6', '#cbd5e1', 6, 3), roughness: 0.35 });
+        var rsStepCerMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f8fafc', '#eef2f6', '#cbd5e1', 6, 1), roughness: 0.35 });
+        var rsUnitCerMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f8fafc', '#eef2f6', '#cbd5e1', 6, 1), roughness: 0.35 });
+        var rsTerrace = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.42, 4.30), rsPlinthMat);
+        rsTerrace.position.set(0, 0.21, 6.85);
+        var rsTerTop = new THREE.Mesh(new THREE.BoxGeometry(8.38, 0.02, 4.28), rsWhiteCerMat);
+        rsTerTop.position.set(0, 0.43, 6.85);
+        // Anak tangga keliling menyatu (depan + kiri + kanan) dengan keramik putih minimalis yang sama!
+        var rsStep1 = new THREE.Mesh(new THREE.BoxGeometry(9.12, 0.28, 4.66), rsStepCerMat); rsStep1.position.set(0, 0.14, 7.03);
+        var rsStep2 = new THREE.Mesh(new THREE.BoxGeometry(9.84, 0.14, 5.02), rsStepCerMat); rsStep2.position.set(0, 0.07, 7.21);
+        rsGrp.add(rsTerrace, rsTerTop, rsStep1, rsStep2);
+
+        // 2 Tiang kokoh kiri & kanan depan teras menyatu lurus dari Lantai 1 -> 2 -> 3 -> atap!
+        [-3.96, 3.96].forEach(function(cx) {
+            var col = new THREE.Mesh(new THREE.BoxGeometry(0.38, 10.68, 0.38), rsSlabMat);
+            col.position.set(cx, 5.78, 8.76);
+            var colBase = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.14, 0.48), rsPlinthMat);
+            colBase.position.set(cx, 0.51, 8.76);
+            var tieBeam = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.36, 4.30), rsSlabMat);
+            tieBeam.position.set(cx, 11.24, 6.85);
+            rsGrp.add(col, colBase, tieBeam);
+        });
+        // Balok depan kanopi atas + plafon & ATAP genteng coklat menutup rapat (tidak kosong lagi!)
+        var frontTopBeam = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.36, 0.38), rsSlabMat);
+        frontTopBeam.position.set(0, 11.24, 8.76);
+        var porchCeiling = new THREE.Mesh(new THREE.BoxGeometry(8.56, 0.22, 4.42), rsSlabMat);
+        porchCeiling.position.set(0, 11.33, 6.85);
+        var pRoofGeo = new THREE.BoxGeometry(8.92, 0.14, 4.74);
+        var porchRoof = new THREE.Mesh(pRoofGeo, rsRoofMat);
+        porchRoof.position.set(0, 11.88, 6.96);
+        porchRoof.rotation.x = Math.atan2(0.88, 4.55);
+        var cheekShape = new THREE.Shape();
+        cheekShape.moveTo(4.70, 11.38); cheekShape.lineTo(9.00, 11.38); cheekShape.lineTo(4.70, 12.26); cheekShape.closePath();
+        var cheekMat = rsSlabMat.clone(); cheekMat.side = THREE.DoubleSide;
+        var cheekGeo = new THREE.ShapeGeometry(cheekShape);
+        var cheekL = new THREE.Mesh(cheekGeo, cheekMat); cheekL.position.x = -4.16; cheekL.rotation.y = -Math.PI / 2;
+        var cheekR = new THREE.Mesh(cheekGeo, cheekMat); cheekR.position.x =  4.16; cheekR.rotation.y = -Math.PI / 2;
+        rsGrp.add(frontTopBeam, porchCeiling, porchRoof, cheekL, cheekR);
+
+        // Helper pagar besi hitam vertikal lurus (dipakai untuk teras unit lantai 1!)
+        function addIronRailLine(x1, z1, x2, z2, yBase) {
+            var len = Math.hypot(x2 - x1, z2 - z1);
+            var ang = Math.atan2(x2 - x1, z2 - z1);
+            var rg = new THREE.Group(); rg.position.set((x1 + x2) / 2, yBase, (z1 + z2) / 2); rg.rotation.y = ang;
+            var topR = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, len), rsIronMat); topR.position.y = 0.96; rg.add(topR);
+            var cnt = Math.max(2, Math.floor(len / 0.28));
+            for (var ri = 0; ri <= cnt; ri++) {
+                var bar = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.96, 0.035), rsIronMat);
+                bar.position.set(0, 0.48, -len / 2 + (ri / cnt) * len); rg.add(bar);
+            }
+            rsGrp.add(rg);
+        }
+
+        // TERAS UNIT KIRI & KANAN LANTAI 1 (pintu & jendela depan + pagar besi sama seperti lantai 2!)
+        [-1, 1].forEach(function(side) {
+            var xMin = side < 0 ? -13.10 : 4.95;
+            var xMax = side < 0 ? -4.95 : 13.10;
+            var cx = (xMin + xMax) / 2;
+            var tw = Math.abs(xMax - xMin);
+            var uTer = new THREE.Mesh(new THREE.BoxGeometry(tw, 0.42, 1.65), rsPlinthMat); uTer.position.set(cx, 0.21, 5.525);
+            var uTop = new THREE.Mesh(new THREE.BoxGeometry(tw - 0.04, 0.02, 1.61), rsUnitCerMat); uTop.position.set(cx, 0.43, 5.525);
+            var uStep = new THREE.Mesh(new THREE.BoxGeometry(1.40, 0.21, 0.36), rsStepCerMat); uStep.position.set(side * 9.6, 0.105, 6.53);
+            rsGrp.add(uTer, uTop, uStep);
+            // Pagar besi depan (buka celah pintu di ±9.6) & pagar samping luar
+            if (side < 0) {
+                addIronRailLine(-13.06, 6.31, -10.30, 6.31, 0.42);
+                addIronRailLine(-8.90, 6.31, -4.98, 6.31, 0.42);
+                addIronRailLine(-13.06, 4.72, -13.06, 6.31, 0.42);
+            } else {
+                addIronRailLine(4.98, 6.31, 8.90, 6.31, 0.42);
+                addIronRailLine(10.30, 6.31, 13.06, 6.31, 0.42);
+                addIronRailLine(13.06, 4.72, 13.06, 6.31, 0.42);
+            }
+        });
+
+        // Rak Sepatu Kayu Coklat Agak Tinggi di Kiri & Kanan Teras (menghadap ke samping, saling berhadapan!)
+        var srWoodDark = new THREE.MeshStandardMaterial({ color: 0x5c3820, roughness: 0.72 });
+        var srWoodShelf = new THREE.MeshStandardMaterial({ color: 0x7c4a21, roughness: 0.70 });
+        var shoeCols = [0x1e293b, 0xef4444, 0x2563eb, 0xf8fafc, 0x16a34a, 0xd97706];
+        function addShoeRack(rx, rz, rotY) {
+            var rg = new THREE.Group(); rg.position.set(rx, 0.44, rz); rg.rotation.y = rotY || 0;
+            var sideL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.92, 0.46), srWoodDark); sideL.position.set(-0.80, 0.96, 0);
+            var sideR = sideL.clone(); sideR.position.x = 0.80;
+            var backP = new THREE.Mesh(new THREE.BoxGeometry(1.68, 1.92, 0.06), srWoodDark); backP.position.set(0, 0.96, -0.20);
+            var topP  = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.08, 0.50), srWoodDark); topP.position.set(0, 1.94, 0);
+            rg.add(sideL, sideR, backP, topP);
+            // 5 tingkat ambalan rak + pasangan sepatu kecil warna-warni
+            for (var si = 0; si < 5; si++) {
+                var sy = 0.14 + si * 0.36;
+                var shelf = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.05, 0.42), srWoodShelf);
+                shelf.position.set(0, sy, 0.01); rg.add(shelf);
+                for (var sp = 0; sp < 4; sp++) {
+                    var shX = -0.58 + sp * 0.38;
+                    var sMat = new THREE.MeshStandardMaterial({ color: shoeCols[(si * 3 + sp) % shoeCols.length], roughness: 0.5 });
+                    var shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.24), sMat); shoeL.position.set(shX - 0.07, sy + 0.07, 0.05);
+                    var shoeR = shoeL.clone(); shoeR.position.x = shX + 0.07;
+                    rg.add(shoeL, shoeR);
+                }
+            }
+            rsGrp.add(rg);
+        }
+        addShoeRack(-3.46, 6.60,  Math.PI / 2); // Menghadap kanan (+X), rapi di dalam tiang
+        addShoeRack( 3.46, 6.60, -Math.PI / 2); // Menghadap kiri (-X), saling berhadapan!
+
+        // Helper jendela berkusen putih + pembagi pane
+        function addRusunWin(wx, wy, wz, ww, wh, rotY, panes) {
+            var wg = new THREE.Group(); wg.position.set(wx, wy, wz); wg.rotation.y = rotY || 0;
+            var outer = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.16, wh + 0.16, 0.08), rsWinFrameMat);
+            var glass = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, 0.10), rsGlassMat);
+            wg.add(outer, glass);
+            var pCnt = panes || 2;
+            for (var pi = 1; pi < pCnt; pi++) {
+                var mul = new THREE.Mesh(new THREE.BoxGeometry(0.06, wh, 0.12), rsWinFrameMat);
+                mul.position.x = -ww / 2 + (pi / pCnt) * ww; wg.add(mul);
+            }
+            var hBar = new THREE.Mesh(new THREE.BoxGeometry(ww, 0.06, 0.12), rsWinFrameMat);
+            hBar.position.y = wh * 0.22; wg.add(hBar);
+            rsGrp.add(wg);
+        }
+
+        // Helper balkon besi hitam vertikal
+        function addRusunBalcony(bx, by, bz, bw, bd) {
+            var bg = new THREE.Group(); bg.position.set(bx, by, bz);
+            var floor = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.22, bd), rsSlabMat); floor.position.y = -0.11;
+            var railF = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.07, 0.07), rsIronMat); railF.position.set(0, 0.96, bd / 2 - 0.04);
+            var railL = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, bd), rsIronMat); railL.position.set(-bw / 2 + 0.04, 0.96, 0);
+            var railR = railL.clone(); railR.position.x = bw / 2 - 0.04;
+            bg.add(floor, railF, railL, railR);
+            var bCnt = Math.max(4, Math.floor(bw / 0.28));
+            for (var bi = 0; bi <= bCnt; bi++) {
+                var bar = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.96, 0.035), rsIronMat);
+                bar.position.set(-bw / 2 + 0.05 + (bi / bCnt) * (bw - 0.10), 0.48, bd / 2 - 0.04);
+                bg.add(bar);
+            }
+            rsGrp.add(bg);
+        }
+
+        // Fasad DEPAN (z = +4.72) — Lantai 1: PINTU KACA LOBI OTOMATIS (BISA DIMASUKI!) + jendela & pintu unit kiri-kanan
+        var lbyTopBar = new THREE.Mesh(new THREE.BoxGeometry(6.36, 0.08, 0.14), rsWinFrameMat); lbyTopBar.position.set(0, 3.42, 4.72);
+        var lbySideL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.04, 0.14), rsWinFrameMat); lbySideL.position.set(-3.14, 1.94, 4.72);
+        var lbySideR = lbySideL.clone(); lbySideR.position.x = 3.14;
+        var lbyFixL = new THREE.Mesh(new THREE.BoxGeometry(1.54, 2.94, 0.08), rsGlassMat); lbyFixL.position.set(-2.32, 1.91, 4.72);
+        var lbyFixR = new THREE.Mesh(new THREE.BoxGeometry(1.54, 2.94, 0.08), rsGlassMat); lbyFixR.position.set( 2.32, 1.91, 4.72);
+        var dMulL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.98, 0.14), rsWinFrameMat); dMulL.position.set(-1.55, 1.92, 4.72);
+        var dMulR = dMulL.clone(); dMulR.position.x = 1.55;
+        var dTransom = new THREE.Mesh(new THREE.BoxGeometry(6.20, 0.07, 0.14), rsWinFrameMat); dTransom.position.set(0, 2.96, 4.72);
+        var lbyTransGlass = new THREE.Mesh(new THREE.BoxGeometry(3.10, 0.42, 0.08), rsGlassMat); lbyTransGlass.position.set(0, 3.18, 4.72);
+        rsGrp.add(lbyTopBar, lbySideL, lbySideR, lbyFixL, lbyFixR, dMulL, dMulR, dTransom, lbyTransGlass);
+
+        // Sepasang daun pintu kaca geser otomatis + gagang tarik vertikal chrome
+        var dHandleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.8 });
+        function makeSlidingGlassLeaf(initX, handleSide) {
+            var lg = new THREE.Group();
+            lg.position.set(initX, 1.70, 4.65);
+            var pane = new THREE.Mesh(new THREE.BoxGeometry(1.52, 2.50, 0.06), rsGlassMat);
+            var fTop = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.06, 0.08), rsWinFrameMat); fTop.position.y = 1.25;
+            var fBot = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.08, 0.08), rsWinFrameMat); fBot.position.y = -1.25;
+            var fIn  = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.56, 0.08), rsWinFrameMat); fIn.position.x = handleSide * 0.76;
+            var fOut = fIn.clone(); fOut.position.x = -handleSide * 0.76;
+            var hdl  = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.58, 8), dHandleMat);
+            hdl.position.set(handleSide * 0.58, -0.10, 0.08);
+            var hdlIn = hdl.clone(); hdlIn.position.z = -0.08;
+            lg.add(pane, fTop, fBot, fIn, fOut, hdl, hdlIn);
+            rsGrp.add(lg);
+            return lg;
+        }
+        var rsDoorL = makeSlidingGlassLeaf(-0.77,  1);
+        var rsDoorR = makeSlidingGlassLeaf( 0.77, -1);
+        mRusunDoors = { left: rsDoorL, right: rsDoorR, openT: 0, worldX: rsX, worldZ: rsZ + 4.70 * rsSc };
+        addRusunWin(-6.0, 2.06, 4.72, 3.8, 2.15, 0, 3);
+        addRusunWin( 6.0, 2.06, 4.72, 3.8, 2.15, 0, 3);
+        [-9.6, 9.6].forEach(function(dx) {
+            var d1 = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.30, 0.09), rsDoorMat);
+            d1.position.set(dx, 1.58, 4.72); rsGrp.add(d1);
+        });
+        addRusunWin(-11.4, 2.15, 4.72, 1.45, 1.45, 0, 2);
+        addRusunWin( 11.4, 2.15, 4.72, 1.45, 1.45, 0, 2);
+
+        // Lantai 2 (y = 4.16) & Lantai 3 (y = 7.80): Balkon kaca bening + PINTU GESER TENGAH BISA KELUAR KE TERAS!
+        var rsClearGlassMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.22, roughness: 0.12, metalness: 0.2, depthWrite: false, side: THREE.DoubleSide });
+        mRusunBalcDoors = [];
+        [4.16, 7.80].forEach(function(fy, bi) {
+            var vg = new THREE.Group(); vg.position.set(0, fy, 4.70);
+            var vTop = new THREE.Mesh(new THREE.BoxGeometry(6.24, 0.10, 0.12), rsWinFrameMat); vTop.position.set(0, 2.88, 0);
+            var vL = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.88, 0.12), rsWinFrameMat); vL.position.set(-3.07, 1.44, 0);
+            var vR = vL.clone(); vR.position.x = 3.07;
+            var vPostL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.88, 0.12), rsWinFrameMat); vPostL.position.set(-1.35, 1.44, 0);
+            var vPostR = vPostL.clone(); vPostR.position.x = 1.35;
+            // Kaca bening tetap di sisi kiri & kanan
+            var vFixL = new THREE.Mesh(new THREE.PlaneGeometry(1.70, 2.44), rsClearGlassMat); vFixL.position.set(-2.21, 1.64, 0);
+            var vFixR = new THREE.Mesh(new THREE.PlaneGeometry(1.70, 2.44), rsClearGlassMat); vFixR.position.set( 2.21, 1.64, 0);
+            var vSillL = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.10, 0.12), rsWinFrameMat); vSillL.position.set(-2.21, 0.42, 0);
+            var vSillR = vSillL.clone(); vSillR.position.x = 2.21;
+            var vTransG = new THREE.Mesh(new THREE.PlaneGeometry(2.70, 0.62), rsClearGlassMat); vTransG.position.set(0, 2.54, 0);
+            var vTransB = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.07, 0.12), rsWinFrameMat); vTransB.position.set(0, 2.22, 0);
+            vg.add(vTop, vL, vR, vPostL, vPostR, vFixL, vFixR, vSillL, vSillR, vTransG, vTransB);
+            rsGrp.add(vg);
+
+            // Sepasang pintu kaca geser bening tengah untuk keluar ke teras L2 & L3
+            function makeBalcLeaf(ix, hSide) {
+                var bg = new THREE.Group(); bg.position.set(ix, fy + 1.11, 4.62);
+                var bp = new THREE.Mesh(new THREE.PlaneGeometry(1.32, 2.18), rsClearGlassMat);
+                var bt = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.06, 0.08), rsWinFrameMat); bt.position.y = 1.09;
+                var bb = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.06, 0.08), rsWinFrameMat); bb.position.y = -1.09;
+                var bi1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.22, 0.08), rsWinFrameMat); bi1.position.x = hSide * 0.66;
+                var bo1 = bi1.clone(); bo1.position.x = -hSide * 0.66;
+                var bh = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.42, 8), dHandleMat);
+                bh.position.set(hSide * 0.50, -0.06, 0.06);
+                bg.add(bp, bt, bb, bi1, bo1, bh);
+                rsGrp.add(bg);
+                return bg;
+            }
+            mRusunBalcDoors.push({
+                floor: bi + 2,
+                left: makeBalcLeaf(-0.67, 1),
+                right: makeBalcLeaf(0.67, -1),
+                openT: 0,
+                worldX: rsX,
+                worldZ: rsZ + 4.70 * rsSc
+            });
+            addRusunBalcony(0, fy, 6.85, 8.40, 4.30);
+            // 4 Unit balkon simetris kiri & kanan (digeser rapi di luar balkon tengah, nol tabrakan!)
+            [-10.4, -6.1, 6.1, 10.4].forEach(function(ux, ui) {
+                var doorX = ui < 2 ? ux - 0.90 : ux + 0.90;
+                var winX  = ui < 2 ? ux + 0.55 : ux - 0.55;
+                var uDoor = new THREE.Mesh(new THREE.BoxGeometry(0.92, 2.25, 0.09), rsDoorMat);
+                uDoor.position.set(doorX, fy + 1.15, 4.72); rsGrp.add(uDoor);
+                addRusunWin(winX, fy + 1.62, 4.72, 1.85, 1.50, 0, 3);
+                addRusunBalcony(ux, fy, 5.25, 2.90, 1.06);
+            });
+            // Jendela tangga kanan ujung
+            addRusunWin(12.2, fy + 2.0, 4.72, 1.1, 0.72, 0, 1);
+            addRusunWin(12.2, fy + 0.9, 4.72, 1.1, 0.36, 0, 1);
+        });
+        // Jendela samping kiri-kanan & belakang agar rapi 360°
+        [-13.52, 13.52].forEach(function(sx, si) {
+            [2.1, 5.8, 9.4].forEach(function(wy) {
+                addRusunWin(sx, wy, 0, 1.8, 1.2, si === 0 ? -Math.PI / 2 : Math.PI / 2, 2);
+            });
+        });
+        [-8.5, 0, 8.5].forEach(function(bx) {
+            [2.1, 5.8, 9.4].forEach(function(wy) {
+                addRusunWin(bx, wy, -4.72, 2.8, 1.35, Math.PI, 3);
+            });
+        });
+
+        // Atap perisai coklat tua panjang (BufferGeometry trapesium presisi)
+        var roofGeo = new THREE.BufferGeometry();
+        var rw = 14.3, rd = 5.3, ry0 = 11.78, ry1 = 15.1, rrx = 9.4;
+        var rv = new Float32Array([
+            -rw, ry0,  rd,   rw, ry0,  rd,   rrx, ry1, 0,  -rrx, ry1, 0,  // front
+             rw, ry0, -rd,  -rw, ry0, -rd,  -rrx, ry1, 0,   rrx, ry1, 0,  // back
+            -rw, ry0, -rd,  -rw, ry0,  rd,  -rrx, ry1, 0,                 // left hip
+             rw, ry0,  rd,   rw, ry0, -rd,   rrx, ry1, 0                  // right hip
+        ]);
+        var ruv = new Float32Array([
+            0,0, 1,0, 0.85,1, 0.15,1,
+            0,0, 1,0, 0.85,1, 0.15,1,
+            0,0, 1,0, 0.5,1,
+            0,0, 1,0, 0.5,1
+        ]);
+        roofGeo.setAttribute('position', new THREE.BufferAttribute(rv, 3));
+        roofGeo.setAttribute('uv', new THREE.BufferAttribute(ruv, 2));
+        roofGeo.setIndex([0,1,2, 0,2,3, 4,5,6, 4,6,7, 8,9,10, 11,12,13]);
+        roofGeo.computeVertexNormals();
+        var rsRoof = new THREE.Mesh(roofGeo, rsRoofMat);
+        var rsRidge = new THREE.Mesh(new THREE.BoxGeometry(rrx * 2 + 0.3, 0.22, 0.30), new THREE.MeshStandardMaterial({ color: 0x3b1e17, roughness: 0.7 }));
+        rsRidge.position.set(0, ry1 + 0.05, 0);
+        rsGrp.add(rsRoof, rsRidge);
+
+        // ===== INTERIOR LENGKAP RUSUNAWA 3 LANTAI (KAMAR BERNOMOR, TANGGA KIRI-KANAN & 6 WC KIRI-KANAN) =====
+        var rsSkirtMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.70 });
+        var rsRoomDoorMat = new THREE.MeshStandardMaterial({ color: 0x5c3820, roughness: 0.56 });
+        var rsRoomPanelMat = new THREE.MeshStandardMaterial({ color: 0x432818, roughness: 0.62 });
+        var rsBrassMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.28, metalness: 0.78 });
+        var rsWcWallMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#e0f2fe', '#bae6fd', '#7dd3fc', 6, 3), roughness: 0.38 });
+        var rsWcDoorMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.42, metalness: 0.16 });
+        var rsWcFrameMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.48 });
+        var rsStairMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.72 });
+        var rsStepNoseMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.62 });
+        var rsLedMat = new THREE.MeshBasicMaterial({ color: 0xfefce8 });
+        var rsMatDoor = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.92 });
+        var rsBenchMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.68 });
+        var rsPotMat = new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.75 });
+        var rsLeafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.80, flatShading: true });
+
+        function makeRoomNumTex(label) {
+            var nc = document.createElement('canvas'); nc.width = 192; nc.height = 88;
+            var nctx = nc.getContext('2d');
+            nctx.fillStyle = '#0f172a'; nctx.fillRect(0, 0, 192, 88);
+            nctx.strokeStyle = '#facc15'; nctx.lineWidth = 6; nctx.strokeRect(5, 5, 182, 78);
+            nctx.fillStyle = '#f8fafc'; nctx.font = 'bold 52px sans-serif';
+            nctx.textAlign = 'center'; nctx.textBaseline = 'middle';
+            nctx.fillText(label, 96, 46);
+            var nt = new THREE.CanvasTexture(nc); nt.encoding = THREE.sRGBEncoding;
+            return nt;
+        }
+        var rsWcTexCache = {};
+        function makeWcNumTex(label, bgHex) {
+            var key = label + '|' + (bgHex || '#0369a1');
+            if (rsWcTexCache[key]) return rsWcTexCache[key];
+            var wc = document.createElement('canvas'); wc.width = 128; wc.height = 56;
+            var wctx = wc.getContext('2d');
+            wctx.fillStyle = bgHex || '#0369a1'; wctx.fillRect(0, 0, 128, 56);
+            wctx.strokeStyle = '#e0f2fe'; wctx.lineWidth = 4; wctx.strokeRect(4, 4, 120, 48);
+            wctx.fillStyle = '#ffffff'; wctx.font = 'bold 30px sans-serif';
+            wctx.textAlign = 'center'; wctx.textBaseline = 'middle';
+            wctx.fillText(label, 64, 29);
+            var wt = new THREE.CanvasTexture(wc); wt.encoding = THREE.sRGBEncoding;
+            rsWcTexCache[key] = wt;
+            return wt;
+        }
+        function addInteriorSign(w, h, x, y, z, rotY, title, sub, bg, fg, bdr) {
+            var sm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: makeSignTexture(title, sub, bg, fg, bdr) }));
+            sm.position.set(x, y, z); sm.rotation.y = rotY || 0;
+            rsGrp.add(sm);
+        }
+
+        // Warna interior normal & realistis (kamar krem hangat, WC keramik putih-abu bersih, tangga beton abu-abu!)
+        var rsRoomWallMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.78 });
+        var rsWcPinkWallMat = new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#f1f5f9', '#e2e8f0', '#cbd5e1', 3, 3), roughness: 0.38 });
+        var rsWcPinkDoorMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.42, metalness: 0.14 });
+        var rsStairPurpleMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.72 });
+        var rsStairNoseMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.60 });
+
+        function addRsRoomDoor(rx, fy, rz, rotY, label) {
+            var dg = new THREE.Group(); dg.position.set(rx, fy, rz); dg.rotation.y = rotY || 0;
+            var dFrameTop = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.08, 0.10), rsWinFrameMat); dFrameTop.position.set(0, 2.18, 0);
+            var dFrameL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.22, 0.10), rsWinFrameMat); dFrameL.position.set(-0.49, 1.11, 0);
+            var dFrameR = dFrameL.clone(); dFrameR.position.x = 0.49;
+            var dLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.90, 2.14, 0.06), rsRoomDoorMat); dLeaf.position.set(0, 1.07, 0);
+            var dPan1 = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.02), rsRoomPanelMat); dPan1.position.set(0, 1.56, 0.035);
+            var dPan2 = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.02), rsRoomPanelMat); dPan2.position.set(0, 0.64, 0.035);
+            var dKnob = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), rsBrassMat); dKnob.position.set(0.34, 1.02, 0.06);
+            var dLock = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.02), rsBrassMat); dLock.position.set(0.34, 1.00, 0.04);
+            var trFrame = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.34, 0.04), rsWinFrameMat); trFrame.position.set(0, 2.40, -0.01);
+            var trGlass = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.28, 0.05), rsGlassMat); trGlass.position.set(0, 2.40, 0);
+            var numPlaque = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.28), new THREE.MeshBasicMaterial({ map: makeRoomNumTex(label) }));
+            numPlaque.position.set(0, 2.74, 0.04);
+            // Angkat keset di atas ubin lantai (y = 0.038, tinggi 0.016 -> bawah 0.030, atas 0.046) agar ZERO berkedip!
+            var kMat = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.016, 0.42), rsMatDoor); kMat.position.set(0, 0.038, 0.34);
+            dg.add(dFrameTop, dFrameL, dFrameR, dLeaf, dPan1, dPan2, dKnob, dLock, trFrame, trGlass, numPlaque, kMat);
+            rsGrp.add(dg);
+        }
+
+        // 1 lampu hangat utama di tengah gedung Rusunawa (hemat beban GPU dibanding 3 PointLight terpisah!)
+        var rsMainLight = new THREE.PointLight(0xfff7ed, 0.85, 42, 1.2);
+        rsMainLight.position.set(0, 6.2, 0);
+        rsGrp.add(rsMainLight);
+
+        // Lampu LED plafon sepanjang lorong, WC, dan area kosong tiap lantai
+        [0.44, 4.16, 7.80].forEach(function(fy, fi) {
+            var flrNum = fi + 1;
+            var ceilY = fi === 0 ? 3.80 : (fi === 1 ? 7.44 : 11.08);
+            var wallH = fi === 0 ? 3.38 : 3.28;
+
+            // Lampu LED sepanjang lorong abu-abu, area kosong & lorong WC kiri-kanan
+            [-11.5, -7.2, -3.6, 0, 3.6, 7.2, 11.5].forEach(function(lx) {
+                var led = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.05, 0.28), rsLedMat);
+                led.position.set(lx, ceilY - 0.025, -0.05); rsGrp.add(led);
+            });
+            [-11.49, 11.49].forEach(function(wcx) {
+                var wLed = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.05, 1.40), rsLedMat);
+                wLed.position.set(wcx, ceilY - 0.025, -2.85); rsGrp.add(wLed);
+            });
+            var kLed = new THREE.Mesh(new THREE.BoxGeometry(1.40, 0.05, 0.36), rsLedMat);
+            kLed.position.set(0, ceilY - 0.025, 2.85); rsGrp.add(kLed);
+
+            // === SISI UTARA (z = -1.25): 6 KAMAR (x.10, x.8, x.7, x.6, x.5, x.2 — x.10 di sebelah KIRI dari luar!) ===
+            var nWall = new THREE.Mesh(new THREE.BoxGeometry(19.40, wallH, 0.16), rsRoomWallMat);
+            nWall.position.set(0, fy + wallH / 2, -1.33);
+            var nSkirt = new THREE.Mesh(new THREE.BoxGeometry(19.40, 0.14, 0.18), rsSkirtMat);
+            nSkirt.position.set(0, fy + 0.07, -1.33);
+            rsGrp.add(nWall, nSkirt);
+            var northNums = ['10', '8', '7', '6', '5', '2'];
+            for (var ni = 0; ni < 6; ni++) {
+                var nX = -9.70 + (ni + 0.5) * (19.40 / 6);
+                addRsRoomDoor(nX, fy, -1.23, 0, flrNum + '.' + northNums[ni]);
+                // Garis pemisah antar unit kamar agar tampak jelas batasnya
+                if (ni > 0) {
+                    var nDiv = new THREE.Mesh(new THREE.BoxGeometry(0.08, wallH, 0.06), rsWinFrameMat);
+                    nDiv.position.set(-9.70 + ni * (19.40 / 6), fy + wallH / 2, -1.23);
+                    rsGrp.add(nDiv);
+                }
+            }
+
+            // Papan identitas lantai di dinding utara atas tengah
+            var flrSub = flrNum < 3 ? '← WC (1–8) & Tangga  |  WC (1–8) & Tangga →' : '← WC (1–8) & Turun  |  WC (1–8) & Turun →';
+            addInteriorSign(4.2, 0.34, 0, fy + 3.06, -1.20, 0, 'LANTAI ' + flrNum + ' • RUSUNAWA', flrSub, '#0f172a', '#f8fafc', '#facc15');
+
+            // === SISI UTARA POJOK KIRI & KANAN: RUANG WC WALK-IN (8 PINTU: 1,3,5,7 kiri | 2,4,6,8 kanan) ===
+            [-1, 1].forEach(function(side) {
+                var blkCX = side < 0 ? -11.49 : 11.49;
+                var blkX0 = side < 0 ? -13.28 : 9.70;
+                var blkX1 = side < 0 ? -9.70  : 13.28;
+                // Dinding sekat samping kiri/kanan ruang WC menghadap kamar x.2 / x.10
+                var sepX = side < 0 ? -9.70 : 9.70;
+                var sepWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, wallH, 3.23), rsWcPinkWallMat);
+                sepWall.position.set(sepX, fy + wallH / 2, -2.865);
+                rsGrp.add(sepWall);
+                // Dinding penutup depan di kiri & kanan pintu masuk lorong WC (bukaan tengah 1.68m!)
+                var hdrL = new THREE.Mesh(new THREE.BoxGeometry(0.95, wallH, 0.16), rsWcPinkWallMat);
+                hdrL.position.set(blkX0 + 0.475, fy + wallH / 2, -1.33);
+                var hdrR = new THREE.Mesh(new THREE.BoxGeometry(0.95, wallH, 0.16), rsWcPinkWallMat);
+                hdrR.position.set(blkX1 - 0.475, fy + wallH / 2, -1.33);
+                var hdrTop = new THREE.Mesh(new THREE.BoxGeometry(1.68, wallH - 2.38, 0.16), rsWcPinkWallMat);
+                hdrTop.position.set(blkCX, fy + 2.38 + (wallH - 2.38) / 2, -1.33);
+                var wcSign = new THREE.Mesh(new THREE.PlaneGeometry(1.64, 0.38), new THREE.MeshBasicMaterial({ map: makeSignTexture('WC 1 – 8', 'Lt. ' + flrNum + (side < 0 ? ' Kiri' : ' Kanan'), '#334155', '#ffffff', '#cbd5e1') }));
+                wcSign.position.set(blkCX, fy + 2.74, -1.23);
+                rsGrp.add(hdrL, hdrR, hdrTop, wcSign);
+
+                // 2 Baris pintu WC saling berhadapan: kiri (1, 3, 5, 7) & kanan (2, 4, 6, 8)
+                var oddNums  = ['1', '3', '5', '7'];
+                var evenNums = ['2', '4', '6', '8'];
+                var stallLen = 3.23 / 4;
+                for (var wi = 0; wi < 4; wi++) {
+                    var wz = -4.48 + (wi + 0.5) * stallLen;
+                    // Kiri (x = blkCX - 0.84, hadap Timur +X) & Kanan (x = blkCX + 0.84, hadap Barat -X)
+                    [[blkCX - 0.84, Math.PI / 2, oddNums[wi]], [blkCX + 0.84, -Math.PI / 2, evenNums[wi]]].forEach(function(cfg) {
+                        var wx = cfg[0], wRot = cfg[1], wNum = cfg[2];
+                        var wg = new THREE.Group(); wg.position.set(wx, fy, wz); wg.rotation.y = wRot;
+                        var backW = new THREE.Mesh(new THREE.BoxGeometry(stallLen, wallH, 0.08), rsWcPinkWallMat); backW.position.set(0, wallH / 2, -0.06);
+                        var dFrmT = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.06, 0.07), rsWcFrameMat); dFrmT.position.set(0, 2.02, 0.01);
+                        var dFrmL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.04, 0.07), rsWcFrameMat); dFrmL.position.set(-0.32, 1.02, 0.01);
+                        var dFrmR = dFrmL.clone(); dFrmR.position.x = 0.32;
+                        var wLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.60, 1.98, 0.04), rsWcPinkDoorMat); wLeaf.position.set(0, 1.00, 0);
+                        var wLatch = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.04, 0.04), dHandleMat); wLatch.position.set(0.20, 1.00, 0.03);
+                        var wPlq = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.16), new THREE.MeshBasicMaterial({ map: makeWcNumTex(wNum, '#334155') }));
+                        wPlq.position.set(0, 2.20, 0.04);
+                        wg.add(backW, dFrmT, dFrmL, dFrmR, wLeaf, wLatch, wPlq);
+                        rsGrp.add(wg);
+                    });
+                }
+            });
+
+            // === SISI SELATAN (z = +1.15): TANGGA KIRI | x.11 | x.9 | KOSONG | x.4 | x.1 | TANGGA KANAN ===
+            // Dinding 2 kamar kiri (x: -9.70..-3.20) & 2 kamar kanan (x: 3.20..9.70), pintu menghadap Utara (-Z)!
+            [-6.45, 6.45].forEach(function(cx, ci) {
+                var sSkirt = new THREE.Mesh(new THREE.BoxGeometry(6.50, 0.14, 0.18), rsSkirtMat);
+                sSkirt.position.set(cx, fy + 0.07, 1.23);
+                if (fi === 2 && ci === 0) {
+                    // Lantai 3 kiri: buka pintu nyata untuk KAMAR 3.11 di x: -7.82..-6.88 (kanan atas denah kamar!)
+                    var w311L = new THREE.Mesh(new THREE.BoxGeometry(1.88, wallH, 0.16), rsRoomWallMat);
+                    w311L.position.set(-8.76, fy + wallH / 2, 1.23);
+                    var w311R = new THREE.Mesh(new THREE.BoxGeometry(0.43, wallH, 0.16), rsRoomWallMat);
+                    w311R.position.set(-6.665, fy + wallH / 2, 1.23);
+                    var w311Top = new THREE.Mesh(new THREE.BoxGeometry(0.94, wallH - 2.18, 0.16), rsRoomWallMat);
+                    w311Top.position.set(-7.35, fy + 2.18 + (wallH - 2.18) / 2, 1.23);
+                    var w39 = new THREE.Mesh(new THREE.BoxGeometry(3.25, wallH, 0.16), rsRoomWallMat);
+                    w39.position.set(-4.825, fy + wallH / 2, 1.23);
+                    // Potong lis bawah (skirting) tepat di bukaan pintu 3.11 agar ZERO berkedip!
+                    var skL = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.14, 0.18), rsSkirtMat); skL.position.set(-8.76, fy + 0.07, 1.23);
+                    var skR = new THREE.Mesh(new THREE.BoxGeometry(3.68, 0.14, 0.18), rsSkirtMat); skR.position.set(-5.04, fy + 0.07, 1.23);
+                    rsGrp.add(w311L, w311R, w311Top, w39, skL, skR);
+                } else {
+                    var sWall = new THREE.Mesh(new THREE.BoxGeometry(6.50, wallH, 0.16), rsRoomWallMat);
+                    sWall.position.set(cx, fy + wallH / 2, 1.23);
+                    rsGrp.add(sWall, sSkirt);
+                }
+                var sDiv = new THREE.Mesh(new THREE.BoxGeometry(0.08, wallH, 0.06), rsWinFrameMat);
+                sDiv.position.set(cx, fy + wallH / 2, 1.13);
+                // Dinding samping penutup menuju area Kosong tengah (x = ±3.20) & menuju tangga (x = ±9.70)
+                var sideIn = new THREE.Mesh(new THREE.BoxGeometry(0.16, wallH, 3.33), rsRoomWallMat);
+                sideIn.position.set(ci === 0 ? -3.20 : 3.20, fy + wallH / 2, 2.815);
+                var sideOut = new THREE.Mesh(new THREE.BoxGeometry(0.16, wallH, 3.33), rsRoomWallMat);
+                sideOut.position.set(ci === 0 ? -9.70 : 9.70, fy + wallH / 2, 2.815);
+                rsGrp.add(sDiv, sideIn, sideOut);
+            });
+            if (fi === 2) {
+                // === INTERIOR KAMAR 3.11 (WARNA REALISTIS: KASUR MERAH GELAP & NAVY, 3 LEMARI 1-PINTU COKLAT TUA, MEJA KAYU COKLAT, KURSI PLASTIK HIJAU, JENDELA TRANSPARAN) ===
+                var r311Plq = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.28), new THREE.MeshBasicMaterial({ map: makeRoomNumTex('3.11') }));
+                r311Plq.position.set(-7.35, fy + 2.74, 1.13); r311Plq.rotation.y = Math.PI;
+                var r311TrF = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.30, 0.06), rsWinFrameMat); r311TrF.position.set(-7.35, fy + 2.40, 1.16);
+                var r311TrG = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.24, 0.07), rsGlassMat); r311TrG.position.set(-7.35, fy + 2.40, 1.16);
+                var r311FrmL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.20, 0.20), rsWinFrameMat); r311FrmL.position.set(-7.82, fy + 1.10, 1.23);
+                var r311FrmR = r311FrmL.clone(); r311FrmR.position.x = -6.88;
+                var r311FrmT = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.08, 0.20), rsWinFrameMat); r311FrmT.position.set(-7.35, fy + 2.18, 1.23);
+                var r311Mat = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.016, 0.42), rsMatDoor); r311Mat.position.set(-7.35, fy + 0.038, 0.78);
+                // Dinding pemisah kamar 3.11 <-> 3.9 di dalam
+                var r311Div = new THREE.Mesh(new THREE.BoxGeometry(0.14, wallH, 3.30), rsIntWallMat);
+                r311Div.position.set(-6.45, fy + wallH / 2, 2.83);
+                // Lantai keramik bersih di dalam kamar 3.11 (nol z-fighting!)
+                var r311Floor = new THREE.Mesh(new THREE.BoxGeometry(3.08, 0.02, 3.16), new THREE.MeshStandardMaterial({ map: makeCeramicTileTex('#e2e8f0', '#cbd5e1', '#94a3b8', 4, 4), roughness: 0.46 }));
+                r311Floor.position.set(-8.075, fy + 0.018, 2.90);
+                var r311Led = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.28), rsLedMat);
+                r311Led.position.set(-8.075, ceilY - 0.025, 2.85);
+                rsGrp.add(r311Plq, r311TrF, r311TrG, r311FrmL, r311FrmR, r311FrmT, r311Mat, r311Div, r311Floor, r311Led);
+
+                // Pintu berengsel kamar 3.11 (engsel di kanan x = -6.88, ayun membuka ke dalam!)
+                var dPivot = new THREE.Group();
+                dPivot.position.set(-6.88, fy + 0.02, 1.23);
+                var rLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 2.10, 0.06), rsRoomDoorMat); rLeaf.position.set(-0.47, 1.07, 0);
+                var rPan1 = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.68, 0.08), rsRoomPanelMat); rPan1.position.set(-0.47, 1.54, 0);
+                var rPan2 = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.58, 0.08), rsRoomPanelMat); rPan2.position.set(-0.47, 0.64, 0);
+                var rKnobOut = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), rsBrassMat); rKnobOut.position.set(-0.78, 1.02, -0.06);
+                var rKnobIn  = rKnobOut.clone(); rKnobIn.position.z = 0.06;
+                dPivot.add(rLeaf, rPan1, rPan2, rKnobOut, rKnobIn);
+                rsGrp.add(dPivot);
+                mRoom311Door = { pivot: dPivot, openT: 0, worldX: rsX - 7.35 * rsSc, worldY: fy + 2.0, worldZ: rsZ + 1.23 * rsSc };
+
+                // Material furnitur kamar 3.11 realistis
+                var fBedMaroonMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.86 }); // Kasur merah gelap
+                var fBedNavyMat   = new THREE.MeshStandardMaterial({ color: 0x172554, roughness: 0.86 }); // Kasur navy
+                var fPillowMat    = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.90 }); // Bantal putih
+                var fWoodDeskMat  = new THREE.MeshStandardMaterial({ color: 0x854d27, roughness: 0.62 }); // Meja belajar coklat kayu
+                var fMedDeskMat   = new THREE.MeshStandardMaterial({ color: 0x6b3f20, roughness: 0.60 }); // Meja medium dekat pintu coklat
+                var fDeskLegMat   = new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.68 });
+                var fWardrobeMat  = new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.72 }); // Lemari coklat tua polos kayu
+                var fWardDoorMat  = new THREE.MeshStandardMaterial({ color: 0x3b2212, roughness: 0.74 });
+                var fChairGreenMat = new THREE.MeshStandardMaterial({ color: 0x1aa187, roughness: 0.36, metalness: 0.04 }); // Kursi plastik hijau
+                var fClearWinMat  = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.20, roughness: 0.10, depthWrite: false, side: THREE.DoubleSide });
+                var r311Fy = fy + 0.028; // Duduk rapi di atas ubin kamar 3.11
+
+                function addR311Mattress(mx, mz, mw, md, pillowSide, bedMat) {
+                    var mg = new THREE.Group(); mg.position.set(mx, r311Fy, mz);
+                    var base = new THREE.Mesh(new THREE.BoxGeometry(mw, 0.18, md), bedMat); base.position.y = 0.09;
+                    var pW = (pillowSide === 'left' || pillowSide === 'right') ? 0.34 : mw * 0.78;
+                    var pD = (pillowSide === 'left' || pillowSide === 'right') ? md * 0.78 : 0.34;
+                    var pil = new THREE.Mesh(new THREE.BoxGeometry(pW, 0.10, pD), fPillowMat);
+                    pil.position.set(
+                        pillowSide === 'left' ? -mw / 2 + 0.22 : (pillowSide === 'right' ? mw / 2 - 0.22 : 0),
+                        0.23,
+                        pillowSide === 'bottom' ? md / 2 - 0.22 : (pillowSide === 'top' ? -md / 2 + 0.22 : 0)
+                    );
+                    mg.add(base, pil); rsGrp.add(mg);
+                }
+                function addR311Wardrobe(wx, wz, ww, wd, wh, faceDir) {
+                    // Lemari 1 PINTU coklat tua polos kayu!
+                    var wg = new THREE.Group(); wg.position.set(wx, r311Fy, wz);
+                    var body = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, wd), fWardrobeMat); body.position.y = wh / 2;
+                    var fOff = faceDir > 0 ? ww / 2 + 0.012 : -ww / 2 - 0.012;
+                    var door = new THREE.Mesh(new THREE.BoxGeometry(0.02, wh - 0.10, wd - 0.08), fWardDoorMat);
+                    door.position.set(fOff, wh / 2, 0);
+                    var hdl = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.024), rsBrassMat);
+                    hdl.position.set(fOff + faceDir * 0.02, wh * 0.50, wd * 0.32);
+                    wg.add(body, door, hdl); rsGrp.add(wg);
+                }
+                function addR311Table(tx, tz, tw, td, th, topMat) {
+                    var tg = new THREE.Group(); tg.position.set(tx, r311Fy, tz);
+                    var top = new THREE.Mesh(new THREE.BoxGeometry(tw, 0.05, td), topMat); top.position.y = th - 0.025;
+                    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c) {
+                        var lg = new THREE.Mesh(new THREE.BoxGeometry(0.045, th - 0.05, 0.045), fDeskLegMat);
+                        lg.position.set(c[0] * (tw / 2 - 0.04), (th - 0.05) / 2, c[1] * (td / 2 - 0.04));
+                        tg.add(lg);
+                    });
+                    tg.add(top); rsGrp.add(tg);
+                }
+                function addPlasticChair(cx, cz, rotY) {
+                    // Kursi plastik hijau klasik menyatu rapi (tanpa bagian terputus!)
+                    var cg = new THREE.Group(); cg.position.set(cx, r311Fy, cz); cg.rotation.y = rotY || 0;
+                    // Dudukan menyatu (skirt persegi membulat di bawah + permukaan duduk bulat di atas)
+                    var apron = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.045, 0.37), fChairGreenMat);
+                    apron.position.y = 0.415;
+                    var seat = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.20, 0.032, 16), fChairGreenMat);
+                    seat.position.y = 0.442;
+                    cg.add(apron, seat);
+                    // 4 kaki menyambung tepat di bawah sudut dudukan, melebar halus ke lantai (bawah keluar, atas masuk!)
+                    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(p) {
+                        var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.018, 0.44, 10), fChairGreenMat);
+                        leg.position.set(p[0] * 0.155, 0.215, p[1] * 0.155);
+                        leg.rotation.z =  p[0] * 0.10;
+                        leg.rotation.x = -p[1] * 0.10;
+                        cg.add(leg);
+                        var joint = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.06), fChairGreenMat);
+                        joint.position.set(p[0] * 0.14, 0.395, p[1] * 0.14);
+                        cg.add(joint);
+                    });
+                    // Sandaran melengkung di sisi belakang (-Z) menempel mulus pada dudukan
+                    var backGrp = new THREE.Group();
+                    backGrp.position.set(0, 0.42, -0.155);
+                    backGrp.rotation.x = -0.12;
+                    var postL = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.023, 0.35, 10), fChairGreenMat); postL.position.set(-0.155, 0.175, 0);
+                    var postR = postL.clone(); postR.position.x = 0.155;
+                    var arch  = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.021, 10, 18, Math.PI), fChairGreenMat);
+                    arch.position.set(0, 0.34, 0);
+                    var bBase = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.04, 0.042), fChairGreenMat);
+                    bBase.position.set(0, 0.015, 0);
+                    backGrp.add(postL, postR, arch, bBase);
+                    [-0.045, 0, 0.045].forEach(function(sx) {
+                        var slat = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.48, 0.018), fChairGreenMat);
+                        slat.position.set(sx, 0.245, 0); backGrp.add(slat);
+                    });
+                    cg.add(backGrp);
+                    rsGrp.add(cg);
+                }
+
+                // 1. Kasur lantai atas-kiri (merah gelap, horizontal, bantal di kiri)
+                addR311Mattress(-8.74, 1.76, 1.66, 0.84, 'left', fBedMaroonMat);
+                // 2. Meja belajar pendek kayu coklat (kiri di bawah kasur atas)
+                addR311Table(-9.22, 2.46, 0.64, 0.44, 0.34, fWoodDeskMat);
+                // 3. Lemari 1 pintu coklat tua (tengah-kiri, diberi jarak rapi dari lemari bawah-kiri!)
+                addR311Wardrobe(-9.31, 3.04, 0.50, 0.58, 1.66, 1);
+                // 4. Lemari 1 pintu coklat tua (bawah-kiri, ada jarak ~0.36m dari lemari atas!)
+                addR311Wardrobe(-9.31, 4.02, 0.50, 0.58, 1.66, 1);
+                // 5. Kursi plastik hijau klasik tepat di bawah jendela agak ke kanan, menghadap depan nyandar dinding
+                addPlasticChair(-8.36, 4.16, Math.PI);
+                // 6. Meja belajar pendek kayu coklat (bawah tengah-kanan)
+                addR311Table(-7.82, 3.80, 0.54, 0.46, 0.34, fWoodDeskMat);
+                // 7. Kasur lantai bawah-kanan (navy, vertikal, bantal di bawah)
+                addR311Mattress(-6.98, 3.60, 0.82, 1.56, 'bottom', fBedNavyMat);
+                // 8. Lemari 1 pintu coklat tua (tengah-kanan, hadap kiri)
+                addR311Wardrobe(-6.80, 2.48, 0.50, 0.58, 1.62, -1);
+                // 9. Meja tinggi medium coklat dekat pintu (kanan-atas di bawah ayunan pintu)
+                addR311Table(-6.82, 1.86, 0.52, 0.50, 0.74, fMedDeskMat);
+                // 10. Jendela kaca TRANSPARAN tembus pandang keluar & pintu balkon coklat di dinding selatan
+                var rWinTop = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.08, 0.14), rsWinFrameMat); rWinTop.position.set(-8.40, fy + 2.12, 4.55);
+                var rWinBot = rWinTop.clone(); rWinBot.position.y = fy + 0.84;
+                var rWinL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.36, 0.14), rsWinFrameMat); rWinL.position.set(-8.90, fy + 1.48, 4.55);
+                var rWinR = rWinL.clone(); rWinR.position.x = -7.90;
+                var rWinG = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 1.24), fClearWinMat); rWinG.position.set(-8.40, fy + 1.48, 4.55);
+                var rWinMul = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.24, 0.08), rsWinFrameMat); rWinMul.position.set(-8.40, fy + 1.48, 4.55);
+                var rBalD = new THREE.Mesh(new THREE.BoxGeometry(0.74, 2.02, 0.06), rsRoomDoorMat); rBalD.position.set(-7.50, r311Fy + 1.01, 4.44);
+                var rBalH = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), rsBrassMat); rBalH.position.set(-7.76, r311Fy + 0.98, 4.38);
+                rsGrp.add(rWinTop, rWinBot, rWinL, rWinR, rWinG, rWinMul, rBalD, rBalH);
+            } else {
+                addRsRoomDoor(-8.075, fy, 1.13, Math.PI, flrNum + '.11');
+            }
+            addRsRoomDoor(-4.825, fy, 1.13, Math.PI, flrNum + '.9');
+            addRsRoomDoor( 4.825, fy, 1.13, Math.PI, flrNum + '.4');
+            addRsRoomDoor( 8.075, fy, 1.13, Math.PI, flrNum + '.1');
+
+            // Tanda arah & pengaman TANGGA U-TURN KIRI & KANAN (x: ±9.70..±13.28, z: +1.15..+4.48)
+            [-1, 1].forEach(function(side) {
+                var outLaneX = side * 12.40;
+                var inLaneX  = side * 10.56;
+                var stHead = new THREE.Mesh(new THREE.BoxGeometry(3.58, 0.48, 0.14), rsIntWallMat);
+                stHead.position.set(side * 11.49, fy + wallH - 0.24, 1.22);
+                rsGrp.add(stHead);
+                if (fi === 0) {
+                    // Lantai 1: jalur LUAR terbuka naik ke L2; jalur DALAM tertutup rapi (kolong bawah tangga!)
+                    var underW = new THREE.Mesh(new THREE.BoxGeometry(1.76, wallH - 0.48, 0.16), rsIntWallMat);
+                    underW.position.set(inLaneX, fy + (wallH - 0.48) / 2, 1.23);
+                    var gDoor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.60, 0.05), rsWcFrameMat);
+                    gDoor.position.set(inLaneX, fy + 0.80, 1.13);
+                    var gLbl = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.20), new THREE.MeshBasicMaterial({ map: makeWcNumTex('GUDANG', '#334155') }));
+                    gLbl.position.set(inLaneX, fy + 1.72, 1.12);
+                    rsGrp.add(underW, gDoor, gLbl);
+                    addInteriorSign(1.52, 0.34, outLaneX, fy + 2.86, 1.12, Math.PI, '↑ NAIK LT. 2', 'Tangga ' + (side < 0 ? 'Kiri' : 'Kanan'), '#1e293b', '#ffffff', '#cbd5e1');
+                } else if (fi === 1) {
+                    // Lantai 2: jalur LUAR naik ke L3, jalur DALAM turun ke L1!
+                    addInteriorSign(1.48, 0.34, outLaneX, fy + 2.86, 1.12, Math.PI, '↑ NAIK LT. 3', 'Tangga ' + (side < 0 ? 'Kiri' : 'Kanan'), '#1e293b', '#ffffff', '#cbd5e1');
+                    addInteriorSign(1.48, 0.34, inLaneX,  fy + 2.86, 1.12, Math.PI, '↓ TURUN LT. 1', 'Ke Lobi Bawah', '#7c2d12', '#fef3c7', '#fbbf24');
+                } else {
+                    // Lantai 3: jalur LUAR ditutup pagar besi (tidak ada L4), jalur DALAM turun ke L2!
+                    addIronRailLine(side * 11.55, 1.20, side * 13.24, 1.20, fy);
+                    addInteriorSign(1.48, 0.34, inLaneX, fy + 2.86, 1.12, Math.PI, '↓ TURUN LT. 2', 'Tangga ' + (side < 0 ? 'Kiri' : 'Kanan'), '#7c2d12', '#fef3c7', '#fbbf24');
+                }
+            });
+
+            // Bangku & pot tanaman di pinggir area KOSONG (x = ±2.55, z = 3.80, pintu tengah ±1.55 lega!)
+            [-2.55, 2.55].forEach(function(bx) {
+                var bench = new THREE.Group(); bench.position.set(bx, fy, 3.82);
+                var seat = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.42), rsBenchMat); seat.position.y = 0.46;
+                var legL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.44, 0.34), rsIronMat); legL.position.set(-0.34, 0.22, 0);
+                var legR = legL.clone(); legR.position.x = 0.34;
+                bench.add(seat, legL, legR);
+                var pot = new THREE.Group(); pot.position.set(bx, fy, 2.05);
+                var vase = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.14, 0.38, 8), rsPotMat); vase.position.y = 0.19;
+                var bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), rsLeafMat); bush.position.y = 0.54;
+                pot.add(vase, bush);
+                rsGrp.add(bench, pot);
+            });
+        });
+
+        // TANGGA U-TURN (DOG-LEG) KIRI & KANAN (2 lantai per sisi: L1->L2 dan L2->L3, masing-masing 2x8 anak tangga + bordes tengah!)
+        function addRusunUStair(side, yBot, yTop) {
+            var yMid = (yBot + yTop) / 2;
+            var steps = 8;
+            var zStart = 1.15, zLand = 3.45, runLen = zLand - zStart;
+            var dz = runLen / steps, dy = (yMid - yBot) / steps;
+            var outX = side * 12.41; // Jalur luar: NAIK dari lorong -> bordes selatan
+            var inX  = side * 10.57; // Jalur dalam: NAIK dari bordes selatan -> lantai atas
+
+            // Flight bawah (jalur luar)
+            for (var si = 0; si < steps; si++) {
+                var s1 = new THREE.Mesh(new THREE.BoxGeometry(1.70, dy, dz + 0.02), rsStairPurpleMat);
+                s1.position.set(outX, yBot + (si + 0.5) * dy, zStart + (si + 0.5) * dz);
+                var n1 = new THREE.Mesh(new THREE.BoxGeometry(1.70, 0.03, 0.05), rsStairNoseMat);
+                n1.position.set(outX, yBot + (si + 1) * dy + 0.005, zStart + si * dz + 0.03);
+                rsGrp.add(s1, n1);
+            }
+            // Bordes tengah datar (z: 3.45..4.48, lebar penuh 3.58m)
+            var hLand = new THREE.Mesh(new THREE.BoxGeometry(3.56, 0.16, 1.03), rsStairPurpleMat);
+            hLand.position.set(side * 11.49, yMid - 0.08, 3.965);
+            rsGrp.add(hLand);
+            // Flight atas (jalur dalam)
+            for (var sj = 0; sj < steps; sj++) {
+                var s2 = new THREE.Mesh(new THREE.BoxGeometry(1.70, dy, dz + 0.02), rsStairPurpleMat);
+                s2.position.set(inX, yMid + (sj + 0.5) * dy, zLand - (sj + 0.5) * dz);
+                var n2 = new THREE.Mesh(new THREE.BoxGeometry(1.70, 0.03, 0.05), rsStairNoseMat);
+                n2.position.set(inX, yMid + (sj + 1) * dy + 0.005, zLand - sj * dz - 0.03);
+                rsGrp.add(s2, n2);
+            }
+            // Pagar lurus diagonal mengikuti kemiringan masing-masing jalur tangga (+ tiang penyangga vertikal!)
+            var midLen = Math.hypot(runLen, yMid - yBot);
+            var slopeAng = Math.atan2(yMid - yBot, runLen);
+            // Jalur luar naik ke +Z -> rotasi X NEGATIF agar ujung +Z naik!
+            var divR1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, midLen), rsIronMat);
+            divR1.position.set(side * 11.49, (yBot + yMid) / 2 + 0.85, (zStart + zLand) / 2);
+            divR1.rotation.x = -slopeAng;
+            // Jalur dalam naik ke -Z -> rotasi X POSITIF agar ujung -Z naik!
+            var divR2 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, midLen), rsIronMat);
+            divR2.position.set(side * 11.49, (yMid + yTop) / 2 + 0.85, (zStart + zLand) / 2);
+            divR2.rotation.x = slopeAng;
+            rsGrp.add(divR1, divR2);
+            [0, 0.5, 1.0].forEach(function(pf) {
+                var pz = zStart + pf * runLen;
+                var p1 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.85, 0.04), rsIronMat);
+                p1.position.set(side * 11.49, yBot + pf * (yMid - yBot) + 0.425, pz);
+                var p2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.85, 0.04), rsIronMat);
+                p2.position.set(side * 11.49, yMid + (1 - pf) * (yTop - yMid) + 0.425, pz);
+                rsGrp.add(p1, p2);
+            });
+        }
+        [-1, 1].forEach(function(side) {
+            addRusunUStair(side, 0.44, 4.16);
+            addRusunUStair(side, 4.16, 7.80);
+        });
+
+        mScene.add(rsGrp);
+
+        // ===== TUMPUKAN TONG SAMPAH DI SUDUT KANAN JALAN DEPAN RUSUN (x = -31.8, z = -23.4) =====
+        var trashGrp = new THREE.Group();
+        trashGrp.position.set(-34.0, 0.005, -20.82);
+        var trLidMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+        var trWheelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+        var trBagMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.35 });
+        function addDrumBin(dx, dy, dz, rTop, rBot, h, hexCol, rotX, rotZ, openLid) {
+            var dg = new THREE.Group();
+            dg.position.set(dx, dy, dz);
+            dg.rotation.set(rotX || 0, 0, rotZ || 0);
+            var bMat = new THREE.MeshStandardMaterial({ color: hexCol, roughness: 0.52, metalness: 0.12 });
+            var body = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 14), bMat); body.position.y = h / 2;
+            var rim  = new THREE.Mesh(new THREE.TorusGeometry(rTop, 0.032, 6, 16), trLidMat); rim.rotation.x = Math.PI / 2; rim.position.y = h;
+            var rib  = new THREE.Mesh(new THREE.TorusGeometry((rTop + rBot) / 2 + 0.005, 0.018, 6, 16), bMat); rib.rotation.x = Math.PI / 2; rib.position.y = h * 0.52;
+            dg.add(body, rim, rib);
+            if (!openLid) {
+                var lid = new THREE.Mesh(new THREE.CylinderGeometry(rTop + 0.025, rTop + 0.025, 0.07, 14), trLidMat);
+                lid.position.y = h + 0.04;
+                var knob = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.05), bMat); knob.position.y = h + 0.095;
+                dg.add(lid, knob);
+            } else {
+                var lidO = new THREE.Mesh(new THREE.CylinderGeometry(rTop + 0.025, rTop + 0.025, 0.06, 14), trLidMat);
+                lidO.position.set(-rTop * 0.55, h + 0.24, 0); lidO.rotation.z = 1.15;
+                var innerBag = new THREE.Mesh(new THREE.DodecahedronGeometry(rTop * 0.72, 0), trBagMat);
+                innerBag.position.y = h - 0.02;
+                dg.add(lidO, innerBag);
+            }
+            trashGrp.add(dg);
+        }
+        function addWheelieBin(wx, wz, hexCol, rotY) {
+            var wg = new THREE.Group(); wg.position.set(wx, 0, wz); wg.rotation.y = rotY || 0;
+            var wMat = new THREE.MeshStandardMaterial({ color: hexCol, roughness: 0.48 });
+            var box = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.96, 0.62), wMat); box.position.y = 0.54;
+            var lid = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.09, 0.68), trLidMat); lid.position.y = 1.04;
+            var handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.56, 6), trLidMat);
+            handle.rotation.z = Math.PI / 2; handle.position.set(0, 1.04, -0.36);
+            [-0.28, 0.28].forEach(function(ox) {
+                var wh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 10), trWheelMat);
+                wh.rotation.z = Math.PI / 2; wh.position.set(ox, 0.12, -0.24); wg.add(wh);
+            });
+            wg.add(box, lid, handle);
+            trashGrp.add(wg);
+        }
+        // Baris bawah (6 tong sampah besar warna-warni rapat di jalan sudut kanan Rusun)
+        addWheelieBin(-1.05, -0.55, 0x16a34a, 0.25); // Hijau besar (Organik)
+        addWheelieBin(-0.32, -0.62, 0xeab308, -0.1); // Kuning besar (Anorganik)
+        addWheelieBin( 0.42, -0.52, 0x2563eb, 0.18); // Biru besar (Daur ulang)
+        addDrumBin( 1.15, 0, -0.30, 0.34, 0.30, 0.92, 0x334155, 0, 0, true);  // Drum besi abu terbuka
+        addDrumBin(-0.78, 0,  0.30, 0.32, 0.28, 0.88, 0xdc2626, 0, 0, false); // Tong merah (B3)
+        addDrumBin( 0.08, 0,  0.36, 0.34, 0.30, 0.86, 0x15803d, 0, 0, true);  // Drum hijau terbuka
+        // Tumpukan atas (3 tong ditumpuk rapi di atas tong bawah!)
+        addDrumBin(-0.78, 0.95, 0.30, 0.26, 0.22, 0.62, 0xfacc15, 0.08, -0.06, false);
+        addDrumBin( 0.08, 0.92, 0.36, 0.25, 0.21, 0.58, 0x2563eb, -0.06, 0.10, false);
+        addDrumBin( 0.95, 0.98, -0.25, 0.24, 0.20, 0.54, 0xdc2626, 0.05, -0.14, false);
+        // Kantong sampah hitam terikat di samping tumpukan
+        [[0.78, 0.22, 0.44, 0.24], [1.18, 0.19, 0.32, 0.20], [-1.32, 0.20, 0.16, 0.22]].forEach(function(bp) {
+            var bag = new THREE.Mesh(new THREE.DodecahedronGeometry(bp[3], 1), trBagMat);
+            bag.scale.set(1.05, 0.85, 1.0); bag.position.set(bp[0], bp[1], bp[2]);
+            var knot = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.12, 6), trBagMat);
+            knot.position.set(bp[0], bp[1] + bp[3] * 0.85, bp[2]);
+            trashGrp.add(bag, knot);
+        });
+        mScene.add(trashGrp);
+
+        // ===== TEMPAT PARKIR KAYU KECIL (DI SEBELAH KANAN RUSUNAWA: x = -21.2, z = -33.2) =====
+        var pkGrp = new THREE.Group();
+        pkGrp.position.set(-17.2, 0, -34.6);
+        var pkWoodMat = new THREE.MeshStandardMaterial({ color: 0x7c4a21, roughness: 0.74 });
+        var pkWoodLightMat = new THREE.MeshStandardMaterial({ color: 0xa47148, roughness: 0.72 });
+        var pkPadMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.88 });
+        var pkBase = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.06, 4.6), pkPadMat); pkBase.position.y = 0.01;
+        // Garis slot parkir putih
+        [-1.8, -0.6, 0.6, 1.8].forEach(function(px) {
+            var ln = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.02, 2.8), rsWinFrameMat);
+            ln.position.set(px, 0.045, -0.2); pkGrp.add(ln);
+        });
+        // 6 Tiang kayu & umpak batu + balok rangka + atap kayu miring
+        [-2.5, 0, 2.5].forEach(function(px) {
+            [-1.9, 1.9].forEach(function(pz) {
+                var pH = pz < 0 ? 2.65 : 2.35;
+                var stone = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.24, 0.30), rsPlinthMat); stone.position.set(px, 0.12, pz);
+                var post = new THREE.Mesh(new THREE.BoxGeometry(0.18, pH, 0.18), pkWoodMat); post.position.set(px, 0.24 + pH / 2, pz);
+                pkGrp.add(stone, post);
+            });
+            var rafter = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 4.4), pkWoodMat);
+            rafter.position.set(px, 2.74, 0); rafter.rotation.x = Math.atan2(0.30, 3.8);
+            pkGrp.add(rafter);
+        });
+        var pkBeamF = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.16, 0.16), pkWoodMat); pkBeamF.position.set(0, 2.58, 1.9);
+        var pkBeamB = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.16, 0.16), pkWoodMat); pkBeamB.position.set(0, 2.88, -1.9);
+        var pkRoof = new THREE.Mesh(new THREE.BoxGeometry(6.1, 0.10, 4.9), pkWoodLightMat);
+        pkRoof.position.set(0, 2.82, 0); pkRoof.rotation.x = Math.atan2(0.30, 3.8);
+        var pkSign = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.48), new THREE.MeshBasicMaterial({ map: makeSignTexture('PARKIR', 'Khusus Motor Penghuni', '#fef3c7', '#451a03', '#b45309', ''), side: THREE.DoubleSide }));
+        pkSign.position.set(0, 2.58, 2.02);
+        // 3 Sepeda motor mini terparkir di dalam shelter kayu
+        [-1.2, 0.0, 1.2].forEach(function(mx, mi) {
+            var mCol = [0xef4444, 0x2563eb, 0xf8fafc][mi];
+            var mg = new THREE.Group(); mg.position.set(mx, 0.04, -0.2);
+            var wF = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.09, 12), rsIronMat); wF.rotation.z = Math.PI / 2; wF.position.set(0, 0.26, 0.56);
+            var wB = wF.clone(); wB.position.z = -0.56;
+            var mBody = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.36, 0.96), new THREE.MeshStandardMaterial({ color: mCol, roughness: 0.38 })); mBody.position.set(0, 0.48, -0.05);
+            var mSeat = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.10, 0.54), rsIronMat); mSeat.position.set(0, 0.70, -0.22);
+            var mStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 6), rsIronMat); mStem.position.set(0, 0.78, 0.44); mStem.rotation.x = -0.22;
+            var mBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.58, 6), rsIronMat); mBar.rotation.z = Math.PI / 2; mBar.position.set(0, 1.04, 0.38);
+            mg.add(wF, wB, mBody, mSeat, mStem, mBar); pkGrp.add(mg);
+        });
+        // Jalur sambung ke backConnL (z = -26.3)
+        var pkPath = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.05, 4.6), walkMatV);
+        pkPath.position.set(0, -0.02, 4.60);
+        pkGrp.add(pkBase, pkBeamF, pkBeamB, pkRoof, pkSign, pkPath);
+        mScene.add(pkGrp);
 
         /* ===== 5. RUANGAN LUAR / TAMAN, AIR MANCUR, PANGGUNG NIKAH & KUPU-KUPU ===== */
         // Rumput taman menyatu penuh dengan worldGround (tanpa duplikasi plane yang bikin kedip)
@@ -3312,14 +4155,56 @@ document.addEventListener('keydown', function(e) {
         var sakuraCols = [0xec4899, 0xf472b6, 0xf9a8d4, 0xfbcfe8, 0xfff1f2];
         var pineCols = [0x14532d, 0x166534, 0x15803d];
         var bushFlCols = [0xf472b6, 0xfde047, 0xffffff, 0xfb7185, 0x38bdf8];
-        function addGardenTree(tx, tz, type, scaleH) {
+        function addGardenTree(tx, tz, type, scaleH, slimTall) {
             var tg = new THREE.Group(); tg.position.set(tx, 0, tz);
             var hMul = scaleH || 1.0;
-            var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.36, 2.55, 10), barkMat); trunk.position.y = 1.25; tg.add(trunk);
+            if (type === 'tallOak') {
+                // Pohon tinggi banget, bercabang banyak & rimbun hijau (pengganti pohon pink!)
+                var tallTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.30, 5.4, 10), barkMat);
+                tallTrunk.position.y = 2.7; tg.add(tallTrunk);
+                for (var trt = 0; trt < 5; trt++) {
+                    var tra = (trt / 5) * Math.PI * 2;
+                    var troot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 0.8, 6), barkMat);
+                    troot.position.set(Math.cos(tra) * 0.28, 0.16, Math.sin(tra) * 0.28);
+                    troot.rotation.z = -Math.cos(tra) * 0.85; troot.rotation.x = Math.sin(tra) * 0.85;
+                    tg.add(troot);
+                }
+                for (var tbr = 0; tbr < 6; tbr++) {
+                    var tba = (tbr / 6) * Math.PI * 2 + 0.25;
+                    var tby = 4.5 + (tbr % 2) * 0.85;
+                    var tbranch = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.10, 2.4, 7), barkMat);
+                    tbranch.position.set(Math.cos(tba) * 0.82, tby + 0.55, Math.sin(tba) * 0.82);
+                    tbranch.rotation.z = -Math.cos(tba) * 0.72; tbranch.rotation.x = Math.sin(tba) * 0.72;
+                    tg.add(tbranch);
+                }
+                var tOffsets = [
+                    [0, 6.8, 0, 1.25], [-1.35, 6.1, 0.65, 1.05], [1.4, 6.2, -0.55, 1.08], [0.25, 6.0, 1.35, 0.98],
+                    [-0.35, 5.9, -1.35, 0.96], [-1.15, 7.1, -0.85, 0.94], [1.1, 7.2, 0.85, 0.95], [0, 7.9, 0.15, 1.08],
+                    [-1.85, 5.4, -0.45, 0.82], [1.85, 5.5, 0.55, 0.85], [-0.85, 5.3, 1.55, 0.80], [0.95, 5.4, -1.45, 0.82],
+                    [1.5, 6.8, -1.0, 0.76], [-1.45, 6.7, 1.15, 0.76], [0, 8.6, -0.1, 0.82]
+                ];
+                tOffsets.forEach(function(to, ti) {
+                    var tpuff = new THREE.Mesh(
+                        new THREE.DodecahedronGeometry(to[3], 1),
+                        new THREE.MeshStandardMaterial({ color: oakCols[ti % oakCols.length], roughness: 0.80, flatShading: true })
+                    );
+                    tpuff.position.set(to[0], to[1], to[2]);
+                    tpuff.scale.set(1.06, 0.84, 1.04);
+                    tg.add(tpuff);
+                });
+                tg.scale.set(1.0, hMul, 1.0);
+                mScene.add(tg);
+                return;
+            }
+            var tTopR = slimTall ? 0.10 : 0.18;
+            var tBotR = slimTall ? 0.18 : 0.36;
+            var tH = slimTall ? 3.65 : 2.55;
+            var yOff = slimTall ? 1.10 : 0;
+            var trunk = new THREE.Mesh(new THREE.CylinderGeometry(tTopR, tBotR, tH, 10), barkMat); trunk.position.y = tH / 2; tg.add(trunk);
             for (var rt = 0; rt < 4; rt++) {
                 var ra = (rt / 4) * Math.PI * 2 + 0.3;
-                var root = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.14, 0.65, 6), barkMat);
-                root.position.set(Math.cos(ra) * 0.28, 0.14, Math.sin(ra) * 0.28);
+                var root = new THREE.Mesh(new THREE.CylinderGeometry(slimTall ? 0.035 : 0.06, slimTall ? 0.075 : 0.14, slimTall ? 0.45 : 0.65, 6), barkMat);
+                root.position.set(Math.cos(ra) * (slimTall ? 0.17 : 0.28), slimTall ? 0.10 : 0.14, Math.sin(ra) * (slimTall ? 0.17 : 0.28));
                 root.rotation.z = -Math.cos(ra) * 0.9; root.rotation.x = Math.sin(ra) * 0.9;
                 tg.add(root);
             }
@@ -3329,15 +4214,15 @@ document.addEventListener('keydown', function(e) {
                         new THREE.ConeGeometry(1.75 - tier * 0.28, 1.45, 9),
                         new THREE.MeshStandardMaterial({ color: pineCols[tier % pineCols.length], roughness: 0.85, flatShading: true })
                     );
-                    cone.position.y = 2.0 + tier * 0.82;
+                    cone.position.y = 2.0 + yOff + tier * 0.82;
                     cone.rotation.y = tier * 0.55;
                     tg.add(cone);
                 }
             } else {
                 for (var br = 0; br < 4; br++) {
                     var ba = (br / 4) * Math.PI * 2 + 0.4;
-                    var branch = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.11, 1.35, 7), barkMat);
-                    branch.position.set(Math.cos(ba) * 0.48, 2.35, Math.sin(ba) * 0.48);
+                    var branch = new THREE.Mesh(new THREE.CylinderGeometry(slimTall ? 0.038 : 0.055, slimTall ? 0.072 : 0.11, 1.35, 7), barkMat);
+                    branch.position.set(Math.cos(ba) * 0.48, 2.35 + yOff, Math.sin(ba) * 0.48);
                     branch.rotation.z = -Math.cos(ba) * 0.65; branch.rotation.x = Math.sin(ba) * 0.65;
                     tg.add(branch);
                 }
@@ -3352,12 +4237,13 @@ document.addEventListener('keydown', function(e) {
                         new THREE.DodecahedronGeometry(o[3], 1),
                         new THREE.MeshStandardMaterial({ color: palette[idx % palette.length], roughness: 0.78, flatShading: true })
                     );
-                    puff.position.set(o[0], o[1], o[2]);
+                    puff.position.set(o[0], o[1] + yOff, o[2]);
                     puff.scale.set(1.0 + (idx % 3) * 0.08, 0.78 + (idx % 2) * 0.14, 1.0 + ((idx + 1) % 3) * 0.06);
                     tg.add(puff);
                 });
             }
-            tg.scale.set(0.85 + hMul * 0.18, hMul, 0.85 + hMul * 0.18);
+            if (slimTall) tg.scale.set(0.95, hMul, 0.95);
+            else tg.scale.set(0.85 + hMul * 0.18, hMul, 0.85 + hMul * 0.18);
             mScene.add(tg);
         }
         function addBush(bx, bz, sc, withFlowers) {
@@ -3402,11 +4288,11 @@ document.addEventListener('keydown', function(e) {
             [-18.5, 18.8, 'oak', 1.08], [18.5, 18.8, 'sakura', 1.12],
             // Tambahan pohon asri sekeliling jalan luar (tetap lega & tidak menutupi jalan batu / area stand)
             [-15.5, 27.5, 'sakura', 1.14], [15.5, 27.5, 'oak', 1.22], [-12.5, 33.5, 'pine', 1.05], [12.5, 33.5, 'sakura', 0.92],
-            [-29.2, 11.2, 'oak', 1.28], [-29.2, -16.2, 'sakura', 1.06], [-29.2, -22.0, 'pine', 1.36],
-            [-34.4, 9.6, 'oak', 1.18], [-35.0, -16.8, 'pine', 1.24],
+            [-29.2, 11.2, 'oak', 1.24, true], [-29.2, -16.2, 'tallOak', 1.18], [-61.5, -31.5, 'pine', 1.36],
+            [-34.4, 9.6, 'oak', 1.22, true], [-34.6, -18.5, 'tallOak', 1.12],
             [-57.5, -10.0, 'oak', 1.20], [-57.5, 2.0, 'sakura', 1.08],
             [30.8, 6.0, 'pine', 1.22], [30.8, -10.0, 'oak', 1.15], [30.8, -22.0, 'sakura', 1.08]
-        ].forEach(function(td) { addGardenTree(td[0], td[1], td[2], td[3]); });
+        ].forEach(function(td) { addGardenTree(td[0], td[1], td[2], td[3], td[4]); });
 
         // Semak-semak berbunga di tepi rumput (BERSIH: tidak ada yang di tengah jalan batu / menabrak gerobak / tangga / stand!)
         [[5.4, 21.0, 1.1, true], [-7.2, 24.5, 0.95, true], [5.8, 26.8, 1.05, true],
@@ -3429,10 +4315,19 @@ document.addEventListener('keydown', function(e) {
             var nose = new THREE.Mesh(new THREE.SphereGeometry(0.025, 6, 6), eInMat); nose.position.set(0, 0.34, 0.415);
             var eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), new THREE.MeshBasicMaterial({ color: 0x0f172a })); eyeL.position.set(-0.06, 0.39, 0.39);
             var eyeR = eyeL.clone(); eyeR.position.x = 0.06;
-            // 4 kaki kucing + ekor melengkung yang bergoyang
-            [[-0.10,0.16],[0.10,0.16],[-0.10,-0.16],[0.10,-0.16]].forEach(function(lp) {
-                var paw = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.16, 8), cMat);
-                paw.position.set(lp[0], 0.08, lp[1]); cg.add(paw);
+            // 4 kaki kucing berengsel pinggul (bisa melangkah natural saat berjalan!) + ekor melengkung
+            var legPivots = [];
+            [[-0.10, 0.16], [0.10, 0.16], [-0.10, -0.16], [0.10, -0.16]].forEach(function(lp) {
+                var pivot = new THREE.Group();
+                pivot.position.set(lp[0], 0.16, lp[1]);
+                var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.036, 0.15, 8), cMat);
+                leg.position.set(0, -0.075, 0);
+                var foot = new THREE.Mesh(new THREE.SphereGeometry(0.040, 8, 6), cMat);
+                foot.scale.set(1.0, 0.62, 1.25);
+                foot.position.set(0, -0.142, 0.012);
+                pivot.add(leg, foot);
+                cg.add(pivot);
+                legPivots.push(pivot);
             });
             var tailPivot = new THREE.Group(); tailPivot.position.set(0, 0.28, -0.25);
             var tail = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.038, 0.38, 8), cMat);
@@ -3442,7 +4337,7 @@ document.addEventListener('keydown', function(e) {
             cg.scale.set(1.24, 1.24, 1.24);
             cg.traverse(function(obj) { obj.frustumCulled = false; });
             mScene.add(cg);
-            mCats.push({ grp: cg, tail: tailPivot, cx: cx, cy: cy, cz: cz, r: walkRadius || 0, phase: 0 });
+            mCats.push({ grp: cg, tail: tailPivot, legs: legPivots, cx: cx, cy: cy, cz: cz, r: walkRadius || 0, phase: 0 });
         }
         // Ditempatkan di area terbuka bebas semak/pilar/lampu agar tidak pernah tenggelam atau menghilang!
         addGardenCat(6.8, 0.04, 23.8, 0xf59e0b, 0xfda4af, -0.8, 0.75);  // Kucing Oyen di halaman depan
@@ -3565,6 +4460,7 @@ document.addEventListener('keydown', function(e) {
     }
 
     window.museumGoZone = function(zone) {
+        rsStair = null; rsFloor = 1;
         if (zone === 'outside') {
             targetPos = { x: 0, y: 2.45, z: 31.2 }; targetYaw = 0; targetPitch = 0.04;
         } else if (zone === 'entrance') {
@@ -3585,6 +4481,8 @@ document.addEventListener('keydown', function(e) {
             targetPos = { x: 14.6, y: 8.79, z: 0.4 }; targetYaw = 0; targetPitch = -0.05;
         } else if (zone === 'stands') {
             targetPos = { x: -48.0, y: 2.45, z: 7.5 }; targetYaw = 0; targetPitch = -0.03;
+        } else if (zone === 'rusun') {
+            targetPos = { x: -38.4, y: 2.85, z: -12.0 }; targetYaw = 0; targetPitch = 0.08;
         }
     };
 
@@ -3622,6 +4520,95 @@ document.addEventListener('keydown', function(e) {
         // Batas luar dunia luas agar bisa berjalan mengelilingi 360° museum + taman batu + area stand!
         nz = Math.max(-46.5, Math.min(36.0, nz));
         nx = Math.max(-58.5, Math.min(31.0, nx));
+
+        // === ZONA INTERIOR RUSUNAWA 3 LANTAI (SESUAI DENAH + SKALA LEGA rsSc + BALKON L2/L3 BISA DIJALANI!) ===
+        var rsLX = (prevX - rsX) / rsSc, rsLZ = (prevZ - rsZ) / rsSc;
+        var rsNLX = (nx - rsX) / rsSc, rsNLZ = (nz - rsZ) / rsSc;
+        var inRusunBalcPrev = (rsFloor >= 2 && Math.abs(rsLX) <= 3.95 && rsLZ > 4.20 && rsLZ <= 8.85);
+        var inRusunPrev = ((Math.abs(rsLX) <= 13.28 && rsLZ >= -4.48 && rsLZ <= 4.52) || inRusunBalcPrev);
+
+        if (inRusunPrev || rsStair !== null) {
+            // Keluar mulus lewat pintu kaca depan Lantai 1 ke teras bawah
+            if (rsStair === null && rsFloor === 1 && Math.abs(rsNLX) < 1.38 && rsNLZ > 4.12) {
+                return { x: rsX + Math.max(-1.34, Math.min(1.34, rsNLX)) * rsSc, z: rsZ + rsNLZ * rsSc };
+            }
+
+            // Sedang di luar di atas Teras / Balkon Lantai 2 atau Lantai 3
+            if (rsStair === null && rsFloor >= 2 && rsLZ > 4.20) {
+                var inBalcDoor = (Math.abs(rsNLX) < 1.26);
+                rsNLX = Math.max(-3.72, Math.min(3.72, rsNLX));
+                rsNLZ = Math.min(8.52, rsNLZ);
+                if (rsNLZ < 4.55 && !inBalcDoor) rsNLZ = 4.55;
+                return { x: rsX + rsNLX * rsSc, z: rsZ + rsNLZ * rsSc };
+            }
+
+            if (rsStair !== null) {
+                var isLeft = rsStair[0] === 'L';
+                var isUp12 = rsStair.slice(1) === '12';
+                var absX = Math.max(9.92, Math.min(13.02, Math.abs(rsNLX)));
+                var prevAbsX = Math.abs(rsLX);
+                // Sekat railing tengah di antara kedua jalur tangga (hanya pada z < 3.25)
+                if (rsNLZ < 3.25) {
+                    if (prevAbsX > 11.49 && absX < 11.72) absX = 11.72;
+                    else if (prevAbsX <= 11.49 && absX > 11.26) absX = 11.26;
+                }
+                rsNLX = isLeft ? -absX : absX;
+                rsNLZ = Math.max(0.95, Math.min(4.24, rsNLZ));
+                // Keluar kembali ke lorong di z < 1.05
+                if (rsNLZ < 1.05) {
+                    var onOuterLane = Math.abs(rsNLX) > 11.49;
+                    rsFloor = onOuterLane ? (isUp12 ? 1 : 2) : (isUp12 ? 2 : 3);
+                    rsStair = null;
+                }
+                return { x: rsX + rsNLX * rsSc, z: rsZ + rsNLZ * rsSc };
+            }
+
+            // Batas luar dinding gedung (di L2/L3 izinkan keluar lewat pintu kaca balkon tengah!)
+            var outToBalc = (rsFloor >= 2 && Math.abs(rsNLX) < 1.26 && rsNLZ > 4.18);
+            rsNLX = Math.max(-13.00, Math.min(13.00, rsNLX));
+            rsNLZ = Math.max(-4.16, Math.min(outToBalc ? 8.52 : 4.18, rsNLZ));
+
+            // Sisi utara (z < -0.95): boleh masuk lorong WC kiri & kanan (|x| 10.90..12.08), selain itu tertahan dinding kamar x.2..x.10
+            if (rsNLZ < -0.95) {
+                var inWcLeft  = (rsNLX >= -12.08 && rsNLX <= -10.90);
+                var inWcRight = (rsNLX >=  10.90 && rsNLX <=  12.08);
+                if (rsLZ >= -0.95) {
+                    if (!inWcLeft && !inWcRight) rsNLZ = -0.95;
+                } else {
+                    if (rsLX < 0) rsNLX = Math.max(-12.08, Math.min(-10.90, rsNLX));
+                    else rsNLX = Math.max(10.90, Math.min(12.08, rsNLX));
+                }
+            }
+
+            // Sisi selatan (z > 0.85): area Kosong tengah (|x| < 2.95) bebas; kamar 3.11 bisa dimasuki di Lt. 3; jalur tangga U-turn terbuka sesuai lantai!
+            if (rsNLZ > 0.85) {
+                var wasInKosong = (rsLZ > 0.85 && Math.abs(rsLX) < 2.95);
+                var wasIn311 = (rsFloor === 3 && rsLZ > 0.85 && rsLX >= -9.55 && rsLX <= -6.60);
+                var inKosong = (Math.abs(rsNLX) < 2.95);
+                var inDoor311 = (rsFloor === 3 && rsNLX >= -7.78 && rsNLX <= -6.94);
+                var inStairOuter = (Math.abs(rsNLX) >= 11.72 && Math.abs(rsNLX) <= 13.00);
+                var inStairInner = (Math.abs(rsNLX) >=  9.92 && Math.abs(rsNLX) <= 11.26);
+                if (wasInKosong) {
+                    rsNLX = Math.max(-2.90, Math.min(2.90, rsNLX));
+                } else if (wasIn311) {
+                    // Bebas jalan di dalam Kamar 3.11, keluar lewat pintu (-7.78..-6.94)
+                    rsNLX = Math.max(-9.36, Math.min(-6.78, rsNLX));
+                    rsNLZ = Math.min(4.10, rsNLZ);
+                    if (rsNLZ < 1.38 && !inDoor311) rsNLZ = 1.38;
+                } else if (inDoor311) {
+                    // Masuk lurus dari lorong ke dalam Kamar 3.11
+                } else if (inKosong) {
+                    // Masuk lurus dari lorong ke area Kosong
+                } else if (rsNLZ > 1.18 && inStairOuter && (rsFloor === 1 || rsFloor === 2)) {
+                    rsStair = (rsNLX < 0 ? 'L' : 'R') + (rsFloor === 1 ? '12' : '23');
+                } else if (rsNLZ > 1.18 && inStairInner && (rsFloor === 2 || rsFloor === 3)) {
+                    rsStair = (rsNLX < 0 ? 'L' : 'R') + (rsFloor === 2 ? '12' : '23');
+                } else if (!(inStairOuter && (rsFloor === 1 || rsFloor === 2)) && !(inStairInner && (rsFloor === 2 || rsFloor === 3))) {
+                    rsNLZ = 0.85;
+                }
+            }
+            return { x: rsX + rsNLX * rsSc, z: rsZ + rsNLZ * rsSc };
+        }
 
         // Deteksi apakah user berada di dalam bangunan (Lorong / Tentang / Aula / Basic / Premium)
         var inHallPrev = (prevZ >= 3.5 && prevZ <= 14.5 && prevX >= -3.2 && prevX <= 3.2);
@@ -3678,7 +4665,9 @@ document.addEventListener('keydown', function(e) {
                 var hitAtrium = (Math.abs(nx) <= 7.8 && nz > -16.2 && nz < 4.2);
                 var hitHall = (Math.abs(nx) <= 3.9 && nz >= 3.5 && nz < 15.2);
                 var hitAbout = (nx >= -15.8 && nx <= -3.0 && nz >= 3.8 && nz <= 14.2);
-                if (hitWings || hitAtrium || hitHall || hitAbout) {
+                var inRusunDoor = (Math.abs((nx - rsX) / rsSc) < 1.38 && (nz - rsZ) / rsSc >= 3.9 && (nz - rsZ) / rsSc <= 5.6);
+                var hitRusun = (!inRusunDoor && Math.abs((nx - rsX) / rsSc) <= 13.7 && (nz - rsZ) / rsSc >= -5.0 && (nz - rsZ) / rsSc <= 4.95);
+                if (hitWings || hitAtrium || hitHall || hitAbout || hitRusun) {
                     nx = prevX; nz = prevZ;
                 }
             }
@@ -3693,7 +4682,21 @@ document.addEventListener('keydown', function(e) {
 
     function updateZoneLabel() {
         var txt = 'Halaman Luar • Bisa jalan keliling 360° mengitari gedung museum!';
-        if (camPos.y > 6.0) txt = 'Atap Museum (Rooftop) • Pemandangan Taman, Air Mancur & Panggung Nikah';
+        if (camPos.y > 6.0 && camPos.x > 0) txt = 'Atap Museum (Rooftop) • Pemandangan Taman, Air Mancur & Panggung Nikah';
+        else if (Math.abs((camPos.x - rsX) / rsSc) <= 13.35 && (camPos.z - rsZ) / rsSc >= -4.6 && (camPos.z - rsZ) / rsSc <= (rsFloor >= 2 ? 8.8 : 4.6)) {
+            if (rsStair !== null) {
+                var stSideTxt = rsStair[0] === 'L' ? 'Tangga Kiri' : 'Tangga Kanan';
+                var stFlrTxt = rsStair.slice(1) === '12' ? 'Lt. 1 ↔ Lt. 2' : 'Lt. 2 ↔ Lt. 3';
+                txt = stSideTxt + ' Rusunawa • ' + stFlrTxt;
+            } else if (rsFloor >= 2 && (camPos.z - rsZ) / rsSc > 4.6) {
+                txt = 'Teras / Balkon Lantai ' + rsFloor + ' Rusunawa • Pemandangan Taman & Area Stand';
+            } else if (rsFloor === 3 && (camPos.x - rsX) / rsSc >= -9.65 && (camPos.x - rsX) / rsSc <= -6.50 && (camPos.z - rsZ) / rsSc >= 1.15) {
+                txt = 'Kamar 3.11 • 2 Kasur Lantai, 3 Lemari, Meja Belajar & Meja Medium';
+            } else {
+                txt = 'Rusunawa Lt. ' + rsFloor + ' • Kamar ' + rsFloor + '.1–' + rsFloor + '.11 • WC 1–8 Kiri & Kanan';
+            }
+        }
+        else if (camPos.z < -26.0 && camPos.x < -17.0) txt = 'Area Rusunawa 3 Lantai • Masuk lewat pintu kaca depan!';
         else if (camPos.z < -15.5) txt = 'Taman Luar • Air Mancur, Panggung Nikah & Kupu-Kupu 3D';
         else if (camPos.x < -40.6 && camPos.z >= -12.5 && camPos.z <= 6.5) txt = 'Area Kuliner & Stand • 8 Stand Seng (Oranye, Merah Tua & Navy)';
         else if (camPos.x >= -36.8 && camPos.x <= -27.3 && camPos.z >= -14.0 && camPos.z <= 6.0) txt = 'Taman Santai Batu • 3 Set Meja & Kursi Batu Bundar';
@@ -3709,19 +4712,25 @@ document.addEventListener('keydown', function(e) {
         }
     }
 
-    function renderMuseumLoop(now) {
+        var mZoneTick = 0;
+        function renderMuseumLoop(now) {
         if (!mRunning) return;
         mAnimId = requestAnimationFrame(renderMuseumLoop);
+        if (document.hidden) return;
         var t = now * 0.001;
 
         var moveSpeed = 0.068;
         var sinY = Math.sin(camYaw), cosY = Math.cos(camYaw);
         var nx = targetPos.x, nz = targetPos.z;
-        var isWalking = !!(walkState.forward || walkState.backward || walkState.left || walkState.right);
-        if (walkState.forward) { nx -= sinY * moveSpeed; nz -= cosY * moveSpeed; }
-        if (walkState.backward) { nx += sinY * moveSpeed; nz += cosY * moveSpeed; }
-        if (walkState.left) { nx -= cosY * moveSpeed; nz += sinY * moveSpeed; }
-        if (walkState.right) { nx += cosY * moveSpeed; nz -= sinY * moveSpeed; }
+        var moveX = joyVec.x + (walkState.right ? 1 : 0) - (walkState.left ? 1 : 0);
+        var moveZ = joyVec.y + (walkState.forward ? 1 : 0) - (walkState.backward ? 1 : 0);
+        var moveMag = Math.hypot(moveX, moveZ);
+        if (moveMag > 1) { moveX /= moveMag; moveZ /= moveMag; }
+        var isWalking = moveMag > 0.08;
+        if (isWalking) {
+            nx += (cosY * moveX - sinY * moveZ) * moveSpeed;
+            nz += (-sinY * moveX - cosY * moveZ) * moveSpeed;
+        }
         var clamped = clampMuseumPosition(targetPos.x, targetPos.z, nx, nz);
         targetPos.x = clamped.x; targetPos.z = clamped.z;
 
@@ -3731,14 +4740,31 @@ document.addEventListener('keydown', function(e) {
         camYaw += (targetYaw - camYaw) * 0.12;
         camPitch += (targetPitch - camPitch) * 0.12;
 
-        // Ketinggian kamera mulus: ruang tangga kaca (x: 22.20..24.85) -> rooftop lounge (y=6.44+2.35=8.79)
+        // Ketinggian kamera mulus: ruang tangga kaca museum, interior 3 lantai Rusunawa, atau halaman luar
         var onStairs = (targetPos.x >= 22.20 && targetPos.x <= 24.85 && targetPos.z <= 2.6 && targetPos.z >= -15.0);
         var onRoof = (targetPos.y > 5.2 && targetPos.x >= 7.2 && targetPos.x <= 22.25 && targetPos.z <= 2.5 && targetPos.z >= -15.0);
+        var rLX = (targetPos.x - rsX) / rsSc, rLZ = (targetPos.z - rsZ) / rsSc;
+        var inRusunBox = (Math.abs(rLX) <= 13.32 && rLZ >= -4.50 && rLZ <= (rsFloor >= 2 ? 8.80 : 4.55));
         if (onStairs) {
             var sFrac = Math.max(0, Math.min(1, (2.0 - targetPos.z) / 15.0));
             targetPos.y = 2.35 + sFrac * 6.44;
         } else if (onRoof) {
             targetPos.y = 8.79;
+        } else if (rsStair !== null) {
+            var st12 = rsStair.slice(1) === '12';
+            var yBot = st12 ? 0.44 : 4.16;
+            var yTop = st12 ? 4.16 : 7.80;
+            var yMid = (yBot + yTop) / 2;
+            var stFrac = Math.max(0, Math.min(1, (rLZ - 1.15) / 2.30));
+            if (rLZ >= 3.45) {
+                targetPos.y = yMid + 2.00;
+            } else if (Math.abs(rLX) > 11.49) {
+                targetPos.y = yBot + stFrac * (yMid - yBot) + 2.00;
+            } else {
+                targetPos.y = yMid + (1 - stFrac) * (yTop - yMid) + 2.00;
+            }
+        } else if (inRusunBox) {
+            targetPos.y = (rsFloor === 1 ? 0.44 : (rsFloor === 2 ? 4.16 : 7.80)) + 2.00;
         } else if (targetPos.z > 14.5 || targetPos.z < -15.5) {
             targetPos.y = 2.45;
         } else {
@@ -3766,7 +4792,7 @@ document.addEventListener('keydown', function(e) {
         mCamera.rotation.order = 'YXZ';
         mCamera.rotation.y = camYaw;
         mCamera.rotation.x = camPitch;
-        updateZoneLabel();
+        if ((++mZoneTick % 6) === 0) updateZoneLabel();
 
         if (mVendor) {
             var dVend = Math.hypot(camPos.x - mVendor.worldX, camPos.z - mVendor.worldZ);
@@ -3793,15 +4819,53 @@ document.addEventListener('keydown', function(e) {
             mVendor.bubble.material.opacity = mVendor.standT;
             mVendor.bubble.position.y = 2.86 + mVendor.standT * 0.26 + Math.sin(t * 2.6) * 0.04;
         }
+        if (mBoomGate) {
+            var dGate = Math.hypot(camPos.x - mBoomGate.x, camPos.z - mBoomGate.z);
+            var targetAng = dGate < 6.5 ? 1.32 : 0.58;
+            mBoomGate.ang += (targetAng - mBoomGate.ang) * 0.06;
+            mBoomGate.pivot.rotation.z = mBoomGate.ang;
+        }
+        if (mRusunDoors) {
+            var dRsDoor = Math.hypot(camPos.x - mRusunDoors.worldX, camPos.z - mRusunDoors.worldZ);
+            var tgtOpen = dRsDoor < 7.2 ? 1 : 0;
+            mRusunDoors.openT += (tgtOpen - mRusunDoors.openT) * 0.08;
+            mRusunDoors.left.position.x  = -0.77 - mRusunDoors.openT * 1.48;
+            mRusunDoors.right.position.x =  0.77 + mRusunDoors.openT * 1.48;
+        }
+        if (mRusunBalcDoors.length > 0) {
+            for (var bdi = 0; bdi < mRusunBalcDoors.length; bdi++) {
+                var bd = mRusunBalcDoors[bdi];
+                var dBalc = (rsFloor === bd.floor) ? Math.hypot(camPos.x - bd.worldX, camPos.z - bd.worldZ) : 99;
+                var tgtB = dBalc < 4.2 ? 1 : 0;
+                bd.openT += (tgtB - bd.openT) * 0.08;
+                bd.left.position.x  = -0.67 - bd.openT * 1.25;
+                bd.right.position.x =  0.67 + bd.openT * 1.25;
+            }
+        }
+        if (mRoom311Door) {
+            var d311 = (rsFloor === 3) ? Math.hypot(camPos.x - mRoom311Door.worldX, camPos.z - mRoom311Door.worldZ) : 99;
+            var tgt311 = d311 < 2.8 ? 1 : 0;
+            mRoom311Door.openT += (tgt311 - mRoom311Door.openT) * 0.10;
+            mRoom311Door.pivot.rotation.y = mRoom311Door.openT * 1.38;
+        }
         for (var ci = 0; ci < mCats.length; ci++) {
             var cat = mCats[ci];
             cat.tail.rotation.z = Math.sin(t * 4.5 + cat.phase) * 0.45;
             if (cat.r > 0) {
                 var ct = t * 0.42 + cat.phase;
+                var stride = t * 5.2 + cat.phase;
+                var swing = Math.sin(stride) * 0.52;
                 var nxC = cat.cx + Math.sin(ct) * cat.r;
                 var nzC = cat.cz + Math.cos(ct) * cat.r;
-                cat.grp.position.set(nxC, cat.cy, nzC);
+                cat.grp.position.set(nxC, cat.cy + Math.abs(Math.sin(stride)) * 0.018, nzC);
                 cat.grp.rotation.y = Math.atan2(Math.cos(ct), -Math.sin(ct));
+                if (cat.legs && cat.legs.length === 4) {
+                    // Gaya jalan diagonal alami: kiri-depan & kanan-belakang bareng, pasangan lainnya berlawanan
+                    cat.legs[0].rotation.x = swing;
+                    cat.legs[1].rotation.x = -swing;
+                    cat.legs[2].rotation.x = -swing;
+                    cat.legs[3].rotation.x = swing;
+                }
             }
         }
 
@@ -3875,11 +4939,53 @@ document.addEventListener('keydown', function(e) {
         renderMuseumLoop(performance.now());
     };
 
+    var joyEl = document.getElementById('museum-joystick');
+    var joyKnob = document.getElementById('museum-joystick-knob');
+    var joyPtr = null;
+    function resetMuseumJoystick() {
+        joyPtr = null;
+        joyVec.x = 0; joyVec.y = 0;
+        if (joyEl) joyEl.classList.remove('is-active');
+        if (joyKnob) joyKnob.style.transform = 'translate(0px, 0px)';
+    }
+    function updateMuseumJoystick(clientX, clientY) {
+        if (!joyEl || !joyKnob) return;
+        var rect = joyEl.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var maxR = Math.max(18, rect.width * 0.34);
+        var dx = clientX - cx, dy = clientY - cy;
+        var dist = Math.hypot(dx, dy);
+        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+        joyKnob.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+        joyVec.x = dx / maxR;
+        joyVec.y = -dy / maxR;
+    }
+    if (joyEl) {
+        joyEl.addEventListener('pointerdown', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            joyPtr = e.pointerId;
+            joyEl.classList.add('is-active');
+            if (joyEl.setPointerCapture) joyEl.setPointerCapture(e.pointerId);
+            updateMuseumJoystick(e.clientX, e.clientY);
+        });
+        joyEl.addEventListener('pointermove', function(e) {
+            if (joyPtr !== e.pointerId) return;
+            e.preventDefault(); e.stopPropagation();
+            updateMuseumJoystick(e.clientX, e.clientY);
+        });
+        joyEl.addEventListener('pointerup', function(e) {
+            if (joyPtr === e.pointerId) resetMuseumJoystick();
+        });
+        joyEl.addEventListener('pointercancel', resetMuseumJoystick);
+    }
+
     window.closeMuseum3D = function() {
         if (!modalEl) return;
         modalEl.classList.add('hidden');
         document.body.style.overflow = '';
         mRunning = false;
+        resetMuseumJoystick();
         if (mAnimId) cancelAnimationFrame(mAnimId);
     };
 
