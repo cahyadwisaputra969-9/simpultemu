@@ -4721,13 +4721,16 @@ document.addEventListener('keydown', function(e) {
     }
 
         var mZoneTick = 0;
+        var mLastNow = 0;
         function renderMuseumLoop(now) {
         if (!mRunning) return;
         mAnimId = requestAnimationFrame(renderMuseumLoop);
-        if (document.hidden) return;
+        if (document.hidden) { mLastNow = now; return; }
+        var dt = mLastNow ? Math.min(0.08, Math.max(0.008, (now - mLastNow) * 0.001)) : (1 / 60);
+        mLastNow = now;
         var t = now * 0.001;
 
-        var moveSpeed = 0.068;
+        var moveSpeed = 4.6 * dt;
         var sinY = Math.sin(camYaw), cosY = Math.cos(camYaw);
         var nx = targetPos.x, nz = targetPos.z;
         var moveX = joyVec.x + (walkState.right ? 1 : 0) - (walkState.left ? 1 : 0);
@@ -4742,11 +4745,13 @@ document.addEventListener('keydown', function(e) {
         var clamped = clampMuseumPosition(targetPos.x, targetPos.z, nx, nz);
         targetPos.x = clamped.x; targetPos.z = clamped.z;
 
-        camPos.x += (targetPos.x - camPos.x) * 0.10;
-        camPos.y += (targetPos.y - camPos.y) * 0.10;
-        camPos.z += (targetPos.z - camPos.z) * 0.10;
-        camYaw += (targetYaw - camYaw) * 0.12;
-        camPitch += (targetPitch - camPitch) * 0.12;
+        var posSmooth = 1 - Math.exp(-8.5 * dt);
+        var rotSmooth = 1 - Math.exp(-10.0 * dt);
+        camPos.x += (targetPos.x - camPos.x) * posSmooth;
+        camPos.y += (targetPos.y - camPos.y) * posSmooth;
+        camPos.z += (targetPos.z - camPos.z) * posSmooth;
+        camYaw += (targetYaw - camYaw) * rotSmooth;
+        camPitch += (targetPitch - camPitch) * rotSmooth;
 
         // Ketinggian kamera mulus: ruang tangga kaca museum, interior 3 lantai Rusunawa, atau halaman luar
         var onStairs = (targetPos.x >= 22.20 && targetPos.x <= 24.85 && targetPos.z <= 2.6 && targetPos.z >= -15.0);

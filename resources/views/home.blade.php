@@ -1030,11 +1030,11 @@
 
                 <!-- 2-Game Slide Switcher -->
                 <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-sky-50 border border-sky-200 shadow-2xs pt-1">
-                    <button type="button" id="mg-tab-2" onclick="switchMiniGameSlide(2)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FF2E3A] text-white shadow-xs transition cursor-pointer">
+                    <button type="button" id="mg-tab-2" onclick="switchMiniGameSlide(2)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#FF2E3A] text-white shadow-xs transition cursor-pointer whitespace-nowrap">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
                         <span>Lindungi Putri</span>
                     </button>
-                    <button type="button" id="mg-tab-1" onclick="switchMiniGameSlide(1)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    <button type="button" id="mg-tab-1" onclick="switchMiniGameSlide(1)" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer whitespace-nowrap">
                         <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         <span>Panah Hati</span>
                     </button>
@@ -1112,10 +1112,12 @@
                     <canvas id="monster-shooter-canvas" width="840" height="340" class="block w-full h-auto touch-none select-none cursor-crosshair"></canvas>
 
                     <!-- Tombol Aksi Gendong Putri (Muncul Jelas di Atas Layar Game) -->
-                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
-                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        <span class="sm:hidden">Tekan untuk Gendong</span>
-                        <span class="hidden sm:inline">Gendong Putri (Tekan E)</span>
+                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <span class="sm:hidden">Tekan untuk Gendong</span>
+                            <span class="hidden sm:inline">Gendong Putri (Tekan E)</span>
+                        </span>
                     </button>
 
                     <!-- Game Over Overlay Game 2 -->
@@ -1249,10 +1251,12 @@
                     <canvas id="monster-shooter-canvas" width="840" height="340" class="block w-full h-auto touch-none select-none cursor-crosshair"></canvas>
 
                     <!-- Tombol Aksi Gendong Putri (Muncul Jelas di Atas Layar Game) -->
-                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
-                        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        <span class="sm:hidden">Tekan untuk Gendong</span>
-                        <span class="hidden sm:inline">Gendong Putri (Tekan E)</span>
+                    <button type="button" id="monster-carry-btn" onclick="window.carryPrincessAction && window.carryPrincessAction()" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 px-5 py-2 rounded-full bg-pink-500 hover:bg-pink-600 text-white text-xs sm:text-sm font-extrabold shadow-xl animate-bounce cursor-pointer border-2 border-white whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <span class="sm:hidden">Tekan untuk Gendong</span>
+                            <span class="hidden sm:inline">Gendong Putri (Tekan E)</span>
+                        </span>
                     </button>
 
                     <!-- Game Over Overlay Game 2 -->
