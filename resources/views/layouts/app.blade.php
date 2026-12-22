@@ -1029,6 +1029,17 @@
                     { type: 'flowerPink', mat: flowerYellowMat, xPct:  0.89, yPct: -0.46, swapYPct:  0.44, mobYPct: -0.78, mobSwapYPct:  0.72, arcX: -0.48, arcY:  0.28, baseScale: 0.39, swayAmp: 0.35, speed: 0.25, dir: -1, desktopOnly: true  }
                 ];
 
+                function getRealViewportWidth() {
+                    var iw = window.innerWidth || 0;
+                    var cw = document.documentElement ? document.documentElement.clientWidth : 0;
+                    var vv = (window.visualViewport && window.visualViewport.width) ? window.visualViewport.width : 0;
+                    var w = iw || cw || 390;
+                    if (cw > 0 && cw < w) w = cw;
+                    if (vv > 0 && vv < w) w = vv;
+                    return w;
+                }
+                var initIsMobile = getRealViewportWidth() < 768;
+
                 var items = configs.map(function(cfg, idx) {
                     var obj;
                     if (cfg.type === 'flower' || cfg.type === 'flowerPink') {
@@ -1041,6 +1052,9 @@
                     } else {
                         obj = new THREE.Mesh(geomMap[cfg.type], cfg.mat);
                     }
+                    obj.visible = !(cfg.desktopOnly && initIsMobile);
+                    var initS = cfg.baseScale * (initIsMobile ? 0.38 : 1);
+                    obj.scale.set(initS, initS, initS);
                     scene.add(obj);
                     return {
                         mesh: obj,
@@ -1100,6 +1114,8 @@
                             } else {
                                 mesh = new THREE.Mesh(geomMap[bc.type], bc.mat);
                             }
+                            var bsInit = bc.scale * (initIsMobile ? 0.40 : 1);
+                            mesh.scale.set(bsInit, bsInit, bsInit);
                             bgScene.add(mesh);
                             return { mesh: mesh, cfg: bc, idx: bi };
                         });
@@ -1229,7 +1245,7 @@
                     var t = now * 0.001;
                     smoothScroll += (targetScroll - smoothScroll) * 0.085;
                     var scrollDelta = targetScroll - smoothScroll;
-                    var isMobile = window.innerWidth < 768;
+                    var isMobile = getRealViewportWidth() < 768;
 
                     var targetSwap = 1;
                     if (hasHeroGap && homeSections.length > 1) {
@@ -1386,7 +1402,7 @@
                     renderer.render(scene, camera);
                     requestAnimationFrame(animate);
                 }
-                requestAnimationFrame(animate);
+                animate(performance.now());
             }
 
             if (document.readyState === 'loading') {
